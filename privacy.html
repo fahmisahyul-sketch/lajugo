@@ -23,13 +23,14 @@
 
 <h2>1. Data yang kami kumpulkan</h2>
 <ul>
-  <li><b>Data akun:</b> nama, alamat email, dan foto profil dari akun Google yang Anda gunakan untuk masuk, serta nomor WhatsApp yang Anda isi.</li>
+  <li><b>Data akun:</b> nama, alamat email, dan foto profil dari akun Google yang Anda gunakan untuk masuk, serta nomor WhatsApp yang Anda isi. Anda juga dapat mengunggah foto profil sendiri (opsional).</li>
   <li><b>Lokasi:</b> lokasi GPS perangkat saat aplikasi digunakan, untuk menentukan titik jemput, tujuan, jarak, dan tarif. Bagi mitra driver, lokasi dikirim berkala selama status online dan selama mengerjakan pesanan.</li>
   <li><b>Data pesanan:</b> alamat jemput dan tujuan, rincian paket atau makanan, data penerima paket (nama dan nomor HP), catatan, tarif, metode pembayaran, status, dan rating.</li>
   <li><b>Pesan chat</b> antara pelanggan dan driver dalam pesanan.</li>
   <li><b>Foto:</b> bukti pembayaran QRIS, bukti top up, bukti serah terima paket, dan bukti transfer penarikan.</li>
   <li><b>Data saldo:</b> saldo LajuPay, Pendapatan dan Deposit driver, serta riwayat mutasinya.</li>
-  <li><b>Data mitra driver:</b> nama, nomor WhatsApp, kendaraan dan nomor polisi, serta nama bank, nomor rekening, dan nama pemilik rekening untuk penarikan.</li>
+  <li><b>Data mitra driver:</b> nama sesuai KTP, NIK, nomor WhatsApp, nomor dan masa berlaku SIM C, merek motor dan nomor polisi, serta nama bank, nomor rekening, dan nama pemilik rekening untuk penarikan.</li>
+  <li><b>Dokumen verifikasi mitra driver:</b> pas foto wajah, foto KTP, swafoto memegang KTP, foto SIM C, foto STNK, dan foto motor. Dokumen ini hanya dipakai untuk memeriksa identitas dan kelayakan kendaraan calon mitra.</li>
 </ul>
 
 <h2>2. Untuk apa data digunakan</h2>
@@ -37,22 +38,24 @@
   <li>Menjalankan layanan: mencari driver terdekat, menghitung tarif, menampilkan lokasi driver, dan menghubungkan pelanggan dengan driver.</li>
   <li>Mengelola pembayaran, saldo, top up, komisi, dan penarikan dana mitra.</li>
   <li>Keamanan, pencegahan penipuan, dan penyelesaian keluhan.</li>
+  <li>Memverifikasi identitas, SIM, dan kendaraan calon mitra driver sebelum mereka dapat menerima pesanan, serta menampilkan foto wajah driver kepada pelanggan agar pelanggan yakin driver yang datang adalah orang yang benar.</li>
 </ul>
 <p>Kami <b>tidak menjual</b> data Anda dan tidak menggunakannya untuk iklan.</p>
 
 <h2>3. Dengan siapa data dibagikan</h2>
 <ul>
   <li><b>Pelanggan dan driver dalam satu pesanan</b> saling melihat nama, nomor WhatsApp, lokasi jemput/tujuan, dan (untuk pelanggan) lokasi driver selama pesanan berjalan.</li>
-  <li><b>Admin LajuGo</b> dapat melihat data pesanan, saldo, dan foto bukti untuk verifikasi.</li>
-  <li><b>Penyedia layanan teknis:</b> Google Firebase (login dan penyimpanan data), OpenStreetMap Nominatim dan OSRM (pencarian alamat dan rute — koordinat lokasi dikirim untuk diproses), serta GitHub Pages (hosting halaman aplikasi).</li>
+  <li><b>Admin LajuGo</b> dapat melihat data pesanan, saldo, foto bukti, serta data dan dokumen verifikasi mitra driver. NIK dan foto KTP, SIM, STNK tidak pernah ditampilkan kepada pelanggan.</li>
+  <li><b>Pelanggan</b> melihat nama, foto wajah, merek motor, dan nomor polisi driver yang menerima pesanannya.</li>
+  <li><b>Penyedia layanan teknis:</b> Google Firebase (login dan penyimpanan data), Google Maps Platform (peta, pencarian tempat, dan nama alamat — kata kunci pencarian dan koordinat lokasi dikirim ke Google untuk diproses), OpenStreetMap dan OSRM (peta cadangan serta perhitungan rute), serta GitHub Pages (hosting halaman aplikasi).</li>
   <li>Pihak berwenang, bila diwajibkan oleh hukum.</li>
 </ul>
 
 <h2>4. Penyimpanan dan keamanan</h2>
-<p>Data disimpan di Google Firebase. Akses dibatasi dengan aturan keamanan: setiap pengguna hanya dapat membaca datanya sendiri dan data pesanan yang melibatkan dirinya. Saldo hanya dapat berubah bersama catatan mutasi yang diperiksa server.</p>
+<p>Data disimpan di Google Firebase. Akses dibatasi dengan aturan keamanan: setiap pengguna hanya dapat membaca datanya sendiri dan data pesanan yang melibatkan dirinya. Saldo hanya dapat berubah bersama catatan mutasi yang diperiksa server. Dokumen verifikasi driver hanya dapat dibaca oleh pemiliknya dan admin LajuGo.</p>
 
 <h2>5. Lama penyimpanan</h2>
-<p>Data akun disimpan selama akun aktif. Catatan transaksi keuangan (pesanan yang sudah dibayar dan mutasi saldo) dapat kami simpan hingga 5 tahun untuk keperluan pembukuan dan penyelesaian sengketa, meskipun akun telah dihapus. Data tersebut tidak lagi dikaitkan dengan nama, email, atau nomor HP Anda.</p>
+<p>Data akun disimpan selama akun aktif. Catatan transaksi keuangan (pesanan yang sudah dibayar dan mutasi saldo) dapat kami simpan hingga 5 tahun untuk keperluan pembukuan dan penyelesaian sengketa, meskipun akun telah dihapus. Data tersebut tidak lagi dikaitkan dengan nama, email, atau nomor HP Anda. Dokumen verifikasi (foto KTP, SIM, STNK, swafoto) dari pendaftaran yang ditolak atau akun yang dihapus akan kami hapus paling lambat 30 hari kemudian.</p>
 
 <h2>6. Hak Anda & penghapusan akun</h2>
 <p>Anda dapat meminta salinan, perbaikan, atau penghapusan akun dan data Anda kapan saja. Lihat <a href="hapus-akun.html">halaman Hapus Akun</a>. Sebelum akun dihapus, saldo LajuPay yang tersisa akan kami selesaikan bersama Anda, dan saldo Pendapatan driver dapat ditarik terlebih dahulu.</p>

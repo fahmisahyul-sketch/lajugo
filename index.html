@@ -1450,6 +1450,37 @@ body{letter-spacing:-.005em;}
 
 .promo-scroll{padding:20px 20px 4px; scroll-padding-left:20px;}
 .moto-chip{width:44px; height:44px; border-radius:14px; background:rgba(30,154,74,.12); color:var(--green-dark); display:flex; align-items:center; justify-content:center;}
+
+.g-attr{font-size:.66rem; color:var(--ink-soft); text-align:right; padding:2px 4px;}
+.avatar{overflow:hidden; cursor:pointer;}
+.avatar img,.drv-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+.pf-photo-row{display:flex; align-items:center; gap:14px; margin:6px 0 14px;}
+.pf-avatar{margin:0; width:64px; height:64px; flex-shrink:0;}
+.drv-photo{width:52px; height:52px; border-radius:50%; overflow:hidden; background:var(--primary); color:#fff; font-weight:800; font-size:1.2rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.pc-top{justify-content:flex-start;}
+.pc-top .moto-chip{margin-left:auto;}
+.kyc-grid{display:flex; flex-direction:column; gap:8px; margin:8px 0 14px;}
+.kyc-item{display:flex; gap:12px; align-items:center; background:var(--surface); border:1.5px dashed rgba(15,62,99,.22); border-radius:14px; padding:10px;}
+.kyc-item.ok{border-style:solid; border-color:rgba(30,154,74,.35);}
+.kyc-thumb{width:64px; height:64px; border-radius:10px; background:var(--surface-2); flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:1.4rem;}
+.kyc-thumb img{width:100%; height:100%; object-fit:cover; cursor:zoom-in;}
+.kyc-text{flex:1; min-width:0;}
+.kyc-label{font-weight:700; font-size:.88rem;}
+.kyc-item.ok .kyc-label{color:var(--green-dark);}
+.kyc-hint{font-size:.74rem; color:var(--ink-soft); margin:2px 0 6px;}
+.kv{display:flex; justify-content:space-between; gap:12px; font-size:.82rem; padding:5px 0; border-bottom:1px solid var(--line);}
+.kv span{color:var(--ink-soft);} .kv b{text-align:right; font-weight:600;}
+.chk-list{display:flex; flex-direction:column; gap:6px; margin-bottom:10px;}
+.chk-list label{display:flex; gap:8px; align-items:flex-start; font-size:.82rem; background:var(--surface-2); border-radius:10px; padding:8px 10px;}
+.zoom-backdrop{align-items:center; justify-content:center; background:rgba(0,0,0,.88); padding:16px;}
+.zoom-backdrop img{max-width:100%; max-height:90vh; border-radius:10px;}
+
+.saved-chips{display:flex; gap:6px; overflow-x:auto; padding:0 2px 6px; scrollbar-width:none;}
+.saved-chips:empty{display:none;}
+.chip-addr{flex-shrink:0; border:1px solid rgba(15,62,99,.18); background:#fff; color:var(--ink); border-radius:999px; padding:6px 12px; font:inherit; font-size:.78rem; font-weight:600;}
+.chip-row{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 8px;}
+.save-addr{background:var(--surface-2); border-radius:12px; padding:10px; margin-bottom:8px;}
+.save-addr .field{margin:0;}
 @media (prefers-reduced-motion: reduce){
   .road-anim::before,.road-bike,.road-wind,.moto-puck::after,.radar i,.steps li.current .step-dot{animation:none !important;}
   .radar i{transform:scale(.8); opacity:.5;}
@@ -1652,11 +1683,17 @@ else {
   </div>
 </div>
 
+<!-- ZOOM FOTO -->
+<div class="modal-backdrop zoom-backdrop" id="zoom-modal"><img id="zoom-img" alt="Foto dokumen"></div>
+
 <!-- PROFILE MODAL -->
 <div class="modal-backdrop" id="profile-modal">
   <div class="modal-sheet">
     <div class="modal-title">Profil kamu</div>
-    <div class="modal-sub">Nama dan nomor WhatsApp dipakai driver untuk menghubungi kamu.</div>
+    <div class="modal-sub">Nama, foto, dan nomor WhatsApp dipakai driver untuk mengenali & menghubungi kamu.</div>
+    <div class="pf-photo-row"><div class="avatar pf-avatar" id="pf-avatar">P</div><div><button class="small-btn" id="pf-photo-btn" type="button">Ganti foto</button><div class="item-sub" style="margin-top:4px">Opsional. Wajah terlihat jelas.</div></div></div>
+    <input type="file" id="pf-photo-file" accept="image/*" style="display:none">
+    <div id="pf-saved"></div>
     <input class="field" id="pf-name" placeholder="Nama lengkap" autocomplete="name">
     <input class="field" id="pf-phone" placeholder="Nomor WhatsApp, mis. 0812xxxx" inputmode="tel" autocomplete="tel">
     <div class="eyebrow">Pembayaran default</div>
@@ -1691,7 +1728,7 @@ else {
 <section id="screen-akun" class="screen">
   <header class="sub-header no-back"><h2>Akun</h2></header>
   <div class="akun-body">
-    <div class="avatar" id="akun-avatar">P</div>
+    <div class="avatar" id="akun-avatar" role="button" title="Ganti foto">P</div>
     <div class="akun-name" id="akun-name">Pengguna LajuGo</div>
     <div class="akun-sub" id="akun-phone">Barru, Sulawesi Selatan</div>
     <div class="akun-list">
@@ -1702,7 +1739,7 @@ else {
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
       <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
       <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.7</span></div>
+      <div class="akun-item">Versi Aplikasi <span>0.8.1</span></div>
     </div>
     <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
@@ -1926,11 +1963,36 @@ function afterLocalWrite() { setTimeout(onData, 0); }
 
 // ---------- Profil pelanggan ----------
 function getProfile() {
-  if (Store.mode === "fb") { const u = Store.get("users", Store.me) || {}; return { name: u.name || "", phone: u.phone || "", pay: u.pay || "QRIS" }; }
+  if (Store.mode === "fb") { const u = Store.get("users", Store.me) || {}; return { name: u.name || "", phone: u.phone || "", pay: u.pay || "QRIS", photo: u.photo || "", saved: u.saved || [] }; }
   try { return JSON.parse(localStorage.getItem("lg_profile") || "{}"); } catch (e) { return {}; }
 }
+// Foto profil: foto yang diunggah, atau foto akun Google, atau huruf depan nama
+function avatarHTML(photo, name, gphoto) {
+  const src = safeImg(photo) || (gphoto && /^https:\/\/lh\d\.googleusercontent\.com\//.test(gphoto) ? gphoto : "");
+  return src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">` : esc((name || "P").trim().charAt(0).toUpperCase());
+}
+async function makeThumb(file, size, q) {
+  const big = await shrink(file, 900, 0.85);
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = size;
+      const s2 = Math.min(im.width, im.height);
+      c.getContext("2d").drawImage(im, (im.width - s2) / 2, (im.height - s2) / 2, s2, s2, 0, 0, size, size);
+      res(c.toDataURL("image/jpeg", q));
+    };
+    im.onerror = rej; im.src = big;
+  });
+}
+let pfPhoto = null;
+$("pf-photo-btn").addEventListener("click", () => $("pf-photo-file").click());
+$("pf-photo-file").addEventListener("change", async () => {
+  const f = $("pf-photo-file").files[0]; if (!f) return;
+  try { pfPhoto = await makeThumb(f, 256, 0.78); $("pf-avatar").innerHTML = avatarHTML(pfPhoto); }
+  catch (e) { showToast("Foto gagal diproses"); }
+});
 async function saveProfile(p) {
-  if (Store.mode === "fb") await guard(Store.upd("users", Store.me, { name: p.name, phone: p.phone, pay: p.pay }));
+  if (Store.mode === "fb") await guard(Store.upd("users", Store.me, { name: p.name, phone: p.phone, pay: p.pay, ...(p.photo ? { photo: p.photo } : {}), ...(p.saved ? { saved: p.saved } : {}) }));
   else try { localStorage.setItem("lg_profile", JSON.stringify(p)); } catch (e) {}
   renderAkun(); renderHome();
 }
@@ -1939,6 +2001,9 @@ function openProfile(cb) {
   profileCb = cb || null;
   const p = getProfile();
   $("pf-name").value = p.name || ""; $("pf-phone").value = p.phone || "";
+  const drawSaved = over => { const sv = over || getProfile().saved || []; $("pf-saved").innerHTML = sv.length ? `<div class="eyebrow" style="margin-top:4px">Alamat tersimpan</div>` + sv.map(x => `<div class="kv"><span>⭐ ${esc(x.label)}</span><b><button class="small-btn danger" type="button" data-svdel="${esc(x.label)}" style="padding:2px 10px">Hapus</button></b></div>`).join("") + `<div style="height:10px"></div>` : ""; $("pf-saved").querySelectorAll("[data-svdel]").forEach(b => b.addEventListener("click", async () => { drawSaved(await removeAddress(b.dataset.svdel)); })); };
+  drawSaved();
+  pfPhoto = null; $("pf-avatar").innerHTML = avatarHTML(p.photo, p.name, Store.user && Store.user.photoURL);
   profilePay = p.pay || "QRIS";
   setSeg($("pf-pay"), profilePay, v => { profilePay = v; });
   $("profile-modal").classList.add("show");
@@ -1948,7 +2013,7 @@ $("pf-cancel").addEventListener("click", () => { $("profile-modal").classList.re
 $("pf-save").addEventListener("click", async () => {
   const name = $("pf-name").value.trim(), phone = $("pf-phone").value.trim();
   if (!name || phone.replace(/\D/g, "").length < 9) { showToast("Isi nama & nomor WhatsApp yang valid"); return; }
-  await saveProfile({ name, phone, pay: profilePay });
+  await saveProfile({ ...getProfile(), name, phone, pay: profilePay, ...(pfPhoto ? { photo: pfPhoto } : {}) });
   $("profile-modal").classList.remove("show");
   showToast("Profil disimpan");
   const cb = profileCb; profileCb = null; cb && setTimeout(cb, 300);
@@ -2029,6 +2094,8 @@ $("gps-refresh-btn").addEventListener("click", () => { showToast("Memperbarui lo
 
 // Reverse geocoding & pencarian alamat via OpenStreetMap Nominatim
 async function reverseName(p, zoom) {
+  if (!GMAP && window.__gmP) await Promise.race([window.__gmP, new Promise(r => setTimeout(r, 4000))]);
+  if (GMAP) { try { return await reverseGoogle(p, zoom); } catch (e) {} }
   try {
     const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${p.lat}&lon=${p.lng}&zoom=${zoom || 17}&addressdetails=1`);
     const d = await r.json(), a = d.address || {};
@@ -2073,6 +2140,180 @@ function decodeRoute(s) {
   if (Array.isArray(s)) return s;
   return String(s).split(";").map(p => p.split(",").map(Number)).filter(p => p.length === 2 && !isNaN(p[0]) && !isNaN(p[1]));
 }
+// ---------- Google Maps (dipakai bila kunci API diisi; cadangan: OpenStreetMap) ----------
+// Isi dengan kunci API Google Maps (Google Cloud Console → Credentials). Biarkan "ISI_..." untuk memakai OpenStreetMap.
+const GMAPS_KEY = "ISI_GOOGLE_MAPS_KEY";
+let GMAP = false, GM = null, gTok = null;
+function loadGoogleMaps() {
+  return new Promise(resolve => {
+    if (!GMAPS_KEY || GMAPS_KEY.startsWith("ISI")) return resolve(false);
+    let done = false; const finish = v => { if (!done) { done = true; resolve(v); } };
+    window.gm_authFailure = () => {
+      GMAP = false; if (window.__LeafL) window.L = window.__LeafL;
+      showToast("Google Maps menolak kunci API — memakai peta cadangan");
+    };
+    window.__gmReady = async () => {
+      try {
+        const core = await google.maps.importLibrary("core");
+        const maps = await google.maps.importLibrary("maps");
+        const places = await google.maps.importLibrary("places");
+        const geo = await google.maps.importLibrary("geocoding");
+        GM = { ...core, ...maps, places, Geocoder: geo.Geocoder, event: core.event || google.maps.event };
+        window.__LeafL = window.L;
+        window.L = makeGoogleShim(GM);
+        GMAP = true; finish(true);
+      } catch (e) { console.warn("gmaps", e); finish(false); }
+    };
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAPS_KEY)}&v=weekly&language=id&region=ID&loading=async&callback=__gmReady`;
+    s.async = true; s.onerror = () => finish(false);
+    document.head.appendChild(s);
+    setTimeout(() => finish(false), 12000);
+  });
+}
+// Lapisan kecil yang meniru bagian Leaflet yang dipakai LajuGo, tapi digambar oleh Google Maps
+function makeGoogleShim(G) {
+  const toLL = p => Array.isArray(p) ? { lat: +p[0], lng: +p[1] } : { lat: +p.lat, lng: +p.lng };
+  const toBounds = b => {
+    if (b instanceof G.LatLngBounds) return b;
+    const bb = new G.LatLngBounds();
+    (b || []).forEach(p => bb.extend(toLL(p)));
+    return bb;
+  };
+  class HtmlMarker extends G.OverlayView {
+    constructor(ll, opt) {
+      super();
+      this.ll = toLL(ll); this.opt = opt || {}; this.h = {};
+      const ic = this.opt.icon || {};
+      this.anchor = ic.iconAnchor || [14, 34];
+      this.div = document.createElement("div");
+      this.div.style.position = "absolute";
+      this.div.style.zIndex = String(1000 + (this.opt.zIndexOffset || 0));
+      this.div.innerHTML = ic.html || "";
+      if (this.opt.interactive === false) this.div.style.pointerEvents = "none";
+      if (this.opt.draggable) {
+        this.div.style.cursor = "grab"; this.div.style.touchAction = "none";
+        if (G.OverlayView.preventMapHitsAndGesturesFrom) G.OverlayView.preventMapHitsAndGesturesFrom(this.div);
+        let start = null;
+        this.div.addEventListener("pointerdown", ev => {
+          const pr = this.getProjection(); if (!pr) return;
+          const a = pr.fromLatLngToContainerPixel(new G.LatLng(this.ll.lat, this.ll.lng));
+          start = { ax: a.x, ay: a.y, px: ev.clientX, py: ev.clientY };
+          try { this.div.setPointerCapture(ev.pointerId); } catch (e) {}
+          ev.preventDefault(); ev.stopPropagation();
+        });
+        this.div.addEventListener("pointermove", ev => {
+          if (!start) return;
+          const pr = this.getProjection(); if (!pr) return;
+          const ll = pr.fromContainerPixelToLatLng(new G.Point(start.ax + ev.clientX - start.px, start.ay + ev.clientY - start.py));
+          if (ll) this.setLatLng({ lat: ll.lat(), lng: ll.lng() });
+        });
+        const end = () => { if (!start) return; start = null; (this.h.dragend || []).forEach(f => f({ target: this })); };
+        this.div.addEventListener("pointerup", end);
+        this.div.addEventListener("pointercancel", end);
+      }
+    }
+    onAdd() { this.getPanes().overlayMouseTarget.appendChild(this.div); }
+    draw() {
+      const pr = this.getProjection(); if (!pr) return;
+      const pt = pr.fromLatLngToDivPixel(new G.LatLng(this.ll.lat, this.ll.lng)); if (!pt) return;
+      this.div.style.left = (pt.x - this.anchor[0]) + "px";
+      this.div.style.top = (pt.y - this.anchor[1]) + "px";
+    }
+    onRemove() { this.div.remove(); }
+    addTo(m) { this.setMap(m._g); m._layers.add(this); return this; }
+    setLatLng(p) { this.ll = toLL(p); this.draw(); return this; }
+    getLatLng() { return { lat: this.ll.lat, lng: this.ll.lng }; }
+    getElement() { return this.div; }
+    on(n, f) { (this.h[n] = this.h[n] || []).push(f); return this; }
+  }
+  function polyline(pts, o) {
+    o = o || {};
+    const opt = { path: (pts || []).map(toLL), strokeColor: o.color || "#1E9A4A", strokeOpacity: o.opacity == null ? 1 : o.opacity, strokeWeight: o.weight || 3, clickable: false };
+    if (o.dashArray) {
+      opt.strokeOpacity = 0;
+      opt.icons = [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 1, strokeColor: o.color || "#0F3E63", scale: o.weight || 2 }, offset: "0", repeat: "9px" }];
+    }
+    const p = new G.Polyline(opt);
+    return {
+      _p: p,
+      addTo(m) { p.setMap(m._g); m._layers.add(this); return this; },
+      setMap(x) { p.setMap(x); },
+      setLatLngs(a) { p.setPath(a.map(toLL)); return this; },
+      getBounds() { const b = new G.LatLngBounds(); p.getPath().forEach(x => b.extend(x)); return b; }
+    };
+  }
+  return {
+    __google: true,
+    map(el, opts) {
+      const g = new G.Map(el, {
+        center: { lat: DEFAULT_COORDS.lat, lng: DEFAULT_COORDS.lng }, zoom: 15,
+        disableDefaultUI: true, zoomControl: false, clickableIcons: false,
+        gestureHandling: "greedy", keyboardShortcuts: false
+      });
+      const m = {
+        _g: g, _layers: new Set(),
+        setView(ll, z) { g.setCenter(toLL(ll)); if (z) g.setZoom(z); return m; },
+        fitBounds(b, o) {
+          const pad = o && o.padding ? o.padding[0] : 30;
+          g.fitBounds(toBounds(b), pad);
+          if (o && o.maxZoom) G.event.addListenerOnce(g, "idle", () => { if (g.getZoom() > o.maxZoom) g.setZoom(o.maxZoom); });
+          return m;
+        },
+        on(n, f) { if (n === "click") g.addListener("click", e => f({ latlng: { lat: e.latLng.lat(), lng: e.latLng.lng() } })); return m; },
+        removeLayer(l) { if (l) { l.setMap(null); m._layers.delete(l); } return m; },
+        remove() { m._layers.forEach(l => l.setMap(null)); m._layers.clear(); try { G.event.clearInstanceListeners(g); } catch (e) {} el.innerHTML = ""; },
+        invalidateSize() {}
+      };
+      return m;
+    },
+    tileLayer() { return { addTo() { return this; } }; },
+    marker(ll, o) { return new HtmlMarker(ll, o); },
+    polyline,
+    divIcon(o) { return o; },
+    latLngBounds(a) { return toBounds(a); }
+  };
+}
+// Pencarian tempat Google (Places API New) — hasil berisi "pred", koordinat diambil saat dipilih
+async function searchPlaceGoogle(q, near) {
+  const P = GM.places;
+  if (!gTok) gTok = new P.AutocompleteSessionToken();
+  const r = await P.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+    input: q, sessionToken: gTok, language: "id", region: "id", includedRegionCodes: ["id"],
+    locationBias: { center: { lat: near.lat, lng: near.lng }, radius: 30000 }
+  });
+  return (r.suggestions || []).filter(s => s.placePrediction).slice(0, 6).map(s => ({ name: s.placePrediction.text.toString(), pred: s.placePrediction }));
+}
+async function resolveGooglePlace(x) {
+  const pl = x.pred.toPlace();
+  await pl.fetchFields({ fields: ["location", "displayName", "formattedAddress"] });
+  gTok = null;
+  const addr = String(pl.formattedAddress || "").split(",").slice(0, 2).join(",").trim();
+  const nm = pl.displayName && addr && !addr.startsWith(pl.displayName) ? pl.displayName + ", " + addr : (pl.displayName || addr || x.name);
+  return { lat: pl.location.lat(), lng: pl.location.lng(), name: nm };
+}
+async function reverseGoogle(p, zoom) {
+  const r = await new GM.Geocoder().geocode({ location: { lat: +p.lat, lng: +p.lng }, language: "id" });
+  const res = (r.results || [])[0]; if (!res) throw new Error("no result");
+  const comp = t => { const c = (res.address_components || []).find(a => a.types.includes(t)); return c ? c.long_name : ""; };
+  if (zoom === 14) {
+    const name = comp("administrative_area_level_4") || comp("sublocality") || comp("administrative_area_level_3") || comp("locality") || "Lokasi kamu";
+    const region = comp("administrative_area_level_2");
+    return region ? `${name}, ${region}` : name;
+  }
+  const parts = [comp("route") && (comp("route") + (comp("street_number") ? " " + comp("street_number") : "")), comp("administrative_area_level_4") || comp("sublocality"), comp("administrative_area_level_3") || comp("locality")].filter(Boolean);
+  return parts.slice(0, 3).join(", ") || String(res.formatted_address || "").split(",").slice(0, 3).join(",");
+}
+// Koordinat yang ditempel dari Google Maps / WhatsApp: "-4.41, 119.63", "...@-4.41,119.63,17z", "q=-4.41,119.63"
+function parseCoords(q) {
+  const d = String(q).match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/);
+  if (d) return { lat: +d[1], lng: +d[2] };
+  const m = String(q).match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);
+  if (!m) return null;
+  const lat = +m[1], lng = +m[2];
+  return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+}
+
 function makeMap(el, center) {
   const m = L.map(el, { zoomControl: false, attributionControl: false }).setView([center.lat, center.lng], 15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
@@ -2097,7 +2338,7 @@ function mountPicker(host, cfg) {
   host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div></div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
       ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
-      : `<div class="loc-field" data-pt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><input class="lf-input" data-in="${p.key}" placeholder="Cari alamat / tempat…" autocomplete="off"></div><button class="lf-btn" data-search="${p.key}" type="button" aria-label="Cari">🔍</button>${p.gps ? `<button class="lf-btn" data-gps="${p.key}" type="button" aria-label="Pakai GPS">📍</button>` : ""}</div><div class="lf-results" data-res="${p.key}"></div>`
+      : `<div class="loc-field" data-pt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><input class="lf-input" data-in="${p.key}" placeholder="Cari tempat, atau tempel lokasi Google Maps" autocomplete="off"></div><button class="lf-btn" data-search="${p.key}" type="button" aria-label="Cari">🔍</button>${p.gps ? `<button class="lf-btn" data-gps="${p.key}" type="button" aria-label="Pakai GPS">📍</button>` : ""}<button class="lf-btn" data-star="${p.key}" type="button" aria-label="Simpan alamat ini">☆</button></div><div class="saved-chips" data-chips="${p.key}"></div><div class="lf-results" data-res="${p.key}"></div>`
     ).join("");
   const hint = host.querySelector(".pk-hint");
   const center = (cfg.points.find(p => p.fixed) || {}).fixed || currentOrigin();
@@ -2146,16 +2387,38 @@ function mountPicker(host, cfg) {
     if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
     place(b.dataset.gps, userCoords);
   }));
+  function drawChips(over) {
+    const sv = over || getProfile().saved || [];
+    host.querySelectorAll("[data-chips]").forEach(c => {
+      c.innerHTML = sv.map((x, i) => `<button type="button" class="chip-addr" data-sv="${i}">⭐ ${esc(x.label)}</button>`).join("");
+      c.querySelectorAll("[data-sv]").forEach(b => b.addEventListener("click", () => { const x = sv[+b.dataset.sv]; place(c.dataset.chips, x, x.name || x.label); }));
+    });
+  }
+  drawChips();
+  host.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
+    const key = b.dataset.star, pt = st[key], res = host.querySelector(`[data-res="${key}"]`);
+    if (!pt) { showToast("Pilih titiknya dulu, lalu ketuk ☆ untuk menyimpan"); return; }
+    res.innerHTML = `<div class="save-addr"><div class="item-sub">Simpan titik ini sebagai:</div><div class="chip-row">${["Rumah", "Kantor", "Kos", "Sekolah"].map(l => `<button type="button" class="chip-addr" data-lbl="${l}">${l}</button>`).join("")}</div><div class="two"><input class="field" data-lblin placeholder="atau nama lain, mis. Rumah Ibu" maxlength="20"><button class="small-btn" type="button" data-lblok>Simpan</button></div></div>`;
+    const go = async l => { l = (l || "").trim(); if (!l) { showToast("Isi nama alamatnya"); return; } const sv = await saveAddress(l, pt); res.innerHTML = ""; drawChips(sv); showToast("Alamat \"" + l + "\" disimpan"); };
+    res.querySelectorAll("[data-lbl]").forEach(x => x.addEventListener("click", () => go(x.dataset.lbl)));
+    res.querySelector("[data-lblok]").addEventListener("click", () => go(res.querySelector("[data-lblin]").value));
+  }));
   const doSearch = async key => {
     const inp = host.querySelector(`[data-in="${key}"]`), res = host.querySelector(`[data-res="${key}"]`);
     const q = inp.value.trim();
+    const pc = parseCoords(q);
+    if (pc) { res.innerHTML = ""; place(key, pc); showToast("Lokasi dari koordinat dipasang"); return; }
     if (q.length < 3) { showToast("Ketik minimal 3 huruf"); return; }
     res.innerHTML = `<div class="quote-empty">Mencari…</div>`;
-    let list = getRestos().filter(r => r.name.toLowerCase().includes(q.toLowerCase())).map(r => ({ lat: r.lat, lng: r.lng, name: r.name }));
-    try { list = list.concat(await searchPlace(q, currentOrigin())); } catch (e) {}
-    if (!list.length) { res.innerHTML = `<div class="quote-empty">Tidak ketemu. Coba ketuk langsung di peta.</div>`; return; }
-    res.innerHTML = list.slice(0, 6).map((x, i) => `<button class="lf-res" data-i="${i}" type="button">📍 ${esc(x.name)}</button>`).join("");
-    res.querySelectorAll(".lf-res").forEach(b => b.addEventListener("click", () => { const x = list[+b.dataset.i]; res.innerHTML = ""; place(key, x, x.name); }));
+    let list = localMatches(q);
+    try { list = list.concat(GMAP ? await searchPlaceGoogle(q, currentOrigin()) : await searchPlace(q, currentOrigin())); } catch (e) { console.warn(e); }
+    if (!list.length) { res.innerHTML = `<div class="quote-empty">Belum ketemu. Ketuk langsung di peta lalu geser pin, atau tempel koordinat dari Google Maps (tekan lama titiknya di Google Maps, lalu salin angka yang muncul).</div>`; return; }
+    res.innerHTML = list.slice(0, 7).map((x, i) => `<button class="lf-res" data-i="${i}" type="button">${x.tag || "📍"} ${esc(x.name)}</button>`).join("") + (GMAP ? `<div class="g-attr">Hasil pencarian oleh Google</div>` : "");
+    res.querySelectorAll(".lf-res").forEach(b => b.addEventListener("click", async () => {
+      let x = list[+b.dataset.i];
+      if (x.pred) { b.textContent = "Mengambil lokasi…"; try { x = await resolveGooglePlace(x); } catch (e) { showToast("Gagal mengambil lokasi tempat"); return; } }
+      res.innerHTML = ""; place(key, x, x.name);
+    }));
   };
   host.querySelectorAll("[data-search]").forEach(b => b.addEventListener("click", () => doSearch(b.dataset.search)));
   host.querySelectorAll("[data-in]").forEach(inp => {
@@ -2293,6 +2556,25 @@ $("search-input").addEventListener("input", renderSearch);
 
 // ---------- Makan: resto, menu, keranjang ----------
 let cart = { restoId: null, items: {} };
+function getPlaces() { return Store.all("places").filter(x => !x.deleted); }
+const normTxt = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+function localMatches(q) {
+  const words = normTxt(q).split(" ").filter(Boolean);
+  const hit = t => { const n = normTxt(t); return words.every(w => n.includes(w)); };
+  const out = [];
+  (getProfile().saved || []).forEach(x => { if (hit(x.label + " " + x.name)) out.push({ lat: x.lat, lng: x.lng, name: x.name || x.label, tag: "⭐ " + x.label }); });
+  getPlaces().forEach(x => { if (hit(x.name + " " + (x.area || "") + " " + (x.cat || ""))) out.push({ lat: x.lat, lng: x.lng, name: x.name + (x.area ? ", " + x.area : ""), tag: "✅" }); });
+  getRestos().forEach(r => { if (hit(r.name)) out.push({ lat: r.lat, lng: r.lng, name: r.name, tag: "🍽️" }); });
+  return out;
+}
+async function saveAddress(label, pt) {
+  const p = getProfile(), saved = (p.saved || []).filter(x => normTxt(x.label) !== normTxt(label));
+  saved.unshift({ label: label.slice(0, 20), name: (pt.name || "").slice(0, 80), lat: +(+pt.lat).toFixed(6), lng: +(+pt.lng).toFixed(6) });
+  if (saved.length > 8) { showToast("Maksimal 8 alamat tersimpan — yang paling lama dihapus"); saved.length = 8; }
+  await saveProfile({ ...p, saved });
+  return saved;
+}
+async function removeAddress(label) { const p = getProfile(), saved = (p.saved || []).filter(x => x.label !== label); await saveProfile({ ...p, saved }); return saved; }
 function getRestos() { const r = Store.all("restos"); return r.length ? r.filter(x => !x.deleted) : SEED_RESTOS; }
 function getResto(id) { return getRestos().find(r => r.id === id); }
 function cartLines() {
@@ -2623,7 +2905,7 @@ function renderTracking() {
   if (o.driverId && o.status !== "cancelled") {
     const dr = Store.get("drivers", o.driverId) || {}, rating = driverRating(o.driverId), un = unreadCount(o.id, "cust");
     pc.classList.remove("hidden");
-    pc.innerHTML = `<div class="pc-top"><div class="item-main"><div class="item-title">${esc(o.driverName || "Mitra LajuGo")}</div><div class="item-sub">${esc(o.driverVehicle || "")}</div><div class="rating">★ ${rating ? rating.avg.toFixed(1) : "Baru"} ${rating ? `<span style="color:var(--ink-soft)">(${rating.n} ulasan)</span>` : ""}</div></div><div class="moto-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/><path d="M8.5 12.5h4.5"/></svg></div></div>
+    pc.innerHTML = `<div class="pc-top"><div class="drv-photo">${avatarHTML(dr.photo, o.driverName)}</div><div class="item-main" style="flex:1;margin-left:12px"><div class="item-title">${esc(o.driverName || "Mitra LajuGo")}</div><div class="item-sub">${esc(o.driverVehicle || "")}</div><div class="rating">★ ${rating ? rating.avg.toFixed(1) : "Baru"} ${rating ? `<span style="color:var(--ink-soft)">(${rating.n} ulasan)</span>` : ""}</div></div><div class="moto-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/><path d="M8.5 12.5h4.5"/></svg></div></div>
       ${o.status === "lunas" ? "" : `<div class="contact-row"><button id="tr-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.driverPhone || dr.phone)}</div>`}`;
     const c = $("tr-chat"); if (c) c.addEventListener("click", () => openChat(o.id, "cust"));
   } else pc.classList.add("hidden");
@@ -2740,7 +3022,7 @@ document.querySelectorAll("#riwayat-tabs button").forEach(b => b.addEventListene
 // ---------- Akun ----------
 function renderAkun() {
   const p = getProfile(), u = Store.user;
-  $("akun-avatar").textContent = (p.name || "P").trim().charAt(0).toUpperCase();
+  $("akun-avatar").innerHTML = avatarHTML(p.photo, p.name, u && u.photoURL);
   $("akun-name").textContent = p.name || "Pengguna LajuGo";
   $("akun-phone").textContent = [p.phone, u && u.email].filter(Boolean).join(" • ") || "Barru, Sulawesi Selatan";
   $("akun-pay-val").textContent = p.pay || "QRIS";
@@ -2749,6 +3031,7 @@ function renderAkun() {
   $("logout-btn").style.display = Store.mode === "fb" ? "block" : "none";
 }
 $("akun-edit").addEventListener("click", () => openProfile());
+$("akun-avatar").addEventListener("click", () => openProfile());
 const SUPPORT_EMAIL = "fahmisahyul@gmail.com";
 $("akun-privacy").addEventListener("click", () => { location.href = "privacy.html"; });
 $("akun-delete").addEventListener("click", async () => {
@@ -2987,20 +3270,64 @@ function driverActiveCard(o) {
     <input type="file" id="drv-file" accept="image/*" capture="environment" style="display:none">
   </div>`;
 }
+function thumbFromDataUrl(src, size) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = size;
+      const s2 = Math.min(im.width, im.height);
+      c.getContext("2d").drawImage(im, (im.width - s2) / 2, (im.height - s2) / 2, s2, s2, 0, 0, size, size);
+      res(c.toDataURL("image/jpeg", 0.8));
+    };
+    im.onerror = rej; im.src = src;
+  });
+}
+function bindZoom(root) {
+  root.querySelectorAll("[data-zoom]").forEach(t => t.addEventListener("click", () => {
+    const d = Store.get("kyc", t.dataset.zoom), img = d && safeImg(d.img); if (!img) return;
+    $("zoom-img").src = img; $("zoom-modal").classList.add("show");
+  }));
+}
+$("zoom-modal").addEventListener("click", () => $("zoom-modal").classList.remove("show"));
+const KYC_DOCS = [
+  ["wajah", "Pas foto wajah", "Jelas, tanpa masker & kacamata hitam. Jadi foto profil driver."],
+  ["ktp", "Foto KTP", "Seluruh kartu terlihat dan tulisan terbaca."],
+  ["selfie", "Selfie memegang KTP", "Wajah dan KTP terlihat jelas dalam satu foto."],
+  ["sim", "Foto SIM C", "Masih berlaku, tulisan terbaca."],
+  ["stnk", "Foto STNK", "Pajak masih berlaku, plat sesuai motor."],
+  ["motor", "Foto motor", "Tampak samping, plat nomor terlihat."]
+];
+const kycDoc = (u, t) => Store.get("kyc", u + "_" + t);
+function kycRows(u, editable) {
+  return `<div class="kyc-grid">${KYC_DOCS.map(([t, label, hint]) => {
+    const d = kycDoc(u, t), img = d && safeImg(d.img);
+    return `<div class="kyc-item ${img ? "ok" : ""}">
+      <div class="kyc-thumb" ${img ? `data-zoom="${u}_${t}"` : ""}>${img ? `<img src="${img}" alt="${esc(label)}">` : `<span>📷</span>`}</div>
+      <div class="kyc-text"><div class="kyc-label">${esc(label)} ${img ? "✓" : ""}</div><div class="kyc-hint">${esc(hint)}</div>
+      ${editable ? `<button class="small-btn" type="button" data-kyc="${t}">${img ? "Ganti" : "Ambil foto"}</button>` : ""}</div></div>`;
+  }).join("")}</div>`;
+}
 function registerForm(app) {
-  const p = getProfile();
-  return `${app && app.status === "rejected" ? `<div class="warn-box">Pendaftaran sebelumnya ditolak admin. Periksa data lalu kirim ulang.</div>` : ""}
+  const p = getProfile(), a = app || {};
+  return `${a.status === "rejected" ? `<div class="warn-box"><b>Pendaftaran perlu diperbaiki.</b><br>${esc(a.rejectNote || "Periksa kembali data dan foto dokumen.")}</div>` : ""}
     <div class="eyebrow">Daftar jadi mitra LajuGo</div>
-    <input class="field" id="ap-name" placeholder="Nama lengkap sesuai KTP" maxlength="40" value="${esc(p.name || "")}">
-    <input class="field" id="ap-phone" placeholder="Nomor WhatsApp" inputmode="tel" maxlength="16" value="${esc(p.phone || "")}">
-    <input class="field" id="ap-veh" placeholder="Kendaraan & plat, mis. Honda Beat DD 1234 KJ" maxlength="60">
+    <div class="info-box">Siapkan KTP, SIM C, STNK, dan motor yang akan dipakai. Data & foto dokumen hanya bisa dilihat admin LajuGo untuk verifikasi.</div>
+    <input class="field" id="ap-name" placeholder="Nama lengkap sesuai KTP" maxlength="40" value="${esc(a.name || p.name || "")}">
+    <input class="field" id="ap-nik" placeholder="NIK (16 digit, sesuai KTP)" inputmode="numeric" maxlength="16" value="${esc(a.nik || "")}">
+    <input class="field" id="ap-phone" placeholder="Nomor WhatsApp" inputmode="tel" maxlength="16" value="${esc(a.phone || p.phone || "")}">
+    <div class="two"><input class="field" id="ap-veh" placeholder="Motor, mis. Honda Beat" maxlength="40" value="${esc(a.vehicleModel || "")}"><input class="field" id="ap-plate" placeholder="Plat, mis. DD 1234 KJ" maxlength="12" style="text-transform:uppercase" value="${esc(a.plate || "")}"></div>
+    <div class="two"><input class="field" id="ap-sim" placeholder="Nomor SIM C" inputmode="numeric" maxlength="16" value="${esc(a.simNo || "")}"><input class="field" id="ap-simexp" type="date" title="SIM berlaku sampai" value="${esc(a.simExp || "")}"></div>
+    <div class="gps-note" style="text-align:left;margin:-4px 0 12px">Tanggal di kanan: SIM berlaku sampai.</div>
+    <div class="eyebrow">Foto dokumen</div>
+    ${kycRows(Store.me, true)}
+    <input type="file" id="kyc-file" accept="image/*" style="display:none">
     <div class="eyebrow">Layanan yang diambil</div>
     <div class="chk-row">${["ride", "antar", "makan"].map(k => `<label><input type="checkbox" class="ap-svc" value="${k}" checked> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
     <div class="eyebrow">Rekening untuk penarikan saldo</div>
-    <input class="field" id="ap-bank" placeholder="Nama bank / e-wallet" maxlength="30">
-    <input class="field" id="ap-rek" placeholder="Nomor rekening" inputmode="numeric" maxlength="24">
-    <input class="field" id="ap-owner" placeholder="Nama pemilik rekening" maxlength="40">
-    <div class="gps-note" style="margin:0 0 10px">Admin akan menghubungi via WhatsApp untuk cek KTP, SIM & STNK.</div>
+    <input class="field" id="ap-bank" placeholder="Nama bank / e-wallet" maxlength="30" value="${esc(a.bank || "")}">
+    <input class="field" id="ap-rek" placeholder="Nomor rekening" inputmode="numeric" maxlength="24" value="${esc(a.rek || "")}">
+    <input class="field" id="ap-owner" placeholder="Nama pemilik rekening" maxlength="40" value="${esc(a.owner || "")}">
+    <div class="gps-note" style="margin:0 0 10px">Nama pemilik rekening sebaiknya sama dengan nama di KTP.</div>
     <button class="primary-btn" id="ap-send">Kirim pendaftaran</button>`;
 }
 function renderDriver() {
@@ -3009,14 +3336,42 @@ function renderDriver() {
   if (el.contains(document.activeElement) && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
   const me = Store.me, drv = Store.get("drivers", me), app = Store.get("applications", me);
   if (!drv) {
-    if (app && app.status === "pending") { el.innerHTML = `<div class="empty-state"><div class="big">⏳</div>Pendaftaran kamu menunggu persetujuan admin.</div>`; return; }
+    if (app && app.status === "pending") {
+      el.innerHTML = `<div class="empty-state" style="padding:40px 20px 20px"><div class="big">⏳</div><b>Pendaftaran sedang diverifikasi</b><br>Admin memeriksa data & foto dokumenmu, biasanya 1–2 hari kerja. Kamu akan dihubungi lewat WhatsApp.</div>${kycRows(me, false)}`;
+      bindZoom(el); return;
+    }
+    // simpan isian yang sedang diketik supaya tidak hilang saat layar diperbarui (mis. setelah unggah foto)
+    const keep = {}; ["ap-name", "ap-nik", "ap-phone", "ap-veh", "ap-plate", "ap-sim", "ap-simexp", "ap-bank", "ap-rek", "ap-owner"].forEach(id => { const x = $(id); if (x) keep[id] = x.value; });
+    const svcKeep = el.querySelector(".ap-svc") ? [...el.querySelectorAll(".ap-svc")].map(c => c.checked) : null;
     el.innerHTML = registerForm(app);
+    Object.entries(keep).forEach(([id, v]) => { const x = $(id); if (x) x.value = v; });
+    if (svcKeep) el.querySelectorAll(".ap-svc").forEach((c, i) => c.checked = svcKeep[i]);
+    bindZoom(el);
+    let kycType = "";
+    el.querySelectorAll("[data-kyc]").forEach(b => b.addEventListener("click", () => { kycType = b.dataset.kyc; $("kyc-file").click(); }));
+    $("kyc-file").addEventListener("change", async () => {
+      const f = $("kyc-file").files[0]; if (!f || !kycType) return;
+      const btn = el.querySelector(`[data-kyc="${kycType}"]`); if (btn) { btn.disabled = true; btn.textContent = "Mengunggah…"; }
+      try {
+        let img = await shrink(f, 1100, 0.62);
+        if (img.length > 380000) img = await shrink(f, 850, 0.55);
+        if (img.length > 380000) { showToast("Foto terlalu besar, coba lagi"); return; }
+        const r = await guard(Store.set("kyc", me + "_" + kycType, { uid: me, type: kycType, img, at: Date.now() }));
+        if (r !== "__err") showToast("Foto tersimpan");
+      } catch (e) { showToast("Foto gagal diproses"); }
+      finally { $("kyc-file").value = ""; afterLocalWrite(); }
+    });
     $("ap-send").addEventListener("click", async () => {
-      const f = ["ap-name", "ap-phone", "ap-veh", "ap-bank", "ap-rek", "ap-owner"].map(i => $(i).value.trim());
+      const v = id => $(id).value.trim();
       const services = [...el.querySelectorAll(".ap-svc:checked")].map(c => c.value);
-      if (f.some(v => !v) || !services.length) { showToast("Lengkapi semua data & pilih layanan"); return; }
-      const r = await guard(Store.set("applications", me, { name: f[0], phone: f[1], vehicle: f[2], bank: f[3], rek: f[4], owner: f[5], services, email: (Store.user && Store.user.email) || "", status: "pending", at: Date.now() }));
-      if (r !== "__err") showToast("Pendaftaran terkirim");
+      const nik = v("ap-nik").replace(/\D/g, ""), plate = v("ap-plate").toUpperCase().replace(/\s+/g, " ");
+      if (["ap-name", "ap-phone", "ap-veh", "ap-plate", "ap-sim", "ap-simexp", "ap-bank", "ap-rek", "ap-owner"].some(id => !v(id)) || !services.length) { showToast("Lengkapi semua data & pilih layanan"); return; }
+      if (nik.length !== 16) { showToast("NIK harus 16 digit"); return; }
+      if (new Date(v("ap-simexp")) < new Date()) { showToast("Masa berlaku SIM sudah habis"); return; }
+      const missing = KYC_DOCS.filter(([t]) => !kycDoc(me, t));
+      if (missing.length) { showToast("Foto belum lengkap: " + missing.map(x => x[1]).join(", ")); return; }
+      const r = await guard(Store.set("applications", me, { name: v("ap-name"), nik, phone: v("ap-phone"), vehicleModel: v("ap-veh"), plate, vehicle: v("ap-veh") + " " + plate, simNo: v("ap-sim"), simExp: v("ap-simexp"), bank: v("ap-bank"), rek: v("ap-rek"), owner: v("ap-owner"), services, email: (Store.user && Store.user.email) || "", status: "pending", at: Date.now() }));
+      if (r !== "__err") showToast("Pendaftaran terkirim, menunggu verifikasi");
       afterLocalWrite();
     });
     return;
@@ -3026,7 +3381,7 @@ function renderDriver() {
   const day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const today = Store.all("orders").filter(o => o.driverId === me && o.status === "lunas" && (o.settledAt || o.verifiedAt || o.createdAt) >= day0.getTime());
   const rating = driverRating(me);
-  let h = `<div class="switch-row"><div><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
+  let h = `<div class="switch-row"><div class="drv-photo" style="margin-right:12px">${avatarHTML(drv.photo, drv.name)}</div><div style="flex:1"><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
     <div class="stat-grid"><div class="stat"><div class="s-label">Pendapatan</div><div class="s-val">${formatRp(w.drv)}</div></div><div class="stat"><div class="s-label">Deposit</div><div class="s-val">${formatRp(w.dep)}</div></div></div>
     <div class="item-sub" style="margin:-4px 0 10px">Hari ini: ${today.length} trip • ${formatRp(today.reduce((s, o) => s + (o.driverShare || 0), 0))}</div>
     <div class="tabs" id="drv-tabs">${[["order", "Order"], ["dompet", "Dompet"], ["profil", "Profil"]].map(t => `<button data-dt="${t[0]}" class="${drvTab === t[0] ? "on" : ""}">${t[1]}</button>`).join("")}</div>`;
@@ -3048,7 +3403,7 @@ function renderDriver() {
     h += `<div class="eyebrow">Layanan yang diambil</div>
       <div class="chk-row">${["ride", "antar", "makan"].map(k => `<label><input type="checkbox" class="pf-svc" value="${k}" ${services.includes(k) ? "checked" : ""}> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
       <input class="field" id="pf-dphone" value="${esc(drv.phone || "")}" placeholder="Nomor WhatsApp" inputmode="tel">
-      <input class="field" id="pf-dveh" value="${esc(drv.vehicle || "")}" placeholder="Kendaraan & plat">
+      <div class="kv"><span>Motor terverifikasi</span><b>${esc(drv.vehicle || "-")}</b></div><div class="gps-note" style="text-align:left;margin:4px 0 10px">Ganti motor? Hubungi admin untuk verifikasi STNK baru.</div>
       <div class="item-sub" style="margin-bottom:10px">Rekening penarikan: ${esc(a.bank || "-")} • ${esc(a.rek || "-")} a.n. ${esc(a.owner || "-")} (ubah lewat admin)</div>
       <button class="primary-btn" id="pf-dsave">Simpan profil</button>`;
   }
@@ -3105,7 +3460,7 @@ function renderDriver() {
   on("pf-dsave", () => {
     const sv = [...el.querySelectorAll(".pf-svc:checked")].map(c => c.value);
     if (!sv.length) { showToast("Pilih minimal satu layanan"); return; }
-    guard(Store.upd("drivers", me, { services: sv, phone: $("pf-dphone").value.trim(), vehicle: $("pf-dveh").value.trim() || drv.vehicle }));
+    guard(Store.upd("drivers", me, { services: sv, phone: $("pf-dphone").value.trim() }));
     showToast("Profil driver disimpan"); afterLocalWrite();
   });
 }
@@ -3155,7 +3510,7 @@ function renderAdmin() {
   const set = Store.get("settings", "app") || {}, t = tariff(), c = pendingCounts();
   const orders = Store.all("orders"), day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const wallets = Store.all("wallets"), floatCust = wallets.reduce((s, w) => s + (+w.cust || 0), 0), drvSum = wallets.reduce((s, w) => s + (+w.drv || 0), 0), depSum = wallets.reduce((s, w) => s + (+w.dep || 0), 0);
-  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["tarif", "Tarif"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
+  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
   if (admTab === "ringkas") {
     const todayO = orders.filter(o => o.createdAt >= day0.getTime()), lunas = orders.filter(o => o.status === "lunas");
     const net = lunas.reduce((s, o) => s + (o.platformNet || 0), 0);
@@ -3209,10 +3564,23 @@ function renderAdmin() {
     }).join("") || `<div class="empty-state">Tidak ada yang menunggu.</div>`);
   } else if (admTab === "mitra") {
     const apps = Store.all("applications").filter(a => a.status === "pending");
-    h += `<div class="eyebrow">Pendaftaran mitra (${apps.length})</div>` + (apps.map(a => `<div class="card-block"><div class="item-title">${esc(a.name)} • ${esc(a.phone || "")}</div>
-      <div class="item-sub">${esc(a.vehicle)} • layanan: ${(a.services || ["ride", "antar", "makan"]).map(k => KIND_ICON[k]).join(" ")} • ${esc(a.email || "")}</div><div class="item-sub">${esc(a.bank)} ${esc(a.rek)} a.n. ${esc(a.owner)}</div>
+    apps.forEach(a => { if (Store.mode === "fb") Store.listen("kyc", { where: ["uid", "==", a.id] }, onData); });
+    const simOk = a => a.simExp && new Date(a.simExp) >= new Date();
+    h += `<div class="eyebrow">Pendaftaran mitra (${apps.length})</div>` + (apps.map(a => `<div class="card-block kyc-review">
+      <div class="item-title">${esc(a.name)}</div>
+      <div class="kv"><span>NIK</span><b>${esc(a.nik || "-")}</b></div>
+      <div class="kv"><span>WhatsApp</span><b>${esc(a.phone || "-")}</b></div>
+      <div class="kv"><span>Motor</span><b>${esc(a.vehicleModel || a.vehicle || "-")} • ${esc(a.plate || "")}</b></div>
+      <div class="kv"><span>SIM C</span><b>${esc(a.simNo || "-")} • s.d. ${esc(a.simExp || "-")} ${a.simExp ? (simOk(a) ? "✅" : "⚠️ habis") : ""}</b></div>
+      <div class="kv"><span>Rekening</span><b>${esc(a.bank || "")} ${esc(a.rek || "")} a.n. ${esc(a.owner || "")}</b></div>
+      <div class="kv"><span>Layanan</span><b>${(a.services || ["ride", "antar", "makan"]).map(k => KIND_LABEL[k].replace("LajuGo ", "")).join(", ")}</b></div>
+      ${kycRows(a.id, false)}
+      <div class="eyebrow" style="margin-top:10px">Cek sebelum menyetujui</div>
+      <div class="chk-list">${["Wajah di selfie sama dengan pas foto & foto KTP", "Nama & NIK di form sama dengan KTP", "SIM C asli dan masih berlaku", "Plat di STNK sama dengan plat di foto motor", "Nama rekening sama dengan nama KTP"].map((c, i) => `<label><input type="checkbox" class="chk-${esc(a.id)}"> ${c}</label>`).join("")}</div>
       <div class="contact-row">${contactLinks(a.phone)}</div>
-      <div class="row-btns"><button class="primary-btn" data-appok="${esc(a.id)}">Setujui</button><button class="ghost-btn" data-appno="${esc(a.id)}" style="margin-top:6px">Tolak</button></div></div>`).join("") || `<div class="empty-state">Tidak ada pendaftar.</div>`);
+      <button class="primary-btn" data-appok="${esc(a.id)}">Setujui jadi mitra</button>
+      <input class="field" id="rej-${esc(a.id)}" placeholder="Alasan penolakan, mis. foto KTP buram" style="margin-top:12px">
+      <button class="ghost-btn" data-appno="${esc(a.id)}" style="margin-top:0">Minta perbaikan / tolak</button></div>`).join("") || `<div class="empty-state">Tidak ada pendaftar.</div>`);
     const drs = Store.all("drivers");
     h += `<div class="eyebrow" style="margin-top:18px">Daftar driver (${drs.length})</div>` + (drs.map(d => {
       const r = driverRating(d.id), isOn = onlineDrivers().some(x => x.id === d.id);
@@ -3230,6 +3598,18 @@ function renderAdmin() {
       <div class="chk-row"><label><input type="checkbox" id="promo-active" ${t.promo.active ? "checked" : ""}> Promo aktif</label></div>
       <div class="info-box">Contoh: ojek 3 km = ${formatRp(calcFare("ride", 3))} • kirim paket kecil 3 km = ${formatRp(calcFare("antar", 3, "kecil"))} • ongkir makan 3 km = ${formatRp(calcFare("makan", 3))}</div>
       <button class="primary-btn" id="tarif-save">Simpan tarif</button>`;
+  } else if (admTab === "tempat") {
+    const ps = getPlaces().sort((a, b) => a.name.localeCompare(b.name));
+    h += `<div class="info-box">Tempat di sini muncul paling atas saat pelanggan mencari (tanda ✅). Isi tempat yang sering dicari tapi tidak ketemu: masjid, sekolah, pasar, kantor desa, kos, warung, lorong.</div>
+      <div class="eyebrow">Tambah tempat</div>
+      <input class="field" id="np-name" placeholder="Nama tempat, mis. Masjid Raya Barru" maxlength="50">
+      <div class="two"><input class="field" id="np-area" placeholder="Desa/kelurahan" maxlength="30"><input class="field" id="np-cat" placeholder="Jenis, mis. masjid" maxlength="20"></div>
+      <input class="field" id="np-loc" placeholder="Tempel koordinat / link Google Maps">
+      <div class="row-btns" style="margin-top:-4px"><button class="small-btn" id="np-gps" type="button">📍 Pakai lokasi saya sekarang</button></div>
+      <div class="gps-note" style="text-align:left;margin:6px 0 10px">Cara ambil koordinat: di Google Maps, tekan lama titik tempatnya → angka seperti -4.41, 119.63 muncul di kolom cari → salin lalu tempel di sini. Atau berdiri di tempatnya lalu tekan tombol lokasi.</div>
+      <button class="primary-btn" id="np-add">Simpan tempat</button>
+      <div class="eyebrow" style="margin-top:16px">Daftar tempat (${ps.length})</div>` +
+      (ps.map(x => `<div class="card-block"><div class="oc-head"><div><div class="item-title">${esc(x.name)}</div><div class="item-sub">${esc([x.cat, x.area].filter(Boolean).join(" • "))} • ${(+x.lat).toFixed(5)}, ${(+x.lng).toFixed(5)}</div></div><button class="small-btn danger" data-pdel="${esc(x.id)}">Hapus</button></div></div>`).join("") || `<div class="empty-state">Belum ada tempat.</div>`);
   } else {
     const rs = getRestos(), o = currentOrigin();
     h += rs.map(r => `<div class="card-block"><div class="oc-head"><div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name)}</div><button class="small-btn ${r.open === false ? "" : "danger"}" data-rtoggle="${esc(r.id)}">${r.open === false ? "Buka" : "Tutup"}</button></div>
@@ -3245,6 +3625,7 @@ function renderAdmin() {
       <button class="primary-btn" id="nr-add">Tambah resto</button>`;
   }
   el.innerHTML = h;
+  bindZoom(el);
   el.querySelectorAll("[data-at]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.at; renderAdmin(); }));
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   const all = (sel, fn) => el.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => fn(b)));
@@ -3302,11 +3683,21 @@ function renderAdmin() {
   });
   all("[data-appok]", async b => {
     const a = Store.get("applications", b.dataset.appok); if (!a) return;
-    await guard(Store.set("drivers", a.id, { name: a.name, phone: a.phone || "", vehicle: a.vehicle, services: a.services || ["ride", "antar", "makan"], online: false, ratingSum: 0, ratingCount: 0, at: Date.now() }));
-    await guard(Store.upd("applications", a.id, { status: "approved" }));
+    const checks = [...el.querySelectorAll(".chk-" + CSS.escape(a.id))];
+    if (checks.some(c => !c.checked)) { showToast("Centang semua pemeriksaan dulu"); return; }
+    if (KYC_DOCS.some(([t]) => !kycDoc(a.id, t))) { showToast("Foto dokumen belum lengkap"); return; }
+    let photo = "";
+    try { const w = kycDoc(a.id, "wajah"); photo = await thumbFromDataUrl(w.img, 200); } catch (e) {}
+    await guard(Store.set("drivers", a.id, { name: a.name, phone: a.phone || "", vehicle: a.vehicle, plate: a.plate || "", photo, services: a.services || ["ride", "antar", "makan"], online: false, ratingSum: 0, ratingCount: 0, verifiedAt: Date.now(), verifiedBy: Store.me, at: Date.now() }));
+    await guard(Store.upd("applications", a.id, { status: "approved", reviewedAt: Date.now(), reviewedBy: Store.me }));
     showToast("Mitra disetujui"); done();
   });
-  all("[data-appno]", b => { guard(Store.upd("applications", b.dataset.appno, { status: "rejected" })); done(); });
+  all("[data-appno]", async b => {
+    const id = b.dataset.appno, note = ($("rej-" + id).value || "").trim();
+    if (!note) { showToast("Tulis alasannya supaya pendaftar bisa memperbaiki"); return; }
+    await guard(Store.upd("applications", id, { status: "rejected", rejectNote: note.slice(0, 200), reviewedAt: Date.now(), reviewedBy: Store.me }));
+    showToast("Pendaftar diminta memperbaiki"); done();
+  });
   on("tarif-save", () => {
     const nt = JSON.parse(JSON.stringify(t));
     el.querySelectorAll("[data-t]").forEach(i => { const [a, b2] = i.dataset.t.split("."), v = Math.max(0, parseInt(i.value.replace(/\D/g, ""), 10) || 0); if (b2) nt[a][b2] = v; else nt[a] = v; });
@@ -3328,6 +3719,24 @@ function renderAdmin() {
     if (!r || !name || price < 500) { showToast("Isi nama menu & harga"); return; }
     saveResto({ ...r, menu: [...(r.menu || []), { id: uid("m"), name: name.slice(0, 40), desc: "", price }] });
   });
+  on("np-gps", () => {
+    if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
+    $("np-loc").value = userCoords.lat.toFixed(6) + ", " + userCoords.lng.toFixed(6);
+    showToast("Lokasi sekarang dipakai");
+  });
+  on("np-add", async () => {
+    const name = $("np-name").value.trim(), ll = parseCoords($("np-loc").value);
+    if (!name) { showToast("Isi nama tempat"); return; }
+    if (!ll) { showToast("Koordinat belum benar — tempel angka seperti -4.41, 119.63"); return; }
+    const o0 = currentOrigin(); if (haversineKm(ll.lat, ll.lng, o0.lat, o0.lng) > 150) { if (!(await askConfirm("Lokasi jauh dari Barru?", "Titik ini lebih dari 150 km dari lokasimu. Tetap simpan?", "Simpan"))) return; }
+    const r = await guard(Store.set("places", uid("pl_"), { name, area: $("np-area").value.trim(), cat: $("np-cat").value.trim(), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), by: Store.me || "local", at: Date.now() }));
+    if (r !== "__err") showToast("Tempat disimpan");
+    afterLocalWrite();
+  });
+  all("[data-pdel]", async b => {
+    if (!(await askConfirm("Hapus tempat ini?", "Tempat tidak muncul lagi di pencarian.", "Ya, hapus"))) return;
+    await guard(Store.upd("places", b.dataset.pdel, { deleted: true })); afterLocalWrite();
+  });
   on("nr-add", () => {
     const name = $("nr-name").value.trim(), lat = parseFloat($("nr-lat").value), lng = parseFloat($("nr-lng").value);
     if (!name || isNaN(lat) || isNaN(lng)) { showToast("Isi nama & koordinat resto"); return; }
@@ -3339,12 +3748,13 @@ function renderAdmin() {
 // ---------- Sinkronisasi ----------
 function startListeners() {
   const me = Store.me, L = (c, q) => Store.listen(c, q, onData);
-  L("settings", null); L("restos", null); L("drivers", null);
+  L("settings", null); L("restos", null); L("drivers", null); L("places", null);
   if (Store.mode === "local") {
-    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users"].forEach(c => L(c, null));
+    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users", "kyc"].forEach(c => L(c, null));
     return;
   }
   L("users", { doc: me }); L("wallets", { doc: me }); L("applications", { doc: me });
+  if (!Store.get("drivers", me)) L("kyc", { where: ["uid", "==", me] });
   L("orders", { where: ["passengerId", "==", me] }); L("orders", { where: ["driverId", "==", me] });
   L("ledger", { where: ["uid", "==", me] }); L("withdrawals", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] });
   L("chats", { where: ["passengerId", "==", me] }); L("chats", { where: ["driverId", "==", me] });
@@ -3398,6 +3808,7 @@ async function afterSignedIn(user) {
   setTimeout(() => { if (!getProfile().phone) openProfile(); }, 900);
 }
 window.addEventListener("load", async () => {
+  window.__gmP = loadGoogleMaps();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   const logo = document.querySelector(".splash-logo");
   if (logo) { $("header-logo").src = logo.src; $("login-logo").src = logo.src; }
