@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>LajuGo — Ojek, Kirim & Makan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#124D7A">
+<meta name="description" content="Ojek online, kurir barang, dan pesan antar makanan di Barru, Sulawesi Selatan.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -1240,6 +1245,215 @@ html{padding-top:env(safe-area-inset-top,0px);}
 .login-sub{font-size:.84rem; color:var(--ink-soft);}
 .seg button{padding:10px 4px; font-size:.8rem;}
 .primary-btn:disabled{opacity:.5; box-shadow:none;}
+
+/* ================= LajuGo v0.7 — desain baru ================= */
+:root{
+  --bg:#F2F6F3; --surface:#FFFFFF; --surface-2:#F5F8F6;
+  --ink:#0E1F18; --ink-soft:#5A6B63;
+  --primary:#0F3E63; --primary-light:#1F6FA8; --primary-dark:#0A2C47;
+  --green:#1E9A4A; --green-light:#35C267; --green-dark:#157A39;
+  --gold:#F2B33D; --coral:#D94F5C;
+  --line:rgba(15,62,99,.12);
+  --radius:16px; --radius-lg:24px;
+  --font-display:'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:'Plus Jakarta Sans', system-ui, sans-serif;
+  --gradient-brand:#0F3E63;
+  --gradient-brand-soft:rgba(30,154,74,.10);
+  --shadow-sm:0 1px 2px rgba(14,31,24,.05);
+  --shadow-md:0 6px 18px -10px rgba(14,31,24,.22);
+  --shadow-lg:0 18px 40px -18px rgba(14,31,24,.35);
+}
+body{letter-spacing:-.005em;}
+.price-value,.wallet-balance,.eta-value,.item-price,.oc-money,.quote-total,.mi-price,.s-val,.freq-price,.map-dist-badge{font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+.ico{width:24px; height:24px; display:block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+
+/* ---------- header: panel laut-malam dengan marka jalan ---------- */
+.home-header{background:var(--primary); padding:18px 20px 76px; border-radius:0 0 28px 28px; box-shadow:none; overflow:visible;}
+.home-header::before{
+  content:""; position:absolute; height:3px; inset:auto 0 54px 0;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 22px, transparent 22px 40px);
+  opacity:1; -webkit-mask-image:none; mask-image:none; animation:none;
+}
+.home-header::after{display:none;}
+.header-logo{height:32px !important; padding:4px 10px; border-radius:10px;}
+.bell-btn{background:rgba(255,255,255,.10); width:40px; height:40px; display:flex; align-items:center; justify-content:center;}
+.bell-btn .ico{width:20px; height:20px;}
+.bell-dot{border-color:var(--primary);}
+.loc-row{margin-bottom:0;}
+.loc-label{text-transform:none; letter-spacing:0; font-size:.74rem; opacity:.7;}
+.loc-value{font-weight:700; font-size:1.12rem; letter-spacing:-.01em;}
+.gps-refresh{background:rgba(255,255,255,.10); width:36px; height:36px;}
+
+/* kartu saldo menimpa tepi header */
+.wallet-card{
+  position:absolute; left:20px; right:20px; bottom:-34px; z-index:3;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line);
+  border-radius:18px; padding:14px 14px 14px 16px; backdrop-filter:none; -webkit-backdrop-filter:none;
+  box-shadow:0 14px 30px -18px rgba(14,31,24,.45);
+}
+.wallet-label{text-transform:none; letter-spacing:0; font-size:.76rem; color:var(--ink-soft); opacity:1;}
+.wallet-balance{font-size:1.35rem; font-weight:800; color:var(--primary); margin-top:1px;}
+#online-drivers{color:var(--green); font-weight:600;}
+.wallet-btn{background:var(--green); color:#fff; border-radius:999px; padding:11px 16px; font-weight:700; font-size:.82rem; box-shadow:0 8px 16px -10px rgba(30,154,74,.9);}
+.wallet-btn:active{transform:scale(.96);}
+
+.search-bar{margin:52px 20px 0; border-radius:14px; padding:0 16px; height:50px; box-shadow:none; font-size:.88rem;}
+.search-bar .ico{width:20px; height:20px; color:var(--primary);}
+
+.section-block{padding:24px 20px 4px;}
+.section-title{font-weight:800; font-size:1.05rem; letter-spacing:-.015em; margin-bottom:12px;}
+.section-title::before{display:none;}
+
+/* ---------- tiga layanan ---------- */
+.main-services{gap:10px;}
+.svc-card{
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px;
+  padding:14px 12px 13px; box-shadow:none; overflow:hidden; min-height:118px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.svc-card::after{display:none;}
+.svc-card .svc-ico{width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:auto; color:#fff; filter:none;}
+.svc-card .svc-ico .ico{width:26px; height:26px; stroke-width:2;}
+.svc-ride .svc-ico{background:var(--primary);}
+.svc-antar .svc-ico{background:#0F7D74;}
+.svc-makan .svc-ico{background:var(--green);}
+.svc-card .svc-name{font-weight:800; font-size:.98rem; margin-top:12px; letter-spacing:-.01em;}
+.svc-card .svc-sub{color:var(--ink-soft); opacity:1; font-size:.72rem;}
+.svc-card:active{transform:scale(.97); border-color:rgba(15,62,99,.28);}
+.soon-chip{background:transparent; border-style:dashed; font-size:.74rem;}
+
+/* ---------- promo: garis kecepatan dari logo ---------- */
+.promo-card{border-radius:20px; box-shadow:none; min-width:80%; padding:18px 18px 20px;}
+.promo-1{background:var(--green);}
+.promo-2{background:var(--primary);}
+.promo-3{background:#0F7D74;}
+.promo-card::after{
+  right:16px; bottom:18px; width:64px; height:30px; border-radius:0;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,.45)) 0 0/100% 5px no-repeat,
+    linear-gradient(90deg, transparent, rgba(255,255,255,.32)) 12px 12px/80% 5px no-repeat,
+    linear-gradient(90deg, transparent, rgba(255,255,255,.22)) 24px 24px/62% 5px no-repeat;
+}
+.promo-title{font-weight:800; font-size:1.08rem; letter-spacing:-.01em;}
+.promo-sub{max-width:80%;}
+.promo-code{background:rgba(255,255,255,.18); font-family:var(--font-body); font-weight:700; letter-spacing:.04em; border-radius:8px; padding:4px 10px;}
+
+.freq-card{box-shadow:none; border-radius:16px; min-width:156px;}
+.freq-card:active{box-shadow:none; border-color:rgba(15,62,99,.3);}
+.freq-card .freq-title{font-weight:700;}
+.active-banner{border-left:none; border:1px solid rgba(30,154,74,.35); background:#fff; box-shadow:none; border-radius:16px;}
+.active-banner .ab-ico{width:40px; height:40px; border-radius:12px; background:rgba(30,154,74,.1); display:flex; align-items:center; justify-content:center; font-size:1.2rem;}
+.active-banner .ab-title{font-weight:700;}
+
+/* ---------- tombol ---------- */
+.primary-btn{
+  background:var(--green); border-radius:999px; min-height:52px; padding:14px 20px;
+  font-weight:700; font-size:.96rem; letter-spacing:-.005em;
+  box-shadow:0 10px 22px -14px rgba(21,122,57,.9), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.primary-btn:active{transform:scale(.98); box-shadow:0 4px 10px -8px rgba(21,122,57,.9); background:var(--green-dark);}
+.primary-btn:disabled{background:#B9C7C0; box-shadow:none; opacity:1; color:#fff;}
+.primary-btn.light{background:#fff; color:var(--primary);}
+.ghost-btn{border-radius:999px; min-height:50px; border:1.5px solid rgba(15,62,99,.22); color:var(--primary); font-weight:700; background:transparent;}
+.ghost-btn:active{background:rgba(15,62,99,.06); transform:scale(.98);}
+#cancel-order{color:var(--coral); border-color:rgba(217,79,92,.35);}
+.small-btn{border-radius:999px; padding:8px 14px; font-weight:700; border-width:1.5px;}
+.back-btn{width:40px; height:40px; background:var(--surface-2); font-size:1.15rem; font-weight:700;}
+.x-btn{width:36px; height:36px;}
+.field{border-radius:12px; padding:14px; font-size:.92rem; background:#fff;}
+.field:focus{border-color:var(--green); box-shadow:0 0 0 4px rgba(30,154,74,.14);}
+.seg{border-radius:999px; padding:4px;}
+.seg button{border-radius:999px; font-weight:700;}
+.seg button.on{color:var(--primary); box-shadow:0 2px 8px -4px rgba(14,31,24,.35);}
+.tabs button{font-weight:700;}
+.tabs button.on{background:var(--primary); border-color:var(--primary);}
+.lf-btn{border-radius:12px; width:38px; height:38px;}
+.stepper button{border-radius:999px;}
+.stepper button.add{background:var(--green); border-color:var(--green);}
+.cart-bar{background:var(--green); border-radius:999px; padding:16px 22px; font-weight:800;}
+
+/* ---------- kartu & daftar ---------- */
+.item-card,.order-card,.card-block,.detail-card,.quote,.stat,.steps,.eta-box,.switch-row,.resto-card{box-shadow:none;}
+.item-card{border-radius:16px;}
+.item-main .item-title{font-weight:700;}
+.eyebrow{text-transform:none; letter-spacing:0; font-size:.86rem; color:var(--ink); font-weight:800;}
+.pill{background:rgba(30,154,74,.1); color:var(--green-dark); font-weight:700;}
+.price-box{background:var(--primary); border-radius:18px; box-shadow:none;}
+.price-box .price-label{text-transform:none; letter-spacing:0; font-size:.8rem; opacity:.75;}
+.price-box .price-value{font-weight:800; font-size:1.75rem;}
+.stat .s-label{text-transform:none; letter-spacing:0; font-size:.74rem;}
+.stat .s-val{font-weight:800;}
+.quote-total{font-weight:800; color:var(--primary);}
+.empty-state .big{filter:none;}
+.toast{background:var(--primary-dark); border-radius:999px; font-weight:600; padding:12px 20px;}
+.modal-sheet{border-radius:26px 26px 0 0;}
+.modal-title{font-weight:800; letter-spacing:-.01em;}
+.done-icon{background:var(--green); box-shadow:0 0 0 8px rgba(30,154,74,.12);}
+.done-title{font-weight:800;}
+.sub-header{padding:14px 16px;}
+.sub-header h2{font-weight:800; letter-spacing:-.015em;}
+
+/* ---------- navigasi bawah ---------- */
+.bottom-nav{background:rgba(255,255,255,.94); box-shadow:none; padding:8px 10px max(8px, env(safe-area-inset-bottom));}
+.nav-btn{font-size:.7rem; font-weight:600; gap:4px; padding:7px 4px 6px;}
+.nav-btn .nav-ico{width:44px; height:28px; border-radius:999px; display:flex; align-items:center; justify-content:center; transition:background .2s var(--ease);}
+.nav-btn .ico{width:22px; height:22px;}
+.nav-btn.active{background:none; color:var(--primary); font-weight:800;}
+.nav-btn.active .nav-ico{background:rgba(30,154,74,.14); color:var(--green-dark); transform:none;}
+
+/* ---------- pelacakan ---------- */
+.map-box{border-radius:20px; height:240px; box-shadow:none;}
+.map-dist-badge{font-weight:700; border-radius:999px; padding:6px 12px;}
+.eta-box{text-align:left; padding:16px 18px; border-radius:18px;}
+.eta-label{text-transform:none; letter-spacing:0; font-size:.8rem;}
+.eta-value{font-size:1.55rem; font-weight:800; color:var(--primary); letter-spacing:-.02em;}
+.steps{border-radius:18px; padding:8px 18px;}
+.steps li{border-left-width:2px; padding:11px 0 11px 18px;}
+.steps li.done{border-left-color:var(--primary);}
+.step-dot{width:12px; height:12px; left:-7px; border:2px solid #fff;}
+
+/* jalan & motor saat mencari driver */
+.road-anim{display:none; position:relative; height:54px; margin-top:12px; border-radius:12px; background:#E9EFEC; overflow:hidden;}
+.road-anim.on{display:block;}
+.road-anim::before{
+  content:""; position:absolute; left:0; right:0; bottom:13px; height:3px;
+  background:repeating-linear-gradient(90deg, #fff 0 18px, transparent 18px 34px);
+  animation:laneRun .45s linear infinite;
+}
+.road-bike{position:absolute; left:50%; bottom:15px; margin-left:-30px; animation:bikeBob .35s ease-in-out infinite alternate;}
+.road-bike svg{display:block;}
+.road-wind{position:absolute; left:calc(50% - 64px); bottom:30px; width:30px; height:16px;
+  background:
+    linear-gradient(90deg, transparent, var(--green-light)) 0 0/100% 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--green-light)) 8px 6px/75% 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--green-light)) 14px 12px/55% 3px no-repeat;
+  animation:windFlick .5s ease-in-out infinite alternate; border-radius:2px;}
+@keyframes laneRun{to{background-position:-34px 0;}}
+@keyframes bikeBob{to{transform:translateY(-2px);}}
+@keyframes windFlick{to{opacity:.35; transform:translateX(-4px);}}
+
+/* penanda motor di peta */
+.moto-puck{position:relative; width:44px; height:44px;}
+.moto-puck .moto-head{position:absolute; inset:0; transition:transform .8s var(--ease);}
+.moto-puck .moto-head::before{content:""; position:absolute; left:50%; top:-7px; margin-left:-8px; border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:12px solid var(--green);}
+.moto-puck .moto-body{position:absolute; inset:4px; border-radius:50%; background:var(--green); border:3px solid #fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px -4px rgba(14,31,24,.45);}
+.moto-puck .moto-body svg{width:22px; height:22px;}
+.moto-puck::after{content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(30,154,74,.45); animation:puckRing 1.8s ease-out infinite;}
+@keyframes puckRing{from{transform:scale(.7); opacity:1;} to{transform:scale(1.35); opacity:0;}}
+.radar{position:relative; width:120px; height:120px; pointer-events:none;}
+.radar i{position:absolute; inset:0; border-radius:50%; background:rgba(30,154,74,.22); border:1.5px solid rgba(30,154,74,.5); animation:radarPulse 2.4s ease-out infinite; transform:scale(.1);}
+.radar i:nth-child(2){animation-delay:.8s;}
+.radar i:nth-child(3){animation-delay:1.6s;}
+@keyframes radarPulse{to{transform:scale(1); opacity:0;}}
+.pin{border-width:3px; box-shadow:0 6px 12px -4px rgba(14,31,24,.45);}
+
+.promo-scroll{padding:20px 20px 4px; scroll-padding-left:20px;}
+.moto-chip{width:44px; height:44px; border-radius:14px; background:rgba(30,154,74,.12); color:var(--green-dark); display:flex; align-items:center; justify-content:center;}
+@media (prefers-reduced-motion: reduce){
+  .road-anim::before,.road-bike,.road-wind,.moto-puck::after,.radar i,.steps li.current .step-dot{animation:none !important;}
+  .radar i{transform:scale(.8); opacity:.5;}
+}
 </style>
 <script>
 // ====== KONFIGURASI FIREBASE ======
@@ -1294,7 +1508,7 @@ else {
   <header class="home-header">
     <div class="header-top">
       <img id="header-logo" alt="LajuGo" class="header-logo" />
-      <button class="bell-btn" id="bell-btn" aria-label="Aktivitas">🔔<span class="bell-dot hidden" id="bell-dot"></span></button>
+      <button class="bell-btn" id="bell-btn" aria-label="Aktivitas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="bell-dot hidden" id="bell-dot"></span></button>
     </div>
     <div class="loc-row">
       <span class="loc-dot locating" id="loc-dot"></span>
@@ -1315,7 +1529,7 @@ else {
   </header>
 
   <div class="search-bar" id="search-bar">
-    <span>🔍</span> Cari resto, menu, atau layanan
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg> Cari resto, menu, atau layanan
   </div>
 
   <div class="warn-box hidden" id="demo-banner" style="margin:14px 20px 0">Mode demo: data hanya tersimpan di HP ini.</div>
@@ -1324,12 +1538,12 @@ else {
   <div class="section-block">
     <div class="section-title">Mau ke mana hari ini?</div>
     <div class="main-services">
-      <button class="svc-card svc-ride" data-open="ride"><span class="svc-ico">🏍️</span><div class="svc-name">Ride</div><div class="svc-sub">Ojek motor</div></button>
-      <button class="svc-card svc-antar" data-open="antar"><span class="svc-ico">📦</span><div class="svc-name">Kirim</div><div class="svc-sub">Kurir barang</div></button>
-      <button class="svc-card svc-makan" data-open="makan"><span class="svc-ico">🍜</span><div class="svc-name">Makan</div><div class="svc-sub">Pesan antar</div></button>
+      <button class="svc-card svc-ride" data-open="ride"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/><path d="M8.5 12.5h4.5"/></svg></span><div class="svc-name">Ride</div><div class="svc-sub">Ojek motor</div></button>
+      <button class="svc-card svc-antar" data-open="antar"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.8 20.5 8v8.6L12 20.8 3.5 16.6z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2v8.6"/><path d="m7.8 5.9 8.5 4.2"/></svg></span><div class="svc-name">Kirim</div><div class="svc-sub">Kurir barang</div></button>
+      <button class="svc-card svc-makan" data-open="makan"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-1.6 1.6-1.6 1.6-3.2M12 8.5c0-1.6 1.6-1.6 1.6-3.2M16 8.5c0-1.6 1.6-1.6 1.6-3.2"/></svg></span><div class="svc-name">Makan</div><div class="svc-sub">Pesan antar</div></button>
     </div>
     <div class="soon-row">
-      <span class="soon-chip">🚗 Car · segera</span><span class="soon-chip">🛒 Mart · segera</span><span class="soon-chip">🧾 Bayar · segera</span><span class="soon-chip">🎟️ Tiket · segera</span>
+      <span class="soon-chip">Segera hadir: Car</span><span class="soon-chip">Mart</span><span class="soon-chip">Bayar tagihan</span><span class="soon-chip">Tiket</span>
     </div>
   </div>
 
@@ -1404,6 +1618,7 @@ else {
     <div class="eta-box">
       <div class="eta-label" id="eta-label">Estimasi</div>
       <div class="eta-value" id="eta-value">--</div>
+      <div class="road-anim" id="road-anim" aria-hidden="true"><div class="road-wind"></div><div class="road-bike"><svg width="60" height="38" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><circle cx="51" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M13 31h21l6.5-12.5H47l4 12.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M21 22.5h14" stroke="#1E9A4A" stroke-width="5"/><path d="m46 18.5-3.5-9H48" stroke="#0F3E63" stroke-width="3"/><path d="M29.5 14.5 27 22.5h7.5l5-5" stroke="#1E9A4A" stroke-width="4"/><circle cx="31" cy="8.5" r="5.5" fill="#1E9A4A"/><path d="M33 7.5h4" stroke="#fff" stroke-width="2"/></g></svg></div></div>
     </div>
     <ol class="steps" id="tracking-steps"></ol>
     <div id="partner-card" class="partner-card hidden"></div>
@@ -1485,7 +1700,9 @@ else {
       <div class="akun-item" id="akun-pay">Pembayaran default <span id="akun-pay-val">QRIS</span></div>
       <div class="akun-item">Bahasa <span>Indonesia</span></div>
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.6.1</span></div>
+      <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
+      <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
+      <div class="akun-item">Versi Aplikasi <span>0.7</span></div>
     </div>
     <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
@@ -1496,9 +1713,9 @@ else {
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottom-nav">
-  <button class="nav-btn active" data-nav="home"><span class="nav-ico">⌂</span>Beranda</button>
-  <button class="nav-btn" data-nav="riwayat"><span class="nav-ico">▤</span>Aktivitas</button>
-  <button class="nav-btn" data-nav="akun"><span class="nav-ico">◉</span>Akun</button>
+  <button class="nav-btn active" data-nav="home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></span>Beranda</button>
+  <button class="nav-btn" data-nav="riwayat"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Aktivitas</button>
+  <button class="nav-btn" data-nav="akun"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1-3.8 4-5.8 8-5.8s7 2 8 5.8"/></svg></span>Akun</button>
 </nav>
 
 <script>
@@ -1863,7 +2080,13 @@ function makeMap(el, center) {
   return m;
 }
 const pinIcon = (color, label) => L.divIcon({ className: "", html: `<div class="pin" style="--c:${color}"><span>${label}</span></div>`, iconSize: [28, 36], iconAnchor: [14, 34] });
-const motoIcon = () => L.divIcon({ className: "", html: `<div class="moto-pin">🏍️</div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
+const motoIcon = () => L.divIcon({ className: "", html: `<div class="moto-puck"><div class="moto-head"></div><div class="moto-body"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/></svg></div></div>`, iconSize: [44, 44], iconAnchor: [22, 22] });
+const REDUCED_MOTION = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function bearingDeg(a, b) {
+  const r = x => x * Math.PI / 180, dl = r(b[1] - a[1]);
+  const y = Math.sin(dl) * Math.cos(r(b[0])), x = Math.cos(r(a[0])) * Math.sin(r(b[0])) - Math.sin(r(a[0])) * Math.cos(r(b[0])) * Math.cos(dl);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
 
 // ---------- Pemilih lokasi (peta + cari alamat + GPS) ----------
 let pickerMap = null;
@@ -2283,6 +2506,7 @@ function startTracking(id) {
 $("track-back").addEventListener("click", goHome);
 function initTrackMap() {
   const o = getOrderById(trackId); if (!o || !hasMap()) return;
+  cancelAnimationFrame(motoRaf);
   if (trackMap) { trackMap.remove(); trackMap = null; }
   const box = $("tracking-map");
   box.querySelectorAll(".tm-target").forEach(n => n.remove());
@@ -2292,22 +2516,62 @@ function initTrackMap() {
   tm.a = L.marker([o.pickup.lat, o.pickup.lng], { icon: pinIcon(o.kind === "makan" ? "#E3A73B" : "#124D7A", o.kind === "makan" ? "R" : "A") }).addTo(trackMap);
   tm.b = L.marker([o.dropoff.lat, o.dropoff.lng], { icon: pinIcon("#1F9A46", "B") }).addTo(trackMap);
   const line = decodeRoute(o.route);
-  tm.route = L.polyline(line.length > 1 ? line : [[o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]], { color: "#1F9A46", weight: 4, opacity: .8 }).addTo(trackMap);
+  tm.route = L.polyline(line.length > 1 ? line : [[o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]], { color: "#1E9A4A", weight: 5, opacity: .85, lineCap: "round" }).addTo(trackMap);
   trackMap.fitBounds(tm.route.getBounds(), { padding: [30, 30] });
   updateTrackMap(o, true);
 }
+// Motor driver meluncur halus dari posisi lama ke posisi GPS baru, menghadap arah gerak
+let motoRaf = 0;
+function setMotoHeading(deg) {
+  const el = tm.d && tm.d.getElement && tm.d.getElement();
+  const h = el && el.querySelector(".moto-head");
+  if (h) h.style.transform = "rotate(" + Math.round(deg) + "deg)";
+}
+function syncDash() {
+  if (!tm.d || !tm.tgt) return;
+  const p = tm.d.getLatLng(), pts = [[p.lat, p.lng], [tm.tgt.lat, tm.tgt.lng]];
+  if (!tm.dl) tm.dl = L.polyline(pts, { color: "#0F3E63", weight: 2.5, dashArray: "2,7", lineCap: "round" }).addTo(trackMap);
+  else tm.dl.setLatLngs(pts);
+}
+function glideMoto(to) {
+  const p = tm.d.getLatLng(), from = [p.lat, p.lng], km = haversineKm(from[0], from[1], to[0], to[1]);
+  if (km > 0.004) setMotoHeading(bearingDeg(from, to));
+  const now = performance.now(), gap = tm.lastFix ? now - tm.lastFix : 4000;
+  tm.lastFix = now;
+  cancelAnimationFrame(motoRaf);
+  if (REDUCED_MOTION || km > 3) { tm.d.setLatLng(to); syncDash(); return; }
+  const dur = Math.min(15000, Math.max(1500, gap)), t0 = now;
+  const step = t => {
+    if (!tm.d) return;
+    const k = Math.min(1, (t - t0) / dur);
+    tm.d.setLatLng([from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k]);
+    syncDash();
+    if (k < 1) motoRaf = requestAnimationFrame(step);
+  };
+  motoRaf = requestAnimationFrame(step);
+}
 function updateTrackMap(o, fitNow) {
   if (!trackMap) return;
+  const searching = o.status === "searching";
+  if (searching && !tm.radar) tm.radar = L.marker([o.pickup.lat, o.pickup.lng], { icon: L.divIcon({ className: "", html: '<div class="radar"><i></i><i></i><i></i></div>', iconSize: [120, 120], iconAnchor: [60, 60] }), interactive: false, zIndexOffset: -500 }).addTo(trackMap);
+  if (!searching && tm.radar) { trackMap.removeLayer(tm.radar); tm.radar = null; }
   const live = o.driverLat != null && o.driverLng != null && !DONE_ST.includes(o.status) && !["searching", "cancelled"].includes(o.status);
   if (live) {
-    const ll = [o.driverLat, o.driverLng], tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
-    if (!tm.d) { tm.d = L.marker(ll, { icon: motoIcon(), zIndexOffset: 1000 }).addTo(trackMap); fitNow = true; } else tm.d.setLatLng(ll);
-    if (!tm.dl) tm.dl = L.polyline([ll, [tgt.lat, tgt.lng]], { color: "#124D7A", weight: 2, dashArray: "6,6" }).addTo(trackMap);
-    else tm.dl.setLatLngs([ll, [tgt.lat, tgt.lng]]);
-    if (fitNow) trackMap.fitBounds(L.latLngBounds([ll, [o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]]), { padding: [30, 30] });
+    const ll = [o.driverLat, o.driverLng];
+    tm.tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
+    if (!tm.d) {
+      tm.d = L.marker(ll, { icon: motoIcon(), zIndexOffset: 1000 }).addTo(trackMap);
+      tm.last = ll; tm.lastFix = performance.now(); fitNow = true;
+      setMotoHeading(bearingDeg(ll, [tm.tgt.lat, tm.tgt.lng]));
+      syncDash();
+    } else if (!tm.last || tm.last[0] !== ll[0] || tm.last[1] !== ll[1]) { tm.last = ll; glideMoto(ll); }
+    else syncDash();
+    if (fitNow) trackMap.fitBounds(L.latLngBounds([ll, [o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]]), { padding: [40, 40] });
   } else {
+    cancelAnimationFrame(motoRaf);
     if (tm.d) { trackMap.removeLayer(tm.d); tm.d = null; }
     if (tm.dl) { trackMap.removeLayer(tm.dl); tm.dl = null; }
+    tm.last = null;
   }
 }
 function orderDetailHtml(o) {
@@ -2352,13 +2616,14 @@ function renderTracking() {
     $("map-dist-badge").textContent = fmtKm(km);
   }
   $("eta-label").textContent = lab; $("eta-value").textContent = val;
+  $("road-anim").classList.toggle("on", o.status === "searching");
   updateTrackMap(o, false);
 
   const pc = $("partner-card");
   if (o.driverId && o.status !== "cancelled") {
     const dr = Store.get("drivers", o.driverId) || {}, rating = driverRating(o.driverId), un = unreadCount(o.id, "cust");
     pc.classList.remove("hidden");
-    pc.innerHTML = `<div class="pc-top"><div class="item-main"><div class="item-title">${esc(o.driverName || "Mitra LajuGo")}</div><div class="item-sub">${esc(o.driverVehicle || "")}</div><div class="rating">★ ${rating ? rating.avg.toFixed(1) : "Baru"} ${rating ? `<span style="color:var(--ink-soft)">(${rating.n} ulasan)</span>` : ""}</div></div><div class="moto-chip">🏍️</div></div>
+    pc.innerHTML = `<div class="pc-top"><div class="item-main"><div class="item-title">${esc(o.driverName || "Mitra LajuGo")}</div><div class="item-sub">${esc(o.driverVehicle || "")}</div><div class="rating">★ ${rating ? rating.avg.toFixed(1) : "Baru"} ${rating ? `<span style="color:var(--ink-soft)">(${rating.n} ulasan)</span>` : ""}</div></div><div class="moto-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/><path d="M8.5 12.5h4.5"/></svg></div></div>
       ${o.status === "lunas" ? "" : `<div class="contact-row"><button id="tr-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.driverPhone || dr.phone)}</div>`}`;
     const c = $("tr-chat"); if (c) c.addEventListener("click", () => openChat(o.id, "cust"));
   } else pc.classList.add("hidden");
@@ -2484,6 +2749,15 @@ function renderAkun() {
   $("logout-btn").style.display = Store.mode === "fb" ? "block" : "none";
 }
 $("akun-edit").addEventListener("click", () => openProfile());
+const SUPPORT_EMAIL = "fahmisahyul@gmail.com";
+$("akun-privacy").addEventListener("click", () => { location.href = "privacy.html"; });
+$("akun-delete").addEventListener("click", async () => {
+  const ok = await askConfirm("Hapus akun LajuGo?", "Kami akan mengirim permintaan penghapusan akun & data ke admin lewat email. Saldo yang tersisa diselesaikan dulu bersama admin. Proses maksimal 7 hari kerja.", "Lanjut kirim email");
+  if (!ok) return;
+  const p = getProfile(), u = Store.user || {};
+  const body = "Saya meminta akun LajuGo saya dihapus.\n\nID akun: " + Store.me + "\nEmail: " + (u.email || "") + "\nNama: " + (p.name || "") + "\nNomor WhatsApp: " + (p.phone || "");
+  location.href = "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent("Permintaan hapus akun LajuGo") + "&body=" + encodeURIComponent(body);
+});
 $("akun-saldo").addEventListener("click", openWallet);
 $("akun-uid-row").addEventListener("click", () => { try { navigator.clipboard.writeText(String(Store.me)); showToast("ID akun disalin"); } catch (e) {} });
 $("akun-pay").addEventListener("click", () => {
@@ -3124,6 +3398,7 @@ async function afterSignedIn(user) {
   setTimeout(() => { if (!getProfile().phone) openProfile(); }, 900);
 }
 window.addEventListener("load", async () => {
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   const logo = document.querySelector(".splash-logo");
   if (logo) { $("header-logo").src = logo.src; $("login-logo").src = logo.src; }
   initGPS();
