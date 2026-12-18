@@ -1094,7 +1094,7 @@ html{padding-top:env(safe-area-inset-top,0px);}
 .card-block{background:var(--surface);border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:var(--shadow-sm)}
 .proof-img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:8px;background:var(--surface-2)}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--gradient-brand-soft);font-size:.72rem;font-weight:600;color:var(--primary)}
-#driver-body,#admin-body{padding:16px}
+#driver-body,#admin-body,#food-body{padding:16px}
 
 /* ===== v0.4 additions ===== */
 .hidden{display:none !important;}
@@ -1501,6 +1501,28 @@ body{letter-spacing:-.005em;}
 .nav-tools{display:flex; gap:8px;}
 .nav-tools button{flex:1; border:1px solid rgba(15,62,99,.18); background:var(--surface-2); border-radius:999px; padding:10px 8px; font:inherit; font-weight:700; font-size:.85rem; color:var(--ink);}
 .nav-tools #nav-voice{flex:0 0 52px; font-size:1.1rem;}
+
+.hdr-out{display:none; margin-left:auto; border:1px solid rgba(15,62,99,.18); background:var(--surface); border-radius:999px; padding:6px 14px; font:inherit; font-size:.8rem; font-weight:700; color:var(--ink);}
+html:not([data-mode="user"]) .hdr-out{display:inline-block;}
+html:not([data-mode="user"]) #screen-driver .back-btn, html:not([data-mode="user"]) #screen-admin .back-btn{display:none;}
+html[data-mode="user"] #go-driver, html[data-mode="user"] #go-admin{display:none !important;}
+html:not([data-mode="user"]) .mode-link{display:none !important;}
+.mode-link{display:block;}
+.mode-link.hidden{display:none;}
+.eta-resto{margin-top:8px; font-size:.82rem; font-weight:600; color:var(--primary-dark); background:rgba(30,154,74,.08); border-radius:10px; padding:8px 10px;}
+.menu-item.is-out{opacity:.55;}
+.mi-out{font-size:.75rem; font-weight:700; color:#B23B4E; background:rgba(225,86,107,.1); border-radius:999px; padding:4px 10px;}
+.food-hero{display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:14px;}
+.food-hero .big{font-size:2rem;}
+.food-open{margin-bottom:12px;}
+.m-badge{font-size:.72rem; font-weight:700; border-radius:999px; padding:4px 10px; white-space:nowrap;}
+.m-new{background:#0F3E63; color:#fff;}
+.m-dimasak{background:rgba(240,160,40,.15); color:#9A5B00;}
+.m-siap{background:rgba(30,154,74,.14); color:#16703A;}
+.m-habis{background:rgba(225,86,107,.12); color:#B23B4E;}
+.food-card .row-btns .primary-btn, .food-card .row-btns .ghost-btn{width:100%;}
+.habis-box{display:flex; gap:8px; margin-top:8px;} .habis-box.hidden{display:none;} .habis-box .field{margin:0; flex:1;}
+.menu-row.is-out .item-title{text-decoration:line-through; opacity:.6;}
 @media (prefers-reduced-motion: reduce){
   .road-anim::before,.road-bike,.road-wind,.moto-puck::after,.radar i,.steps li.current .step-dot{animation:none !important;}
   .radar i{transform:scale(.8); opacity:.5;}
@@ -1546,7 +1568,7 @@ else {
 <section id="screen-login" class="screen">
   <div class="login-wrap">
     <img id="login-logo" alt="LajuGo" class="login-logo">
-    <div class="login-title">Ojek, kirim barang & pesan makanan di Barru</div>
+    <div class="login-title" id="login-title">Ojek, kirim barang & pesan makanan di Barru</div>
     <div class="login-sub">Masuk sekali dengan akun Google. Tidak perlu kata sandi baru.</div>
     <button class="primary-btn" id="login-google">Masuk dengan Google</button>
     <div class="login-sub" id="login-msg" style="color:var(--coral)"></div>
@@ -1670,6 +1692,7 @@ else {
       <div class="eta-label" id="eta-label">Estimasi</div>
       <div class="eta-value" id="eta-value">--</div>
       <div class="eta-sub" id="eta-sub"></div>
+      <div class="eta-resto hidden" id="eta-resto"></div>
       <div class="road-anim" id="road-anim" aria-hidden="true"><div class="road-wind"></div><div class="road-bike"><svg width="60" height="38" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><circle cx="51" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M13 31h21l6.5-12.5H47l4 12.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M21 22.5h14" stroke="#1E9A4A" stroke-width="5"/><path d="m46 18.5-3.5-9H48" stroke="#0F3E63" stroke-width="3"/><path d="M29.5 14.5 27 22.5h7.5l5-5" stroke="#1E9A4A" stroke-width="4"/><circle cx="31" cy="8.5" r="5.5" fill="#1E9A4A"/><path d="M33 7.5h4" stroke="#fff" stroke-width="2"/></g></svg></div></div>
     </div>
     <ol class="steps" id="tracking-steps"></ol>
@@ -1773,14 +1796,15 @@ else {
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
       <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
       <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.8.3</span></div>
+      <div class="akun-item">Versi Aplikasi <span>0.9</span></div>
     </div>
-    <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
+    <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><a class="ghost-btn mode-link" id="link-driver" style="margin-top:0;text-align:center;text-decoration:none">🛵 Jadi driver LajuGo</a><a class="ghost-btn mode-link" id="link-food" style="margin-top:0;text-align:center;text-decoration:none">🍽️ Daftarkan warungmu di LajuGo Food</a><a class="ghost-btn mode-link hidden" id="link-admin" style="margin-top:0;text-align:center;text-decoration:none">🛠️ Buka LajuGo Admin</a><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
 </section>
 
-<section id="screen-driver" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Dasbor Driver</h2></header><div id="driver-body"></div></section>
-<section id="screen-admin" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Panel Admin</h2></header><div id="admin-body"></div></section>
+<section id="screen-driver" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Dasbor Driver</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="driver-body"></div></section>
+<section id="screen-admin" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Panel Admin</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="admin-body"></div></section>
+<section id="screen-food" class="screen"><header class="sub-header"><h2>LajuGo Food</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="food-body"></div></section>
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottom-nav">
@@ -1793,6 +1817,17 @@ else {
 // =====================================================================
 // LajuGo v0.4 — Ojek (Ride), Kurir Barang (Kirim), Kurir Makanan (Makan)
 // =====================================================================
+
+// ---------- Mode aplikasi (diganti saat build: user | driver | food | admin) ----------
+const APP_MODE = "user";
+const APP_BASE = APP_MODE === "user" ? "./" : "../";
+const APP_INFO = {
+  user: { name: "LajuGo", sub: "Ojek, kirim barang & pesan makanan di Barru" },
+  driver: { name: "LajuGo Driver", sub: "Aplikasi mitra driver — terima order dan antar pelanggan di Barru" },
+  food: { name: "LajuGo Food", sub: "Aplikasi warung mitra — terima pesanan makanan dari pelanggan LajuGo" },
+  admin: { name: "LajuGo Admin", sub: "Panel pengelola LajuGo" }
+}[APP_MODE];
+document.documentElement.dataset.mode = APP_MODE;
 
 // ---------- Konstanta ----------
 const DEFAULT_COORDS = { lat: -4.4149, lng: 119.6337, name: "Barru, Sulawesi Selatan" };
@@ -1808,7 +1843,9 @@ const DEFAULT_TARIFF = {
   antar: { base: 5000, perKm: 2500, min: 9000 },
   makan: { base: 4000, perKm: 2000, min: 7000, service: 2000 },
   size:  { dokumen: 0, kecil: 0, sedang: 5000, besar: 12000 },
-  promo: { code: "BARRUBARU", pct: 50, max: 10000, active: true }
+  promo: { code: "BARRUBARU", pct: 50, max: 10000, active: true },
+  // Pembagian order: driver ≤ near km dapat duluan selama wait detik; driver > max km tidak melihat order
+  dispatch: { near: 3, wait: 20, max: 10, around: 5 }
 };
 const PACKAGE_TYPES = [
   { id: "dokumen", label: "Dokumen", desc: "Amplop / berkas ≤1 kg" },
@@ -2479,7 +2516,13 @@ function showScreen(id) {
 function setActiveNav(target) {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === target));
 }
+function modeHome() {
+  if (APP_MODE === "driver") { showScreen("screen-driver"); renderDriver(); }
+  else if (APP_MODE === "food") { showScreen("screen-food"); renderFood(); }
+  else if (APP_MODE === "admin") { showScreen("screen-admin"); renderAdmin(); }
+}
 function goTab(target) {
+  if (APP_MODE !== "user" && ["home", "akun", "riwayat"].includes(target)) { modeHome(); return; }
   setActiveNav(target); showScreen("screen-" + target);
   if (target === "home") renderHome();
   if (target === "riwayat") renderRiwayat();
@@ -2518,6 +2561,27 @@ function openService(kind, preset) {
 }
 
 // ---------- Beranda ----------
+// Posisi driver: GPS langsung kalau ada, kalau tidak pakai lokasi terakhir yang tersimpan
+function myDriverPos() { if (drvPos) return drvPos; const d = Store.get("drivers", Store.me); return d && d.lat != null ? { lat: d.lat, lng: d.lng } : null; }
+const orderFirstSeen = {};
+// Apakah order boleh tampil untuk driver ini sekarang? → { show, wait (detik sampai terbuka), dist }
+function orderVisibility(o, pos) {
+  const ds = tariff().dispatch, now = Date.now();
+  if (!orderFirstSeen[o.id]) orderFirstSeen[o.id] = now;
+  const born = Math.min(o.createdAt || now, orderFirstSeen[o.id]);
+  const age = (now - born) / 1000;
+  const dist = pos ? haversineKm(pos.lat, pos.lng, o.pickup.lat, o.pickup.lng) : null;
+  if (dist != null && ds.max > 0 && dist > ds.max) return { show: false, wait: null, dist };
+  if (dist != null && dist <= ds.near) return { show: true, wait: 0, dist };
+  if (age >= ds.wait) return { show: true, wait: 0, dist };
+  return { show: false, wait: Math.ceil(ds.wait - age), dist };
+}
+function visibleOpenOrders(services) {
+  const pos = myDriverPos();
+  return Store.all("orders").filter(o => o.status === "searching" && services.includes(o.kind))
+    .map(o => ({ o, ...orderVisibility(o, pos) }));
+}
+function driversAround(c, km) { return onlineDrivers().filter(d => d.lat != null && haversineKm(c.lat, c.lng, d.lat, d.lng) <= km); }
 function onlineDrivers() { return Store.all("drivers").filter(d => d.online && d.seenAt && Date.now() - d.seenAt < 15 * 60000); }
 function myOrders() { return Store.all("orders").filter(o => o.passengerId === Store.me).sort((a, b) => b.createdAt - a.createdAt); }
 function myBlockingOrder() { return myOrders().find(o => BLOCKING_ST.includes(o.status)); }
@@ -2531,8 +2595,9 @@ function renderHome() {
   const prof = getProfile();
   $("hello-label").textContent = (prof.name ? "Halo, " + prof.name.split(" ")[0] + "! " : "") + "Saldo LajuPay";
   $("pay-default-label").textContent = Store.me ? formatRp(walletOf(Store.me).cust) : "Rp 0";
-  const on = onlineDrivers().length;
-  $("online-drivers").textContent = on ? "🟢 " + on + " driver online" : "";
+  const allOn = onlineDrivers(), around = tariff().dispatch.around, c = userCoords || currentOrigin();
+  const near = driversAround(c, around).length;
+  $("online-drivers").textContent = near ? "🟢 " + near + " driver di sekitarmu" : allOn.length ? "🟡 Belum ada driver dalam " + around + " km" : "";
   const p = tariff().promo;
   document.querySelector(".promo-1").classList.toggle("hidden", !p.active);
   $("promo-1-code").textContent = p.code;
@@ -2616,7 +2681,7 @@ function getResto(id) { return getRestos().find(r => r.id === id); }
 function cartLines() {
   const r = getResto(cart.restoId); if (!r) return [];
   return Object.entries(cart.items).filter(([, q]) => q > 0).map(([mid, q]) => {
-    const m = (r.menu || []).find(x => x.id === mid);
+    const m = (r.menu || []).find(x => x.id === mid && !x.out);
     return m ? { id: mid, name: m.name, price: +m.price, qty: q } : null;
   }).filter(Boolean);
 }
@@ -2653,6 +2718,7 @@ function viewResto(id) {
     const mine = cart.restoId === id;
     body.innerHTML = `<div class="resto-hero"><div class="resto-emoji" style="width:64px;height:64px;font-size:2rem">${esc(r.emoji || "🍽️")}</div><div><div class="item-title" style="font-size:1.05rem">${esc(r.name)}</div><div class="item-sub">${esc(r.desc || "")}</div><div class="item-sub">📍 ${fmtKm(km)} dari kamu</div></div></div>
       <div class="detail-card" style="margin:0">${(r.menu || []).map(m => {
+        if (m.out) return `<div class="menu-item is-out"><div><div class="mi-name">${esc(m.name)}</div><div class="mi-price">${formatRp(+m.price)}</div></div><span class="mi-out">Habis</span></div>`;
         const q = mine ? (cart.items[m.id] || 0) : 0;
         return `<div class="menu-item"><div><div class="mi-name">${esc(m.name)}</div>${m.desc ? `<div class="mi-desc">${esc(m.desc)}</div>` : ""}<div class="mi-price">${formatRp(+m.price)}</div></div><div class="stepper">${q ? `<button data-dec="${esc(m.id)}" aria-label="Kurangi">−</button><b>${q}</b><button data-inc="${esc(m.id)}" aria-label="Tambah">+</button>` : `<button class="add" data-inc="${esc(m.id)}">Tambah</button>`}</div></div>`;
       }).join("") || `<div class="empty-state">Menu belum tersedia.</div>`}</div>
@@ -2778,7 +2844,7 @@ async function submitDraft() {
     driverId: null, driverName: null, driverVehicle: null, driverPhone: null, driverLat: null, driverLng: null
   };
   if (d.kind === "antar") o.pkg = pkg;
-  if (d.kind === "makan") { o.restoId = resto.id; o.items = cartLines().map(l => ({ name: l.name, qty: l.qty, price: l.price })); }
+  if (d.kind === "makan") { o.restoId = resto.id; if (resto.ownerUid) o.restoOwner = resto.ownerUid; o.items = cartLines().map(l => ({ name: l.name, qty: l.qty, price: l.price })); }
   if (o.payment === "LajuPay" && walletOf(Store.me).cust < o.total) { showToast("Saldo LajuPay tidak cukup"); return; }
   const ops = [{ op: "set", col: "orders", id, data: o }];
   if (o.payment === "LajuPay") ops.push(...walletOps(Store.me, "cust", -o.total, "pay_" + id, { orderId: id, note: "Bayar " + o.itemName }));
@@ -2935,7 +3001,11 @@ function renderTracking() {
     : f.map((s, i) => `<li class="${i < idx || o.status === "lunas" ? "done" : i === idx ? "current" : ""}"><span class="step-dot"></span>${s[1]}</li>`).join("");
   let lab = "Estimasi perjalanan", val = (o.estMin || "--") + " menit";
   $("map-dist-badge").textContent = fmtKm(o.km || 0);
-  if (o.status === "searching") { lab = "Status"; val = "Mencari driver…"; }
+  if (o.status === "searching") {
+    const ds = tariff().dispatch, age = (Date.now() - (o.createdAt || Date.now())) / 1000;
+    lab = age < ds.wait ? "Menawarkan ke driver dalam " + ds.near + " km" : "Menawarkan ke semua driver";
+    val = "Mencari driver…";
+  }
   else if (o.status === "cancelled") { lab = "Status"; val = "Dibatalkan"; }
   else if (DONE_ST.includes(o.status)) { lab = "Status"; val = o.status === "lunas" ? "Selesai ✓" : "Sudah sampai"; }
   else if (o.status === "atresto") { lab = "Status"; val = "Pesanan disiapkan"; }
@@ -2947,6 +3017,9 @@ function renderTracking() {
     $("map-dist-badge").textContent = fmtKm(km);
   }
   $("eta-label").textContent = lab; $("eta-value").textContent = val;
+  const er = $("eta-resto"), ms = o.kind === "makan" && ["searching", "accepted", "atresto"].includes(o.status) ? o.mStatus : null;
+  er.classList.toggle("hidden", !ms);
+  if (ms) er.textContent = ms === "dimasak" ? "🍳 Warung sedang memasak pesananmu" : ms === "siap" ? "✅ Makanan sudah siap, tinggal diambil driver" : "⚠️ Warung: " + (o.mNote || "ada menu yang habis") + " — chat driver untuk ganti menu atau batalkan pesanan";
   updateFreshness(o);
   $("road-anim").classList.toggle("on", o.status === "searching");
   updateTrackMap(o, false);
@@ -3083,7 +3156,7 @@ function renderAkun() {
 $("akun-edit").addEventListener("click", () => openProfile());
 $("akun-avatar").addEventListener("click", () => openProfile());
 const SUPPORT_EMAIL = "fahmisahyul@gmail.com";
-$("akun-privacy").addEventListener("click", () => { location.href = "privacy.html"; });
+$("akun-privacy").addEventListener("click", () => { location.href = APP_BASE + "privacy.html"; });
 $("akun-delete").addEventListener("click", async () => {
   const ok = await askConfirm("Hapus akun LajuGo?", "Kami akan mengirim permintaan penghapusan akun & data ke admin lewat email. Saldo yang tersisa diselesaikan dulu bersama admin. Proses maksimal 7 hari kerja.", "Lanjut kirim email");
   if (!ok) return;
@@ -3097,6 +3170,8 @@ $("akun-pay").addEventListener("click", () => {
   const p = getProfile(), order = ["LajuPay", "QRIS", "Tunai"];
   p.pay = order[(order.indexOf(p.pay || "QRIS") + 1) % 3]; saveProfile(p); showToast("Pembayaran default: " + p.pay);
 });
+document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => $("logout-btn").click()));
+$("link-driver").href = APP_BASE + "driver/driver.html"; $("link-food").href = APP_BASE + "food/food.html"; $("link-admin").href = APP_BASE + "admin/admin.html";
 $("logout-btn").addEventListener("click", async () => {
   if (!(await askConfirm("Keluar dari akun?", "Kamu perlu login Google lagi untuk memesan.", "Keluar"))) return;
   try { await Store.fb.auth.signOut(Store.fb.authInst); } catch (e) {}
@@ -3298,7 +3373,13 @@ document.addEventListener("visibilitychange", () => {
     drvPos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; pushDriverLoc(true);
   }, () => {}, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
 });
-setInterval(() => { if (drvWatch !== null) pushDriverLoc(false); if (typeof NAV !== 'undefined' && NAV.open) navUpdate(false); }, 4000);
+setInterval(() => {
+  const drv = Store.me && Store.get("drivers", Store.me);
+  if (drv && drv.online && !driverActive()) {
+    const sv = drv.services || ["ride", "antar", "makan"], v = visibleOpenOrders(sv);
+    if (v.some(x => !x.show && x.wait != null) || v.some(x => x.show && knownOpen && !knownOpen.includes(x.o.id))) { driverAlerts(); if ($("screen-driver").classList.contains("active") && drvTab === "order") renderDriver(); }
+  }
+  if (drvWatch !== null) pushDriverLoc(false); if (typeof NAV !== 'undefined' && NAV.open) navUpdate(false); }, 4000);
 function driverAlerts() {
   const drv = Store.get("drivers", Store.me); if (!drv) return;
   const act = driverActive();
@@ -3308,7 +3389,7 @@ function driverAlerts() {
   }
   myActId = act ? act.id : null;
   const services = drv.services || ["ride", "antar", "makan"];
-  const open = Store.all("orders").filter(o => o.status === "searching" && services.includes(o.kind)).map(o => o.id);
+  const open = visibleOpenOrders(services).filter(x => x.show).map(x => x.o.id);
   if (knownOpen && drv.online && !act && open.some(id => !knownOpen.includes(id))) {
     showToast("🔔 Order baru masuk!"); try { navigator.vibrate && navigator.vibrate([200, 80, 200]); } catch (e) {}
   }
@@ -3340,10 +3421,11 @@ function driverActiveCard(o) {
   if (o.status === "completed") action = o.payment === "Tunai"
     ? `<button class="primary-btn" id="cash-ok">💵 Tunai ${formatRp(total)} sudah diterima</button>`
     : `<div style="width:100%"><div class="item-sub" style="text-align:center;margin-bottom:6px">${o.payConfirmed ? "✅ Pelanggan sudah konfirmasi bayar QRIS" : "⏳ Menunggu pelanggan bayar QRIS " + formatRp(total)}</div><button class="primary-btn" id="st-paid">📷 Upload bukti QRIS masuk</button></div>`;
+  const mNote = o.kind === "makan" && o.mStatus && ["accepted", "atresto"].includes(o.status) ? `<div class="${o.mStatus === "habis" ? "warn-box" : "info-box"}">${o.mStatus === "dimasak" ? "🍳 Warung sedang memasak" : o.mStatus === "siap" ? "✅ Makanan sudah siap diambil" : "⚠️ Warung: " + esc(o.mNote || "ada menu habis") + " — hubungi pelanggan"}</div>` : "";
   const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : o.kind === "antar" ? "pengirim" : "titik jemput") : (o.kind === "antar" ? "penerima" : o.kind === "makan" ? "pelanggan" : "tujuan");
   const payNote = o.payment === "LajuPay" ? `<div class="info-box">💳 Dibayar LajuPay — <b>jangan tagih uang</b>. Saldo kamu +${formatRp(s.share + (o.food || 0))} otomatis saat selesai.</div>`
     : o.payment === "Tunai" ? `<div class="info-box">💵 Tagih tunai <b>${formatRp(total)}</b>. Komisi ${formatRp(Math.max(0, s.platformNet))} dipotong dari Deposit (lalu Pendapatan).</div>` : "";
-  return `<div class="eyebrow">Order aktif • ${esc(statusText(o))}</div><div class="order-card">
+  return `<div class="eyebrow">Order aktif • ${esc(statusText(o))}</div>${mNote}<div class="order-card">
     <div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(o.itemName)}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
     <div class="item-sub">Pelanggan: <b>${esc(o.customerName || "-")}</b></div>
     <div class="contact-row"><button id="drv-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.customerPhone)}</div>
@@ -3475,11 +3557,12 @@ function renderDriver() {
     if (act) h += driverActiveCard(act);
     else if (!drv.online) h += `<div class="empty-state"><div class="big">😴</div>Kamu sedang offline.<br>Nyalakan tombol di atas untuk mulai menerima order.</div>`;
     else {
-      const open = Store.all("orders").filter(o => o.status === "searching" && services.includes(o.kind))
-        .map(o => ({ o, dist: pos ? haversineKm(pos.lat, pos.lng, o.pickup.lat, o.pickup.lng) : null }))
-        .sort((a, b) => ((a.dist ?? 0) - (b.dist ?? 0)) || (b.o.createdAt - a.o.createdAt));
-      h += `<div class="eyebrow">Order masuk (${open.length})${pos ? "" : " • aktifkan GPS untuk jarak"}</div>` +
-        (open.length ? open.map(x => openOrderCard(x.o, x.dist)).join("") : `<div class="empty-state"><div class="big">📡</div>Menunggu order baru…</div>`);
+      const vis = visibleOpenOrders(services), ds = tariff().dispatch;
+      const open = vis.filter(x => x.show).sort((a, b) => ((a.dist ?? 0) - (b.dist ?? 0)) || (b.o.createdAt - a.o.createdAt));
+      const pending = vis.filter(x => !x.show && x.wait != null).length;
+      h += `<div class="eyebrow">Order masuk (${open.length})${myDriverPos() ? "" : " • aktifkan GPS untuk jarak"}</div>` +
+        (pending ? `<div class="gps-note" style="text-align:left;margin:-2px 0 10px">⏳ ${pending} order baru sedang ditawarkan dulu ke driver dalam ${ds.near} km dari titik jemput.</div>` : "") +
+        (open.length ? open.map(x => openOrderCard(x.o, x.dist)).join("") : `<div class="empty-state"><div class="big">📡</div>Menunggu order baru…<br><span style="font-size:.8rem">Order dalam ${ds.near} km masuk duluan. Order lebih dari ${ds.max} km tidak ditampilkan.</span></div>`);
     }
   } else if (drvTab === "dompet") {
     h += `<div id="drv-wallet"></div>`;
@@ -3506,9 +3589,18 @@ function renderDriver() {
     if (!o || o.status !== "searching") { showToast("Order sudah diambil driver lain"); return; }
     if (driverActive()) { showToast("Selesaikan order aktif dulu"); return; }
     if (o.payment === "Tunai" && cashCapacity(me) < splitOf(o).platformNet) { showToast("Deposit kurang untuk komisi order tunai"); return; }
-    b.disabled = true;
-    const r = await guard(Store.upd("orders", o.id, { status: "accepted", driverId: me, driverName: drv.name, driverVehicle: drv.vehicle, driverPhone: drv.phone || "", acceptedAt: Date.now(), driverLat: pos ? pos.lat : null, driverLng: pos ? pos.lng : null }));
-    if (r !== "__err") showToast("Order diterima — segera menuju " + (o.kind === "makan" ? "resto" : "lokasi"));
+    b.disabled = true; b.textContent = "Mengambil…";
+    try {
+      await Store.upd("orders", o.id, { status: "accepted", driverId: me, driverName: drv.name, driverVehicle: drv.vehicle, driverPhone: drv.phone || "", acceptedAt: Date.now(), driverLat: pos ? pos.lat : null, driverLng: pos ? pos.lng : null });
+      showToast("Order diterima — segera menuju " + (o.kind === "makan" ? "resto" : "lokasi"));
+    } catch (e) {
+      const c = (e && e.code) || "";
+      if (c.includes("permission")) {
+        const cur = getOrderById(o.id);
+        showToast(cur && cur.status === "searching" && o.payment === "Tunai" ? "Deposit kurang untuk komisi order tunai" : "Yah, order sudah diambil driver lain");
+      } else showToast("Gagal mengambil order — periksa koneksi");
+      b.disabled = false; b.textContent = "Terima order";
+    }
     afterLocalWrite();
   }));
   if (act) {
@@ -3558,7 +3650,7 @@ function pendingCounts() {
     pay: Store.all("orders").filter(o => o.status === "menunggu_verifikasi" || o.status === "bermasalah").length,
     wd: Store.all("withdrawals").filter(w => w.status === "diajukan" || w.status === "disetujui").length,
     tu: Store.all("topups").filter(t => t.status === "pending").length,
-    ap: Store.all("applications").filter(a => a.status === "pending").length
+    ap: Store.all("applications").filter(a => a.status === "pending").length + Store.all("merchantApps").filter(a => a.status === "pending").length
   };
 }
 function notifyAdmin() {
@@ -3591,7 +3683,7 @@ function adminOrders() {
 function renderAdmin() {
   const el = $("admin-body");
   if (!$("screen-admin").classList.contains("active")) return;
-  if (!Store.admin) { el.innerHTML = `<div class="empty-state">Hanya admin yang bisa membuka panel ini.</div>`; return; }
+  if (!Store.admin) { el.innerHTML = `<div class="empty-state" style="padding:50px 20px"><div class="big">🔒</div>Akun ini bukan admin LajuGo.<br><span style="font-size:.8rem">${esc((Store.user && Store.user.email) || "")}<br>ID akun: ${esc(Store.me || "-")}</span></div>`; return; }
   if (el.contains(document.activeElement) && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
   const set = Store.get("settings", "app") || {}, t = tariff(), c = pendingCounts();
   const orders = Store.all("orders"), day0 = new Date(); day0.setHours(0, 0, 0, 0);
@@ -3667,6 +3759,20 @@ function renderAdmin() {
       <button class="primary-btn" data-appok="${esc(a.id)}">Setujui jadi mitra</button>
       <input class="field" id="rej-${esc(a.id)}" placeholder="Alasan penolakan, mis. foto KTP buram" style="margin-top:12px">
       <button class="ghost-btn" data-appno="${esc(a.id)}" style="margin-top:0">Minta perbaikan / tolak</button></div>`).join("") || `<div class="empty-state">Tidak ada pendaftar.</div>`);
+    const mapps = Store.all("merchantApps").filter(a => a.status === "pending");
+    h += `<div class="eyebrow" style="margin-top:18px">Pendaftaran warung (${mapps.length})</div>` + (mapps.map(a => `<div class="card-block">
+      <div class="item-title">🍽️ ${esc(a.name)}</div>
+      <div class="kv"><span>Pemilik</span><b>${esc(a.owner || "-")}</b></div>
+      <div class="kv"><span>WhatsApp</span><b>${esc(a.phone || "-")}</b></div>
+      <div class="kv"><span>Alamat</span><b>${esc(a.address || "-")}</b></div>
+      <div class="kv"><span>Makanan</span><b>${esc(a.desc || "-")}</b></div>
+      <div class="kv"><span>Jam buka</span><b>${esc(a.hours || "-")}</b></div>
+      <div class="kv"><span>Lokasi</span><b><a href="https://www.google.com/maps?q=${+a.lat},${+a.lng}" target="_blank" rel="noopener">${(+a.lat).toFixed(5)}, ${(+a.lng).toFixed(5)} ↗</a></b></div>
+      <div class="contact-row">${contactLinks(a.phone)}</div>
+      <div class="gps-note" style="text-align:left;margin:6px 0 10px">Cek dulu lewat WhatsApp/kunjungan: warungnya benar ada dan titik lokasinya tepat.</div>
+      <button class="primary-btn" data-mok="${esc(a.id)}">Setujui warung</button>
+      <input class="field" id="mrej-${esc(a.id)}" placeholder="Alasan penolakan, mis. titik lokasi salah" style="margin-top:12px">
+      <button class="ghost-btn" data-mno="${esc(a.id)}" style="margin-top:0">Minta perbaikan / tolak</button></div>`).join("") || `<div class="empty-state">Tidak ada pendaftar warung.</div>`);
     const drs = Store.all("drivers");
     h += `<div class="eyebrow" style="margin-top:18px">Daftar driver (${drs.length})</div>` + (drs.map(d => {
       const r = driverRating(d.id), isOn = onlineDrivers().some(x => x.id === d.id);
@@ -3682,6 +3788,10 @@ function renderAdmin() {
             <div class="eyebrow" style="margin-top:12px">🎟️ Promo pengguna baru</div>
       <div class="form-grid"><div><label>Kode</label><input class="field" data-ts="promo.code" value="${esc(t.promo.code)}"></div><div><label>Diskon %</label><input class="field" data-t="promo.pct" inputmode="numeric" value="${t.promo.pct}"></div><div><label>Maks Rp</label><input class="field" data-t="promo.max" inputmode="numeric" value="${t.promo.max}"></div></div>
       <div class="chk-row"><label><input type="checkbox" id="promo-active" ${t.promo.active ? "checked" : ""}> Promo aktif</label></div>
+      <div class="eyebrow" style="margin-top:12px">📡 Pembagian order ke driver</div>
+      <div class="form-grid"><div><label>Prioritas (km)</label><input class="field" data-t="dispatch.near" inputmode="numeric" value="${t.dispatch.near}"></div><div><label>Lama prioritas (detik)</label><input class="field" data-t="dispatch.wait" inputmode="numeric" value="${t.dispatch.wait}"></div><div><label>Jarak maks (km)</label><input class="field" data-t="dispatch.max" inputmode="numeric" value="${t.dispatch.max}"></div></div>
+      <div class="form-grid"><div><label>"Di sekitarmu" (km)</label><input class="field" data-t="dispatch.around" inputmode="numeric" value="${t.dispatch.around}"></div><div></div><div></div></div>
+      <div class="gps-note" style="text-align:left;margin:-4px 0 10px">Order ditawarkan dulu ke driver yang dekat titik jemput. Setelah lama prioritas habis, semua driver sampai jarak maks bisa mengambil. Jarak maks 0 = tanpa batas.</div>
       <div class="info-box">Contoh: ojek 3 km = ${formatRp(calcFare("ride", 3))} • kirim paket kecil 3 km = ${formatRp(calcFare("antar", 3, "kecil"))} • ongkir makan 3 km = ${formatRp(calcFare("makan", 3))}</div>
       <button class="primary-btn" id="tarif-save">Simpan tarif</button>`;
   } else if (admTab === "tempat") {
@@ -3778,6 +3888,19 @@ function renderAdmin() {
     await guard(Store.upd("applications", a.id, { status: "approved", reviewedAt: Date.now(), reviewedBy: Store.me }));
     showToast("Mitra disetujui"); done();
   });
+  all("[data-mok]", async b => {
+    const a = Store.get("merchantApps", b.dataset.mok); if (!a) return;
+    const rid = "w_" + b.dataset.mok, ex = Store.get("restos", rid) || {};
+    await guard(Store.set("restos", rid, { menu: [], ...ex, name: a.name, desc: a.desc || "", emoji: ex.emoji || "🍽️", lat: a.lat, lng: a.lng, address: a.address || "", phone: a.phone || "", hours: a.hours || "", open: false, ownerUid: b.dataset.mok, deleted: false, at: Date.now() }));
+    await guard(Store.upd("merchantApps", b.dataset.mok, { status: "approved", reviewedAt: Date.now(), reviewedBy: Store.me }));
+    showToast("Warung disetujui — pemilik bisa isi menu & buka warung"); done();
+  });
+  all("[data-mno]", async b => {
+    const id = b.dataset.mno, note = ($("mrej-" + id).value || "").trim();
+    if (!note) { showToast("Tulis alasannya supaya pemilik bisa memperbaiki"); return; }
+    await guard(Store.upd("merchantApps", id, { status: "rejected", rejectNote: note.slice(0, 200), reviewedAt: Date.now(), reviewedBy: Store.me }));
+    showToast("Pemilik warung diminta memperbaiki"); done();
+  });
   all("[data-appno]", async b => {
     const id = b.dataset.appno, note = ($("rej-" + id).value || "").trim();
     if (!note) { showToast("Tulis alasannya supaya pendaftar bisa memperbaiki"); return; }
@@ -3791,6 +3914,7 @@ function renderAdmin() {
     nt.promo.code = (el.querySelector('[data-ts="promo.code"]').value.trim().toUpperCase() || "PROMO").replace(/[^A-Z0-9]/g, "").slice(0, 16);
     nt.promo.active = $("promo-active").checked;
     nt.pct = Math.min(50, nt.pct); nt.promo.pct = Math.min(100, nt.promo.pct);
+    nt.dispatch.near = Math.max(1, Math.min(50, nt.dispatch.near)); nt.dispatch.wait = Math.min(300, nt.dispatch.wait); nt.dispatch.around = Math.max(1, Math.min(50, nt.dispatch.around));
     guard(Store.set("settings", "app", { ...(Store.get("settings", "app") || {}), tariff: nt }));
     showToast("Tarif disimpan"); done();
   });
@@ -3966,31 +4090,185 @@ $("nav-center").addEventListener("click", () => { NAV.follow = true; $("nav-cent
 $("nav-gmaps").addEventListener("click", () => { const tg = navTarget(); if (tg) window.open(`https://www.google.com/maps/dir/?api=1&destination=${tg.t.lat},${tg.t.lng}&travelmode=driving`, "_blank", "noopener"); });
 $("nav-step").addEventListener("click", () => { const nb = document.querySelector("#driver-body [data-next]"); if (nb) nb.click(); setTimeout(() => navUpdate(false), 600); });
 
+
+// =====================================================================
+// LajuGo Food — aplikasi pemilik warung/resto
+// =====================================================================
+let foodTab = "pesanan", foodKnown = null, menuEdit = null;
+const myRestoId = () => "w_" + Store.me;
+function myResto() { const r = Store.get("restos", myRestoId()); return r && !r.deleted ? { id: myRestoId(), ...r } : null; }
+function restoOrders() { return Store.all("orders").filter(o => o.restoOwner === Store.me || (Store.mode === "local" && o.restoId === myRestoId())); }
+const FOOD_ACTIVE = ["searching", "accepted", "atresto"];
+const shortId = id => String(id).slice(-5).toUpperCase();
+const M_LABEL = { dimasak: "🍳 Sedang dimasak", siap: "✅ Makanan siap", habis: "⚠️ Menu habis" };
+function foodBeep() {
+  try {
+    const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain();
+    o.type = "sine"; o.frequency.value = 880; g.gain.value = .18; o.connect(g); g.connect(A.destination); o.start();
+    setTimeout(() => { o.frequency.value = 1320; }, 180); setTimeout(() => { o.stop(); A.close(); }, 450);
+  } catch (e) {}
+}
+function foodAlerts() {
+  if (APP_MODE !== "food" || !myResto()) return;
+  const act = restoOrders().filter(o => FOOD_ACTIVE.includes(o.status)).map(o => o.id);
+  if (foodKnown && act.some(id => !foodKnown.includes(id))) {
+    showToast("🔔 Pesanan baru masuk!"); foodBeep();
+    try { navigator.vibrate && navigator.vibrate([250, 100, 250, 100, 250]); } catch (e) {}
+  }
+  foodKnown = act;
+}
+function foodOrderCard(o) {
+  const items = (o.items || []).map(i => `<div class="receipt-row"><span>${i.qty}× ${esc(i.name)}</span><span>${formatRp(i.qty * i.price)}</span></div>`).join("");
+  const drvTxt = o.status === "searching" ? "🔎 Mencari driver…" : o.status === "accepted" ? "🛵 " + esc(o.driverName || "Driver") + " menuju warung" : o.status === "atresto" ? "🛵 " + esc(o.driverName || "Driver") + " sudah di warung" : "";
+  const m = o.mStatus;
+  let act = "";
+  if (FOOD_ACTIVE.includes(o.status)) {
+    if (!m) act = `<button class="primary-btn" data-fm="dimasak" data-oid="${esc(o.id)}">Terima & mulai masak</button><button class="ghost-btn" data-fhabis="${esc(o.id)}" style="margin-top:6px">Ada menu yang habis</button>`;
+    else if (m === "dimasak") act = `<button class="primary-btn" data-fm="siap" data-oid="${esc(o.id)}">✅ Makanan siap diambil</button>`;
+    else if (m === "siap") act = `<div class="info-box">Menunggu driver mengambil pesanan.</div>`;
+    else if (m === "habis") act = `<div class="warn-box">Pelanggan sudah diberi tahu: ${esc(o.mNote || "menu habis")}. Tunggu pelanggan membatalkan atau mengubah pesanan lewat chat dengan driver.</div><button class="ghost-btn" data-fm="dimasak" data-oid="${esc(o.id)}">Tetap masak (sudah ada pengganti)</button>`;
+  }
+  return `<div class="order-card food-card">
+    <div class="oc-head"><div><div class="item-title">#${shortId(o.id)} • ${esc(o.customerName || "Pelanggan")}</div><div class="item-sub">${new Date(o.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} • ${drvTxt}</div></div>${m ? `<span class="m-badge m-${m}">${M_LABEL[m]}</span>` : `<span class="m-badge m-new">Baru</span>`}</div>
+    <div class="detail-card" style="margin:10px 0">${items}<div class="receipt-row total"><span>Total makanan</span><span>${formatRp(o.food || 0)}</span></div></div>
+    ${o.note ? `<div class="item-sub" style="margin-bottom:8px">📝 Catatan: ${esc(o.note)}</div>` : ""}
+    <div class="item-sub" style="margin-bottom:10px">💵 Driver membayar tunai <b>${formatRp(o.food || 0)}</b> saat mengambil.${o.driverPhone ? " • " + contactLinks(o.driverPhone) : ""}</div>
+    <div class="row-btns" style="flex-direction:column">${act}</div>
+    <div class="habis-box hidden" id="habis-${esc(o.id)}"><input class="field" placeholder="Menu apa yang habis? mis. Coto habis, tinggal sop konro" maxlength="120"><button class="small-btn" data-fhabisok="${esc(o.id)}" type="button">Kirim ke pelanggan</button></div>
+  </div>`;
+}
+function renderFood() {
+  const el = $("food-body"); if (!el || !$("screen-food").classList.contains("active")) return;
+  if (el.contains(document.activeElement) && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const me = Store.me, r = myResto(), app = Store.get("merchantApps", me);
+  if (!r) {
+    if (app && app.status === "pending") { el.innerHTML = `<div class="empty-state" style="padding:50px 20px"><div class="big">⏳</div><b>${esc(app.name)}</b> sedang diperiksa admin LajuGo.<br>Biasanya 1–2 hari kerja. Admin akan menghubungi lewat WhatsApp untuk cek lokasi warung.</div>`; return; }
+    const a = app || {}, p = getProfile();
+    el.innerHTML = `${a.status === "rejected" ? `<div class="warn-box"><b>Pendaftaran perlu diperbaiki.</b><br>${esc(a.rejectNote || "Periksa kembali data warung.")}</div>` : ""}
+      <div class="food-hero"><div class="big">🍽️</div><div><b>Gabung jadi warung mitra LajuGo</b><div class="item-sub">Pesanan dari pelanggan masuk langsung ke HP kamu. Driver LajuGo yang mengambil dan membayar tunai di warung.</div></div></div>
+      <input class="field" id="fa-name" placeholder="Nama warung, mis. Coto Daeng Nai" maxlength="40" value="${esc(a.name || "")}">
+      <input class="field" id="fa-owner" placeholder="Nama pemilik" maxlength="40" value="${esc(a.owner || p.name || "")}">
+      <input class="field" id="fa-phone" placeholder="Nomor WhatsApp warung" inputmode="tel" maxlength="16" value="${esc(a.phone || p.phone || "")}">
+      <input class="field" id="fa-addr" placeholder="Alamat, mis. Jl. Sultan Hasanuddin No. 5, Coppo" maxlength="100" value="${esc(a.address || "")}">
+      <input class="field" id="fa-desc" placeholder="Jenis makanan, mis. coto, konro, es teler" maxlength="80" value="${esc(a.desc || "")}">
+      <input class="field" id="fa-hours" placeholder="Jam buka, mis. 08.00–21.00" maxlength="30" value="${esc(a.hours || "")}">
+      <input class="field" id="fa-loc" placeholder="Titik lokasi warung" value="${a.lat != null ? a.lat + ", " + a.lng : ""}">
+      <div class="row-btns" style="margin-top:-4px"><button class="small-btn" id="fa-gps" type="button">📍 Pakai lokasi saya sekarang</button></div>
+      <div class="gps-note" style="text-align:left;margin:6px 0 12px">Tekan tombol lokasi saat kamu berada di warung, atau tempel koordinat dari Google Maps (tekan lama titik warung → salin angkanya).</div>
+      <button class="primary-btn" id="fa-send">Kirim pendaftaran</button>`;
+    $("fa-gps").addEventListener("click", () => {
+      if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
+      $("fa-loc").value = userCoords.lat.toFixed(6) + ", " + userCoords.lng.toFixed(6); showToast("Lokasi warung dipasang");
+    });
+    $("fa-send").addEventListener("click", async () => {
+      const v = id => $(id).value.trim(), ll = parseCoords(v("fa-loc"));
+      if (["fa-name", "fa-owner", "fa-phone", "fa-addr", "fa-desc"].some(id => !v(id))) { showToast("Lengkapi data warung"); return; }
+      if (!ll) { showToast("Pasang titik lokasi warung dulu"); return; }
+      const res = await guard(Store.set("merchantApps", me, { name: v("fa-name"), owner: v("fa-owner"), phone: v("fa-phone"), address: v("fa-addr"), desc: v("fa-desc"), hours: v("fa-hours"), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), email: (Store.user && Store.user.email) || "", status: "pending", at: Date.now() }));
+      if (res !== "__err") showToast("Pendaftaran warung terkirim");
+      afterLocalWrite();
+    });
+    return;
+  }
+  const all = restoOrders(), act = all.filter(o => FOOD_ACTIVE.includes(o.status)).sort((a, b) => a.createdAt - b.createdAt);
+  const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  const today = all.filter(o => o.createdAt >= day0.getTime() && ["picked", "completed", "lunas", "menunggu_verifikasi"].includes(o.status));
+  let h = `<div class="switch-row food-open"><div><div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name)}</div><div class="item-sub">${r.open === false ? "Warung tutup — pelanggan tidak bisa pesan" : "Warung buka — menerima pesanan"}</div></div><button class="switch ${r.open === false ? "" : "on"}" id="f-open" aria-label="Buka/tutup warung"></button></div>
+    <div class="tabs">${[["pesanan", "Pesanan" + (act.length ? " (" + act.length + ")" : "")], ["menu", "Menu"], ["warung", "Warung"]].map(([k, l]) => `<button class="${foodTab === k ? "on" : ""}" data-ft="${k}">${l}</button>`).join("")}</div>`;
+  if (foodTab === "pesanan") {
+    h += `<div class="stat-grid"><div class="stat"><div class="s-label">Pesanan hari ini</div><div class="s-val">${today.length}</div></div><div class="stat"><div class="s-label">Penjualan hari ini</div><div class="s-val">${formatRp(today.reduce((s, o) => s + (o.food || 0), 0))}</div></div></div>`;
+    h += act.length ? act.map(foodOrderCard).join("") : `<div class="empty-state"><div class="big">🍳</div>${r.open === false ? "Buka warung untuk mulai menerima pesanan." : "Belum ada pesanan. HP akan berbunyi saat pesanan masuk — biarkan aplikasi ini terbuka."}</div>`;
+    const done = all.filter(o => !FOOD_ACTIVE.includes(o.status) && o.createdAt >= day0.getTime()).sort((a, b) => b.createdAt - a.createdAt);
+    if (done.length) h += `<div class="eyebrow" style="margin-top:16px">Selesai & batal hari ini</div>` + done.map(o => `<div class="card-block"><div class="oc-head"><div><div class="item-title">#${shortId(o.id)} • ${esc(o.customerName || "Pelanggan")}</div><div class="item-sub">${(o.items || []).map(i => i.qty + "× " + esc(i.name)).join(", ")}</div></div><b>${o.status === "cancelled" ? "Batal" : formatRp(o.food || 0)}</b></div></div>`).join("");
+  } else if (foodTab === "menu") {
+    const e = menuEdit ? (r.menu || []).find(m => m.id === menuEdit) : null;
+    h += `<div class="eyebrow">${e ? "Ubah menu" : "Tambah menu"}</div>
+      <input class="field" id="fm-name" placeholder="Nama menu, mis. Coto Makassar" maxlength="40" value="${esc(e ? e.name : "")}">
+      <div class="two"><input class="field" id="fm-price" placeholder="Harga, mis. 25000" inputmode="numeric" value="${e ? +e.price : ""}"><input class="field" id="fm-desc" placeholder="Keterangan (opsional)" maxlength="60" value="${esc(e ? e.desc || "" : "")}"></div>
+      <button class="primary-btn" id="fm-save">${e ? "Simpan perubahan" : "Tambah menu"}</button>${e ? `<button class="ghost-btn" id="fm-cancel">Batal ubah</button>` : ""}
+      <div class="eyebrow" style="margin-top:16px">Daftar menu (${(r.menu || []).length})</div>` +
+      ((r.menu || []).map(m => `<div class="card-block menu-row ${m.out ? "is-out" : ""}"><div class="oc-head"><div><div class="item-title">${esc(m.name)}</div><div class="item-sub">${formatRp(+m.price)}${m.desc ? " • " + esc(m.desc) : ""}</div></div><button class="small-btn ${m.out ? "" : "danger"}" data-fout="${esc(m.id)}">${m.out ? "Tersedia lagi" : "Habis"}</button></div>
+        <div class="row-btns" style="margin-top:6px"><button class="small-btn" data-fedit="${esc(m.id)}">Ubah</button><button class="small-btn danger" data-fdel="${esc(m.id)}">Hapus</button></div></div>`).join("") || `<div class="empty-state">Belum ada menu. Tambahkan menu supaya pelanggan bisa memesan.</div>`);
+  } else {
+    h += `<div class="eyebrow">Info warung</div>
+      <div class="two"><input class="field" id="fw-emoji" maxlength="4" value="${esc(r.emoji || "🍽️")}" style="flex:0 0 70px;text-align:center"><input class="field" id="fw-name" value="${esc(r.name)}" maxlength="40"></div>
+      <input class="field" id="fw-desc" value="${esc(r.desc || "")}" placeholder="Jenis makanan" maxlength="80">
+      <input class="field" id="fw-hours" value="${esc(r.hours || "")}" placeholder="Jam buka" maxlength="30">
+      <input class="field" id="fw-phone" value="${esc(r.phone || "")}" placeholder="WhatsApp warung" inputmode="tel" maxlength="16">
+      <div class="kv"><span>Alamat</span><b>${esc(r.address || "-")}</b></div>
+      <div class="kv"><span>Titik lokasi</span><b>${(+r.lat).toFixed(5)}, ${(+r.lng).toFixed(5)}</b></div>
+      <div class="gps-note" style="text-align:left;margin:4px 0 12px">Pindah alamat? Hubungi admin LajuGo untuk mengubah titik lokasi.</div>
+      <button class="primary-btn" id="fw-save">Simpan info warung</button>
+      <div class="info-box" style="margin-top:14px">💵 Cara bayar: driver LajuGo membayar harga makanan <b>tunai</b> saat mengambil pesanan. LajuGo tidak memotong komisi dari harga makanan.</div>`;
+  }
+  el.innerHTML = h;
+  const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
+  const upd = async (data, msg) => { const res = await guard(Store.upd("restos", r.id, data)); if (res !== "__err" && msg) showToast(msg); afterLocalWrite(); };
+  el.querySelectorAll("[data-ft]").forEach(b => b.addEventListener("click", () => { foodTab = b.dataset.ft; menuEdit = null; renderFood(); }));
+  on("f-open", () => upd({ open: r.open === false }, r.open === false ? "Warung buka 🟢" : "Warung tutup"));
+  el.querySelectorAll("[data-fm]").forEach(b => b.addEventListener("click", async () => {
+    b.disabled = true;
+    const res = await guard(Store.upd("orders", b.dataset.oid, { mStatus: b.dataset.fm, mAt: Date.now() }));
+    if (res !== "__err") showToast(b.dataset.fm === "siap" ? "Driver & pelanggan diberi tahu makanan siap" : "Pesanan diterima — selamat memasak");
+    afterLocalWrite();
+  }));
+  el.querySelectorAll("[data-fhabis]").forEach(b => b.addEventListener("click", () => $("habis-" + b.dataset.fhabis).classList.toggle("hidden")));
+  el.querySelectorAll("[data-fhabisok]").forEach(b => b.addEventListener("click", async () => {
+    const box = $("habis-" + b.dataset.fhabisok), note = box.querySelector("input").value.trim();
+    if (!note) { showToast("Tulis menu yang habis"); return; }
+    await guard(Store.upd("orders", b.dataset.fhabisok, { mStatus: "habis", mNote: note.slice(0, 120), mAt: Date.now() }));
+    showToast("Pelanggan diberi tahu"); afterLocalWrite();
+  }));
+  on("fm-save", () => {
+    const name = $("fm-name").value.trim(), price = parseInt($("fm-price").value.replace(/\D/g, ""), 10) || 0, desc = $("fm-desc").value.trim();
+    if (!name || price < 500) { showToast("Isi nama menu dan harga"); return; }
+    const menu = [...(r.menu || [])];
+    if (menuEdit) { const i = menu.findIndex(m => m.id === menuEdit); if (i >= 0) menu[i] = { ...menu[i], name: name.slice(0, 40), price, desc: desc.slice(0, 60) }; }
+    else { if (menu.length >= 150) { showToast("Maksimal 150 menu"); return; } menu.push({ id: uid("m"), name: name.slice(0, 40), price, desc: desc.slice(0, 60) }); }
+    menuEdit = null; upd({ menu }, "Menu disimpan");
+  });
+  on("fm-cancel", () => { menuEdit = null; renderFood(); });
+  el.querySelectorAll("[data-fedit]").forEach(b => b.addEventListener("click", () => { menuEdit = b.dataset.fedit; renderFood(); window.scrollTo(0, 0); }));
+  el.querySelectorAll("[data-fout]").forEach(b => b.addEventListener("click", () => upd({ menu: (r.menu || []).map(m => m.id === b.dataset.fout ? { ...m, out: !m.out } : m) })));
+  el.querySelectorAll("[data-fdel]").forEach(b => b.addEventListener("click", async () => {
+    if (!(await askConfirm("Hapus menu ini?", "Menu tidak tampil lagi untuk pelanggan.", "Ya, hapus"))) return;
+    upd({ menu: (r.menu || []).filter(m => m.id !== b.dataset.fdel) }, "Menu dihapus");
+  }));
+  on("fw-save", () => {
+    const name = $("fw-name").value.trim(); if (!name) { showToast("Nama warung wajib diisi"); return; }
+    upd({ name: name.slice(0, 40), emoji: ($("fw-emoji").value.trim() || "🍽️").slice(0, 4), desc: $("fw-desc").value.trim().slice(0, 80), hours: $("fw-hours").value.trim().slice(0, 30), phone: $("fw-phone").value.trim().slice(0, 16) }, "Info warung disimpan");
+  });
+}
+
 // ---------- Sinkronisasi ----------
 function startListeners() {
   const me = Store.me, L = (c, q) => Store.listen(c, q, onData);
   L("settings", null); L("restos", null); L("drivers", null); L("places", null);
   if (Store.mode === "local") {
-    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users", "kyc"].forEach(c => L(c, null));
+    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users", "kyc", "merchantApps"].forEach(c => L(c, null));
     return;
   }
-  L("users", { doc: me }); L("wallets", { doc: me }); L("applications", { doc: me });
-  if (!Store.get("drivers", me)) L("kyc", { where: ["uid", "==", me] });
+  L("users", { doc: me }); L("wallets", { doc: me });
+  if (APP_MODE === "food") { L("merchantApps", { doc: me }); L("orders", { where: ["restoOwner", "==", me] }); return; }
+  if (APP_MODE === "driver") { L("applications", { doc: me }); if (!Store.get("drivers", me)) L("kyc", { where: ["uid", "==", me] }); }
   L("orders", { where: ["passengerId", "==", me] }); L("orders", { where: ["driverId", "==", me] });
   L("ledger", { where: ["uid", "==", me] }); L("withdrawals", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] });
   L("chats", { where: ["passengerId", "==", me] }); L("chats", { where: ["driverId", "==", me] });
-  if (Store.admin) ["orders", "applications", "withdrawals", "topups", "wallets", "proofs", "users"].forEach(c => L(c, null));
+  if (Store.admin && APP_MODE === "admin") ["orders", "applications", "withdrawals", "topups", "wallets", "proofs", "users", "merchantApps"].forEach(c => L(c, null));
 }
 function onData() {
   if (!Store.me) return;
-  if (Store.mode === "fb" && Store.get("drivers", Store.me)) Store.listen("orders", { where: ["status", "==", "searching"] }, onData);
-  renderTracking(); renderDriver(); renderAdmin(); notifyAdmin(); renderChat(); driverAlerts();
+  if (Store.mode === "fb" && APP_MODE === "driver" && Store.get("drivers", Store.me)) Store.listen("orders", { where: ["status", "==", "searching"] }, onData);
+  renderTracking(); renderDriver(); renderAdmin(); renderChat();
+  if (APP_MODE === "admin") notifyAdmin();
+  if (APP_MODE === "driver") driverAlerts();
+  if (APP_MODE === "food") { foodAlerts(); renderFood(); }
   if ($("screen-home").classList.contains("active")) renderHome();
   if ($("screen-riwayat").classList.contains("active")) renderRiwayat();
   if ($("screen-wallet").classList.contains("active")) renderWallet($("wallet-body"), "cust");
   if ($("screen-akun").classList.contains("active")) renderAkun();
   const drv = Store.get("drivers", Store.me);
-  ensureDriverGeo(!!drv && (!!drv.online || !!driverActive()));
+  if (APP_MODE === "driver") ensureDriverGeo(!!drv && (!!drv.online || !!driverActive()));
 }
 // Dokumen foto (bukti serah terima) dimuat saat dibutuhkan saja
 function watchPod(orderId) { if (Store.mode === "fb") Store.listen("pods", { doc: orderId }, onData); }
@@ -4023,14 +4301,17 @@ async function afterSignedIn(user) {
     return;
   }
   startListeners();
-  $("go-admin").style.display = Store.admin ? "block" : "none";
+  $("go-admin").style.display = Store.admin && APP_MODE === "admin" ? "block" : "none";
+  $("link-admin").classList.toggle("hidden", !Store.admin);
   $("server-note").textContent = "Terhubung ke server LajuGo";
   goHome();
   setTimeout(() => { if (!getProfile().phone) openProfile(); }, 900);
 }
 window.addEventListener("load", async () => {
   window.__gmP = loadGoogleMaps();
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register(APP_BASE + "sw.js").catch(() => {});
+  $("login-title").textContent = APP_INFO.sub;
+  if (APP_MODE !== "user") document.title = APP_INFO.name;
   const logo = document.querySelector(".splash-logo");
   if (logo) { $("header-logo").src = logo.src; $("login-logo").src = logo.src; }
   initGPS();
@@ -4040,7 +4321,7 @@ window.addEventListener("load", async () => {
     // Mode demo: belum diisi konfigurasi Firebase → data tersimpan di HP ini saja
     Store.mode = "local"; Store.me = "local"; Store.admin = true;
     startListeners();
-    $("go-admin").style.display = "block";
+    $("go-admin").style.display = APP_MODE === "admin" ? "block" : "none";
     $("server-note").textContent = "Mode demo — data hanya di HP ini. Isi konfigurasi Firebase untuk online.";
     $("demo-banner").classList.remove("hidden");
     setTimeout(() => {
