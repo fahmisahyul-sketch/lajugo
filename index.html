@@ -1481,6 +1481,26 @@ body{letter-spacing:-.005em;}
 .chip-row{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 8px;}
 .save-addr{background:var(--surface-2); border-radius:12px; padding:10px; margin-bottom:8px;}
 .save-addr .field{margin:0;}
+
+.eta-sub{font-size:.74rem; margin-top:4px; color:var(--ink-soft);}
+.eta-sub.ok{color:var(--green-dark);}
+.eta-sub.stale{color:#B4532A;}
+
+.nav-ov{position:fixed; inset:0; z-index:900; background:#e8eef0; display:none; flex-direction:column;}
+.nav-ov.show{display:flex;}
+.nav-top{display:flex; gap:14px; align-items:center; background:#0F3E63; color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 14px; min-height:84px;}
+.nav-arrow{font-size:2.6rem; line-height:1; width:52px; text-align:center; font-weight:800;}
+.nav-dist{font-size:1.5rem; font-weight:800; letter-spacing:-.01em;}
+.nav-instr{font-size:1rem; font-weight:600; opacity:.95;}
+.nav-map{flex:1; min-height:0;}
+.nav-fab{position:absolute; right:16px; bottom:210px; z-index:901; width:52px; height:52px; border-radius:50%; border:0; background:#fff; box-shadow:0 4px 14px rgba(15,62,99,.25); font-size:1.5rem; color:#0F3E63;}
+.nav-bottom{background:#fff; padding:14px 16px calc(14px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; box-shadow:0 -6px 20px rgba(15,62,99,.12);}
+.nav-dest{font-size:.82rem; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.nav-rest{font-size:1.15rem; font-weight:800; color:var(--ink); margin:2px 0 10px;}
+.nav-bottom .primary-btn{margin-bottom:10px;}
+.nav-tools{display:flex; gap:8px;}
+.nav-tools button{flex:1; border:1px solid rgba(15,62,99,.18); background:var(--surface-2); border-radius:999px; padding:10px 8px; font:inherit; font-weight:700; font-size:.85rem; color:var(--ink);}
+.nav-tools #nav-voice{flex:0 0 52px; font-size:1.1rem;}
 @media (prefers-reduced-motion: reduce){
   .road-anim::before,.road-bike,.road-wind,.moto-puck::after,.radar i,.steps li.current .step-dot{animation:none !important;}
   .radar i{transform:scale(.8); opacity:.5;}
@@ -1649,6 +1669,7 @@ else {
     <div class="eta-box">
       <div class="eta-label" id="eta-label">Estimasi</div>
       <div class="eta-value" id="eta-value">--</div>
+      <div class="eta-sub" id="eta-sub"></div>
       <div class="road-anim" id="road-anim" aria-hidden="true"><div class="road-wind"></div><div class="road-bike"><svg width="60" height="38" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><circle cx="51" cy="31" r="6.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M13 31h21l6.5-12.5H47l4 12.5" stroke="#0F3E63" stroke-width="3.6"/><path d="M21 22.5h14" stroke="#1E9A4A" stroke-width="5"/><path d="m46 18.5-3.5-9H48" stroke="#0F3E63" stroke-width="3"/><path d="M29.5 14.5 27 22.5h7.5l5-5" stroke="#1E9A4A" stroke-width="4"/><circle cx="31" cy="8.5" r="5.5" fill="#1E9A4A"/><path d="M33 7.5h4" stroke="#fff" stroke-width="2"/></g></svg></div></div>
     </div>
     <ol class="steps" id="tracking-steps"></ol>
@@ -1680,6 +1701,19 @@ else {
       <button class="ghost-btn" id="confirm-no">Batal</button>
       <button class="primary-btn" id="confirm-yes">Ya</button>
     </div>
+  </div>
+</div>
+
+<!-- NAVIGASI DRIVER -->
+<div id="nav-ov" class="nav-ov" role="dialog" aria-label="Navigasi">
+  <div class="nav-top"><div class="nav-arrow" id="nav-arrow">↑</div><div class="nav-tx"><div class="nav-dist" id="nav-dist"></div><div class="nav-instr" id="nav-instr">Mencari rute…</div></div></div>
+  <div class="nav-map" id="nav-map"></div>
+  <button class="nav-fab hidden" id="nav-center" type="button" aria-label="Ikuti posisi saya">⌖</button>
+  <div class="nav-bottom">
+    <div class="nav-dest" id="nav-dest"></div>
+    <div class="nav-rest" id="nav-rest"></div>
+    <button class="primary-btn hidden" id="nav-step" type="button"></button>
+    <div class="nav-tools"><button type="button" id="nav-voice" aria-label="Suara">🔊</button><button type="button" id="nav-gmaps">Google Maps</button><button type="button" id="nav-close">Tutup peta</button></div>
   </div>
 </div>
 
@@ -1739,7 +1773,7 @@ else {
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
       <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
       <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.8.1</span></div>
+      <div class="akun-item">Versi Aplikasi <span>0.8.3</span></div>
     </div>
     <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
@@ -1844,6 +1878,8 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 const etaFromKm = km => Math.max(2, Math.round((km / 28) * 60));
+// ETA langsung saat driver jalan: kecepatan rata-rata dalam kota ±22 km/jam, tanpa batas bawah 2 menit
+const etaLive = km => km < 0.12 ? "Sudah dekat" : Math.max(1, Math.ceil((km / 22) * 60)) + " menit";
 function shrink(file, max, q) {
   return new Promise((res, rej) => {
     const r = new FileReader();
@@ -2260,7 +2296,7 @@ function makeGoogleShim(G) {
           if (o && o.maxZoom) G.event.addListenerOnce(g, "idle", () => { if (g.getZoom() > o.maxZoom) g.setZoom(o.maxZoom); });
           return m;
         },
-        on(n, f) { if (n === "click") g.addListener("click", e => f({ latlng: { lat: e.latLng.lat(), lng: e.latLng.lng() } })); return m; },
+        on(n, f) { if (n === "click") g.addListener("click", e => f({ latlng: { lat: e.latLng.lat(), lng: e.latLng.lng() } })); else if (n === "dragstart") g.addListener("dragstart", () => f({})); return m; },
         removeLayer(l) { if (l) { l.setMap(null); m._layers.delete(l); } return m; },
         remove() { m._layers.forEach(l => l.setMap(null)); m._layers.clear(); try { G.event.clearInstanceListeners(g); } catch (e) {} el.innerHTML = ""; },
         invalidateSize() {}
@@ -2822,7 +2858,7 @@ function glideMoto(to) {
   tm.lastFix = now;
   cancelAnimationFrame(motoRaf);
   if (REDUCED_MOTION || km > 3) { tm.d.setLatLng(to); syncDash(); return; }
-  const dur = Math.min(15000, Math.max(1500, gap)), t0 = now;
+  const dur = Math.min(6000, Math.max(1200, gap * 0.8)), t0 = now;
   const step = t => {
     if (!tm.d) return;
     const k = Math.min(1, (t - t0) / dur);
@@ -2832,6 +2868,19 @@ function glideMoto(to) {
   };
   motoRaf = requestAnimationFrame(step);
 }
+// Kapan lokasi driver terakhir masuk (dicatat di HP pelanggan, tanpa ubah data server)
+let locSeen = { id: null, key: "", at: 0 };
+function updateFreshness(o) {
+  const el = $("eta-sub"); if (!el) return;
+  const live = o && o.driverLat != null && !DONE_ST.includes(o.status) && !["searching", "cancelled", "atresto"].includes(o.status);
+  if (!live) { el.textContent = ""; el.className = "eta-sub"; return; }
+  const key = o.driverLat + "," + o.driverLng + "," + (o.driverAt || "");
+  if (locSeen.id !== o.id || locSeen.key !== key) locSeen = { id: o.id, key, at: Date.now() };
+  const sec = Math.round((Date.now() - locSeen.at) / 1000);
+  if (sec < 45) { el.textContent = "● Lokasi driver langsung"; el.className = "eta-sub ok"; }
+  else { el.textContent = "Lokasi driver terakhir " + (sec < 120 ? sec + " detik" : Math.round(sec / 60) + " menit") + " lalu — sinyal/HP driver mungkin sedang terputus"; el.className = "eta-sub stale"; }
+}
+setInterval(() => { if (trackId && $("screen-tracking").classList.contains("active")) updateFreshness(getOrderById(trackId)); }, 5000);
 function updateTrackMap(o, fitNow) {
   if (!trackMap) return;
   const searching = o.status === "searching";
@@ -2894,10 +2943,11 @@ function renderTracking() {
     const tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
     const km = haversineKm(o.driverLat, o.driverLng, tgt.lat, tgt.lng) * 1.3;
     lab = toPickupPhase(o) ? (o.kind === "ride" ? "Driver tiba di titik jemput" : o.kind === "antar" ? "Kurir tiba di lokasi pengirim" : "Driver tiba di resto") : (o.kind === "ride" ? "Tiba di tujuan" : "Tiba di lokasi tujuan");
-    val = etaFromKm(km) + " menit";
+    val = etaLive(km);
     $("map-dist-badge").textContent = fmtKm(km);
   }
   $("eta-label").textContent = lab; $("eta-value").textContent = val;
+  updateFreshness(o);
   $("road-anim").classList.toggle("on", o.status === "searching");
   updateTrackMap(o, false);
 
@@ -3208,12 +3258,47 @@ function ensureDriverGeo(want) {
   if (drvWatch !== null || !navigator.geolocation) return;
   drvWatch = navigator.geolocation.watchPosition(p => {
     drvPos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) };
-    const o = driverActive(), now = Date.now();
-    // 15 detik sekali supaya hemat kuota tulis Firebase gratis (20 rb/hari)
-    if (o && o.status !== "completed" && now - lastPush > 15000) { lastPush = now; guard(Store.upd("orders", o.id, { driverLat: drvPos.lat, driverLng: drvPos.lng })); }
+    pushDriverLoc(false);
+    if (NAV.open) navUpdate(false);
+    const now = Date.now();
     if (now - lastSeenPush > 60000 && Store.get("drivers", Store.me)) { lastSeenPush = now; guard(Store.upd("drivers", Store.me, { lat: drvPos.lat, lng: drvPos.lng, seenAt: now })); }
-  }, () => {}, { enableHighAccuracy: true, maximumAge: 10000 });
+  }, () => {}, { enableHighAccuracy: true, maximumAge: 3000 });
 }
+// Kirim lokasi: tiap pindah ≥20 m (paling cepat 5 detik sekali), atau 30 detik sekali walau diam.
+// Hemat kuota tulis Firebase gratis (20 rb/hari).
+let lastPushPos = null, locWithTime = true;
+function pushDriverLoc(force) {
+  const o = driverActive(); if (!o || !drvPos || o.status === "completed") { keepAwake(!!o && o.status !== "completed"); return; }
+  keepAwake(true);
+  const now = Date.now(), moved = lastPushPos ? haversineKm(lastPushPos.lat, lastPushPos.lng, drvPos.lat, drvPos.lng) * 1000 : 1e9;
+  if (force || (moved >= 20 && now - lastPush >= 5000) || now - lastPush >= 30000) {
+    lastPush = now; lastPushPos = drvPos;
+    const base = { driverLat: drvPos.lat, driverLng: drvPos.lng };
+    // driverAt butuh rules terbaru; kalau rules lama masih dipakai, kirim tanpa driverAt
+    if (locWithTime) Store.upd("orders", o.id, { ...base, driverAt: now }).catch(() => { locWithTime = false; Store.upd("orders", o.id, base).catch(() => {}); });
+    else Store.upd("orders", o.id, base).catch(() => {});
+  }
+}
+// Layar HP driver tetap menyala selama mengantar (didukung Chrome Android)
+let wakeLock = null, wantAwake = false;
+async function keepAwake(on) {
+  wantAwake = on;
+  try {
+    if (on && !wakeLock && "wakeLock" in navigator && document.visibilityState === "visible") {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (wantAwake) keepAwake(true);
+  // Kembali ke LajuGo: langsung kirim lokasi terbaru
+  if (drvWatch !== null && navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
+    drvPos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; pushDriverLoc(true);
+  }, () => {}, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
+});
+setInterval(() => { if (drvWatch !== null) pushDriverLoc(false); if (typeof NAV !== 'undefined' && NAV.open) navUpdate(false); }, 4000);
 function driverAlerts() {
   const drv = Store.get("drivers", Store.me); if (!drv) return;
   const act = driverActive();
@@ -3265,7 +3350,7 @@ function driverActiveCard(o) {
     <div style="margin-top:10px">${orderDetailHtml(o)}</div>${payNote}
     ${o.kind === "makan" ? `<div class="info-box">Bayar makanan ke resto ${formatRp(o.food)} pakai uang kamu dulu — diganti penuh ${o.payment === "Tunai" ? "dari uang tunai pelanggan" : "ke Dompet saat order selesai/terverifikasi"}.</div>` : ""}
     ${o.kind === "antar" && o.pkg ? `<div class="item-sub" style="margin-top:8px">Penerima: <b>${esc(o.pkg.rcvName)}</b></div><div class="contact-row">${contactLinks(o.pkg.rcvPhone)}</div>` : ""}
-    ${o.status !== "completed" ? `<a class="ghost-btn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="${nav}" target="_blank" rel="noopener">🧭 Navigasi ke ${tgtName}</a>` : ""}
+    ${o.status !== "completed" ? `<div class="warn-box" style="margin-top:12px">📡 Pakai Navigasi LajuGo di bawah supaya pelanggan tetap bisa melihat posisimu. Kalau pindah ke aplikasi lain atau layar mati, lokasimu berhenti terkirim.</div><button class="primary-btn nav-open-btn" type="button" data-nav-open style="margin-top:8px">🧭 Navigasi ke ${tgtName}</button><a class="gps-note" style="display:block;margin-top:6px;text-decoration:underline" href="${nav}" target="_blank" rel="noopener">atau buka di Google Maps (lokasimu berhenti terkirim selama di sana)</a>` : ""}
     <div class="row-btns">${action}</div>
     <input type="file" id="drv-file" accept="image/*" capture="environment" style="display:none">
   </div>`;
@@ -3428,6 +3513,7 @@ function renderDriver() {
   }));
   if (act) {
     on("drv-chat", () => openChat(act.id, "drv"));
+    el.querySelectorAll("[data-nav-open]").forEach(b => b.addEventListener("click", openNav));
     el.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => {
       const nx = b.dataset.next;
       if (nx === "pod") { fileMode = "pod"; $("drv-file").click(); return; }
@@ -3744,6 +3830,141 @@ function renderAdmin() {
     showToast("Resto ditambahkan");
   });
 }
+
+
+// ---------- Navigasi di dalam LajuGo (rute OSRM gratis + suara) ----------
+const NAV = { open: false, map: null, me: null, line: null, dest: null, route: null, step: 1, said: {}, tgtKey: "", lastRoute: 0, prev: null, voice: true, busy: false, follow: true };
+try { NAV.voice = localStorage.getItem("lg_navvoice") !== "0"; } catch (e) {}
+const NAV_ARROW = { left: "↰", "sharp left": "↰", "slight left": "↖", right: "↱", "sharp right": "↱", "slight right": "↗", uturn: "↶", straight: "↑" };
+function navText(st) {
+  const m = st.maneuver || {}, mod = m.modifier || "", nm = st.name ? " ke " + st.name : "";
+  const dir = { left: "Belok kiri", right: "Belok kanan", "slight left": "Ambil kiri", "slight right": "Ambil kanan", "sharp left": "Belok tajam ke kiri", "sharp right": "Belok tajam ke kanan", uturn: "Putar balik", straight: "Lurus" }[mod] || "Lanjut";
+  if (m.type === "arrive") return "Tiba di tujuan";
+  if (m.type === "depart") return "Jalan" + (st.name ? " di " + st.name : "");
+  if (m.type === "roundabout" || m.type === "rotary") return "Di bundaran, ambil jalan keluar ke-" + (m.exit || 1) + nm;
+  if ((m.type === "continue" || m.type === "new name") && (!mod || mod === "straight")) return "Lurus terus" + nm;
+  return dir + nm;
+}
+function navArrow(st) { const m = st.maneuver || {}; return m.type === "arrive" ? "🏁" : (m.type === "roundabout" || m.type === "rotary") ? "⟳" : NAV_ARROW[m.modifier] || "↑"; }
+const navM = m => m >= 1000 ? (m / 1000).toFixed(1).replace(".", ",") + " km" : Math.max(10, Math.round(m / 10) * 10) + " m";
+function navSpeak(t) {
+  if (!NAV.voice || !("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "id-ID"; u.rate = 1; speechSynthesis.speak(u); } catch (e) {}
+}
+function navTarget() {
+  const o = driverActive(); if (!o || o.status === "completed") return null;
+  const t = toPickupPhase(o) ? o.pickup : o.dropoff;
+  const name = toPickupPhase(o) ? (o.kind === "makan" ? "Resto" : o.kind === "antar" ? "Pengirim" : "Titik jemput") : (o.kind === "antar" ? "Penerima" : o.kind === "makan" ? "Pelanggan" : "Tujuan");
+  return { o, t, name };
+}
+async function navFetchRoute(from, to) {
+  try {
+    const ctl = new AbortController(), tmo = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson&steps=true`, { signal: ctl.signal });
+    clearTimeout(tmo);
+    const d = await r.json(), rt = d.routes && d.routes[0];
+    if (!rt) throw 0;
+    const steps = rt.legs[0].steps.map(s => ({ ...s, loc: { lat: s.maneuver.location[1], lng: s.maneuver.location[0] } }));
+    return { pts: rt.geometry.coordinates.map(c => [c[1], c[0]]), steps, real: true };
+  } catch (e) {
+    return { pts: [[from.lat, from.lng], [to.lat, to.lng]], steps: [{ maneuver: { type: "depart" }, name: "", distance: 0, loc: from }, { maneuver: { type: "arrive" }, name: "", distance: 0, loc: to }], real: false };
+  }
+}
+async function navReroute(pos, tg) {
+  if (NAV.busy) return; NAV.busy = true; NAV.lastRoute = Date.now();
+  $("nav-instr").textContent = "Mencari rute…";
+  const rt = await navFetchRoute(pos, tg.t); NAV.busy = false;
+  if (!NAV.open) return;
+  NAV.route = rt; NAV.step = rt.steps.length > 1 ? 1 : 0; NAV.said = {};
+  if (NAV.line) NAV.map.removeLayer(NAV.line);
+  NAV.line = L.polyline(rt.pts, { color: "#1F6FD1", weight: 7, opacity: .9 }).addTo(NAV.map);
+  if (!rt.real) showToast("Rute jalan tidak tersedia — garis lurus ke tujuan");
+  navUpdate(true);
+}
+// Jarak (meter) dari posisi ke garis rute terdekat — dihitung per ruas jalan, bukan per titik
+function navMinDistToRoute(pos) {
+  const pts = NAV.route ? NAV.route.pts : []; if (pts.length < 2) return 0;
+  const kx = 111320 * Math.cos(pos.lat * Math.PI / 180), ky = 110540;
+  const P = q => [(q[1] - pos.lng) * kx, (q[0] - pos.lat) * ky];
+  let best = 1e9;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = P(pts[i]), b = P(pts[i + 1]), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+    const t = L2 ? Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / L2)) : 0;
+    const x = a[0] + t * dx, y = a[1] + t * dy, d = Math.sqrt(x * x + y * y);
+    if (d < best) best = d;
+  }
+  return best;
+}
+function navUpdate(fresh) {
+  if (!NAV.open) return;
+  const tg = navTarget();
+  if (!tg) { closeNav(); showToast("Pengantaran selesai"); return; }
+  const pos = drvPos || userCoords; if (!pos) { $("nav-instr").textContent = "Menunggu sinyal GPS…"; return; }
+  const key = tg.o.id + tg.o.status;
+  if (NAV.tgtKey !== key) {
+    NAV.tgtKey = key; $("nav-dest").textContent = tg.name + ": " + (toPickupPhase(tg.o) ? tg.o.pickup.name : tg.o.dropoff.name);
+    if (NAV.dest) NAV.dest.setLatLng([tg.t.lat, tg.t.lng]); else NAV.dest = L.marker([tg.t.lat, tg.t.lng], { icon: pinIcon("#1F9A46", "B") }).addTo(NAV.map);
+    if (NAV.route) navSpeak("Rute baru menuju " + tg.name.toLowerCase());
+    NAV.route = null; navReroute(pos, tg); return;
+  }
+  // posisi & arah motor
+  const ll = [pos.lat, pos.lng];
+  if (!NAV.me) NAV.me = L.marker(ll, { icon: motoIcon(), zIndexOffset: 1000 }).addTo(NAV.map); else NAV.me.setLatLng(ll);
+  if (NAV.prev && haversineKm(NAV.prev.lat, NAV.prev.lng, pos.lat, pos.lng) > 0.006) {
+    const h = NAV.me.getElement && NAV.me.getElement(), hd = h && h.querySelector(".moto-head");
+    if (hd) hd.style.transform = "rotate(" + Math.round(bearingDeg([NAV.prev.lat, NAV.prev.lng], ll)) + "deg)";
+    NAV.prev = pos;
+  } else if (!NAV.prev) NAV.prev = pos;
+  if (NAV.follow) NAV.map.setView(ll, 17);
+  if (!NAV.route) return;
+  // keluar jalur > 60 m → cari rute ulang (paling sering 12 detik sekali)
+  if (NAV.route.real && navMinDistToRoute(pos) > 60 && Date.now() - NAV.lastRoute > 12000) { navSpeak("Menghitung ulang rute"); navReroute(pos, tg); return; }
+  const steps = NAV.route.steps;
+  let st = steps[NAV.step], dNext = haversineKm(pos.lat, pos.lng, st.loc.lat, st.loc.lng) * 1000;
+  while (dNext < 25 && NAV.step < steps.length - 1) { NAV.step++; st = steps[NAV.step]; dNext = haversineKm(pos.lat, pos.lng, st.loc.lat, st.loc.lng) * 1000; }
+  const destM = haversineKm(pos.lat, pos.lng, tg.t.lat, tg.t.lng) * 1000;
+  let rest = dNext; for (let i = NAV.step + 1; i < steps.length; i++) rest += steps[i].distance || 0;
+  if (!NAV.route.real) rest = destM * 1.3;
+  const arrived = destM < 40;
+  $("nav-arrow").textContent = arrived ? "🏁" : navArrow(st);
+  $("nav-dist").textContent = arrived ? "" : navM(dNext);
+  $("nav-instr").textContent = arrived ? "Sudah sampai di " + tg.name.toLowerCase() : navText(st);
+  $("nav-rest").textContent = arrived ? "Kamu sudah di lokasi" : navM(rest) + " • ±" + Math.max(1, Math.ceil(rest / 1000 / 22 * 60)) + " menit";
+  // suara
+  const sk = NAV.step + ":", lc = t => t.charAt(0).toLowerCase() + t.slice(1), sayM = m => navM(m).replace(" km", " kilometer").replace(" m", " meter");
+  if (arrived) { if (!NAV.said.arr) { NAV.said.arr = 1; navSpeak("Kamu sudah sampai di " + tg.name.toLowerCase()); } }
+  else if (dNext <= 70 && !NAV.said[sk + "now"]) { NAV.said[sk + "now"] = NAV.said[sk + "200"] = NAV.said[sk + "s"] = 1; navSpeak(st.maneuver && st.maneuver.type === "arrive" ? "Sebentar lagi sampai" : "Sekarang, " + lc(navText(st))); }
+  else if (dNext <= 230 && !NAV.said[sk + "200"]) { NAV.said[sk + "200"] = NAV.said[sk + "s"] = 1; navSpeak("Dalam " + sayM(dNext) + ", " + lc(navText(st))); }
+  else if (!NAV.said[sk + "s"]) { NAV.said[sk + "s"] = 1; navSpeak((st.maneuver && st.maneuver.type === "arrive" ? "Lurus terus, " + sayM(dNext) + " lagi sampai" : "Dalam " + sayM(dNext) + ", " + lc(navText(st)))); }
+  // tombol langkah order (mis. "Penumpang sudah naik")
+  const nb = document.querySelector("#driver-body [data-next]");
+  $("nav-step").textContent = nb ? nb.textContent : "";
+  $("nav-step").classList.toggle("hidden", !nb);
+}
+function openNav() {
+  const tg = navTarget(); if (!tg) return;
+  ensureDriverGeo(true);
+  $("nav-ov").classList.add("show"); NAV.open = true; NAV.follow = true; NAV.tgtKey = ""; NAV.prev = null;
+  document.body.style.overflow = "hidden";
+  $("nav-voice").textContent = NAV.voice ? "🔊" : "🔇";
+  const c = drvPos || userCoords || tg.t;
+  if (!NAV.map) {
+    NAV.map = makeMap($("nav-map"), c);
+    NAV.map.on("dragstart", () => { NAV.follow = false; $("nav-center").classList.remove("hidden"); });
+  } else NAV.map.invalidateSize();
+  $("nav-center").classList.add("hidden");
+  keepAwake(true);
+  navUpdate(true);
+}
+function closeNav() {
+  NAV.open = false; $("nav-ov").classList.remove("show"); document.body.style.overflow = "";
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+$("nav-close").addEventListener("click", closeNav);
+$("nav-voice").addEventListener("click", () => { NAV.voice = !NAV.voice; try { localStorage.setItem("lg_navvoice", NAV.voice ? "1" : "0"); } catch (e) {} $("nav-voice").textContent = NAV.voice ? "🔊" : "🔇"; if (NAV.voice) navSpeak("Suara navigasi aktif"); else try { speechSynthesis.cancel(); } catch (e) {} });
+$("nav-center").addEventListener("click", () => { NAV.follow = true; $("nav-center").classList.add("hidden"); navUpdate(false); });
+$("nav-gmaps").addEventListener("click", () => { const tg = navTarget(); if (tg) window.open(`https://www.google.com/maps/dir/?api=1&destination=${tg.t.lat},${tg.t.lng}&travelmode=driving`, "_blank", "noopener"); });
+$("nav-step").addEventListener("click", () => { const nb = document.querySelector("#driver-body [data-next]"); if (nb) nb.click(); setTimeout(() => navUpdate(false), 600); });
 
 // ---------- Sinkronisasi ----------
 function startListeners() {
