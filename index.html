@@ -1506,7 +1506,7 @@ body{letter-spacing:-.005em;}
 html:not([data-mode="user"]) .hdr-out{display:inline-block;}
 html:not([data-mode="user"]) #screen-driver .back-btn, html:not([data-mode="user"]) #screen-admin .back-btn{display:none;}
 html[data-mode="user"] #go-driver, html[data-mode="user"] #go-admin{display:none !important;}
-html:not([data-mode="user"]) .mode-link{display:none !important;}
+.mode-link{display:none !important;}
 .mode-link{display:block;}
 .mode-link.hidden{display:none;}
 .eta-resto{margin-top:8px; font-size:.82rem; font-weight:600; color:var(--primary-dark); background:rgba(30,154,74,.08); border-radius:10px; padding:8px 10px;}
@@ -1796,7 +1796,7 @@ else {
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
       <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
       <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.9</span></div>
+      <div class="akun-item">Versi Aplikasi <span>0.9.1</span></div>
     </div>
     <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><a class="ghost-btn mode-link" id="link-driver" style="margin-top:0;text-align:center;text-decoration:none">🛵 Jadi driver LajuGo</a><a class="ghost-btn mode-link" id="link-food" style="margin-top:0;text-align:center;text-decoration:none">🍽️ Daftarkan warungmu di LajuGo Food</a><a class="ghost-btn mode-link hidden" id="link-admin" style="margin-top:0;text-align:center;text-decoration:none">🛠️ Buka LajuGo Admin</a><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
@@ -4303,7 +4303,7 @@ async function afterSignedIn(user) {
   startListeners();
   $("go-admin").style.display = Store.admin && APP_MODE === "admin" ? "block" : "none";
   $("link-admin").classList.toggle("hidden", !Store.admin);
-  $("server-note").textContent = "Terhubung ke server LajuGo";
+  $("server-note").textContent = "© PT Laju Jaya Abadi";
   goHome();
   setTimeout(() => { if (!getProfile().phone) openProfile(); }, 900);
 }
