@@ -1109,6 +1109,7 @@ html{padding-top:env(safe-area-inset-top,0px);}
 .svc-antar{background:linear-gradient(150deg, #24B389, #178F6B);}
 .svc-makan{background:linear-gradient(150deg, var(--green-light), var(--green));}
 .soon-row{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-top:12px;}
+.soon-row:has(.more-svc){flex-wrap:wrap; overflow:visible;} .more-svc{flex:1 0 100%;}
 .soon-row::-webkit-scrollbar{display:none;}
 .soon-chip{flex-shrink:0; border:1px solid var(--line); background:var(--surface); border-radius:99px; padding:7px 12px; font-size:.72rem; color:var(--ink-soft);}
 
@@ -1506,7 +1507,7 @@ body{letter-spacing:-.005em;}
 html:not([data-mode="user"]) .hdr-out{display:inline-block;}
 html:not([data-mode="user"]) #screen-driver .back-btn, html:not([data-mode="user"]) #screen-admin .back-btn{display:none;}
 html[data-mode="user"] #go-driver, html[data-mode="user"] #go-admin{display:none !important;}
-html:not([data-mode="user"]) .mode-link{display:none !important;}
+.mode-link{display:none !important;}
 .mode-link{display:block;}
 .mode-link.hidden{display:none;}
 .eta-resto{margin-top:8px; font-size:.82rem; font-weight:600; color:var(--primary-dark); background:rgba(30,154,74,.08); border-radius:10px; padding:8px 10px;}
@@ -1523,6 +1524,17 @@ html:not([data-mode="user"]) .mode-link{display:none !important;}
 .food-card .row-btns .primary-btn, .food-card .row-btns .ghost-btn{width:100%;}
 .habis-box{display:flex; gap:8px; margin-top:8px;} .habis-box.hidden{display:none;} .habis-box .field{margin:0; flex:1;}
 .menu-row.is-out .item-title{text-decoration:line-through; opacity:.6;}
+
+.more-svc{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; margin-bottom:8px;}
+.ms-btn{border:1px solid var(--line); background:var(--surface); border-radius:16px; padding:10px 4px 8px; font:inherit; font-size:.74rem; font-weight:700; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:4px; box-shadow:var(--shadow-sm);}
+.ms-btn span{font-size:1.5rem; line-height:1;}
+textarea.field{resize:vertical; min-height:96px; line-height:1.45; font-family:inherit;}
+select.field{appearance:auto;}
+.pulsa-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+.pulsa-opt{border:1.5px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 6px; font:inherit; text-align:center;}
+.pulsa-opt b{display:block; font-size:.95rem;} .pulsa-opt small{color:var(--ink-soft); font-size:.72rem;}
+.pulsa-opt.on{border-color:var(--primary); background:rgba(30,154,74,.08);}
+.token-box{font-family:ui-monospace,monospace; font-size:1.15rem; font-weight:800; letter-spacing:.06em; text-align:center; background:var(--surface-2); border-radius:12px; padding:14px; margin:8px 0; word-break:break-all;}
 @media (prefers-reduced-motion: reduce){
   .road-anim::before,.road-bike,.road-wind,.moto-puck::after,.radar i,.steps li.current .step-dot{animation:none !important;}
   .radar i{transform:scale(.8); opacity:.5;}
@@ -1616,7 +1628,8 @@ else {
       <button class="svc-card svc-makan" data-open="makan"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-1.6 1.6-1.6 1.6-3.2M12 8.5c0-1.6 1.6-1.6 1.6-3.2M16 8.5c0-1.6 1.6-1.6 1.6-3.2"/></svg></span><div class="svc-name">Makan</div><div class="svc-sub">Pesan antar</div></button>
     </div>
     <div class="soon-row">
-      <span class="soon-chip">Segera hadir: Car</span><span class="soon-chip">Mart</span><span class="soon-chip">Bayar tagihan</span><span class="soon-chip">Tiket</span>
+      <div class="more-svc"><button class="ms-btn" data-open="car"><span>🚗</span>Car</button><button class="ms-btn" data-open="box"><span>🛻</span>Box</button><button class="ms-btn" data-open="mart"><span>🛒</span>Mart</button><button class="ms-btn" data-open="pulsa"><span>📱</span>Pulsa & Token</button></div>
+      <span class="soon-chip">Segera hadir: Travel antarkota</span>
     </div>
   </div>
 
@@ -1796,7 +1809,7 @@ else {
       <div class="akun-item" id="akun-uid-row">ID akun (ketuk untuk salin) <span id="akun-uid" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">-</span></div>
       <div class="akun-item" id="akun-privacy">Kebijakan Privasi <span>›</span></div>
       <div class="akun-item" id="akun-delete" style="color:var(--coral)">Hapus akun <span>›</span></div>
-      <div class="akun-item">Versi Aplikasi <span>0.9</span></div>
+      <div class="akun-item">Versi Aplikasi <span>1.0</span></div>
     </div>
     <div style="padding:16px 0;display:grid;gap:10px"><button class="primary-btn" id="go-driver">Dasbor Driver</button><a class="ghost-btn mode-link" id="link-driver" style="margin-top:0;text-align:center;text-decoration:none">🛵 Jadi driver LajuGo</a><a class="ghost-btn mode-link" id="link-food" style="margin-top:0;text-align:center;text-decoration:none">🍽️ Daftarkan warungmu di LajuGo Food</a><a class="ghost-btn mode-link hidden" id="link-admin" style="margin-top:0;text-align:center;text-decoration:none">🛠️ Buka LajuGo Admin</a><button class="ghost-btn" id="go-admin" style="display:none;margin-top:0">Panel Admin</button><button class="ghost-btn" id="logout-btn" style="display:none;margin-top:0">Keluar</button><div class="akun-sub" id="server-note"></div></div>
   </div>
@@ -1831,8 +1844,20 @@ document.documentElement.dataset.mode = APP_MODE;
 
 // ---------- Konstanta ----------
 const DEFAULT_COORDS = { lat: -4.4149, lng: 119.6337, name: "Barru, Sulawesi Selatan" };
-const KIND_LABEL = { ride: "LajuGo Ride", antar: "LajuGo Kirim", makan: "LajuGo Makan" };
-const KIND_ICON = { ride: "🏍️", antar: "📦", makan: "🍜" };
+const KIND_LABEL = { ride: "LajuGo Ride", car: "LajuGo Car", antar: "LajuGo Kirim", box: "LajuGo Box", makan: "LajuGo Makan", mart: "LajuGo Mart", pulsa: "Pulsa & Token" };
+const KIND_ICON = { ride: "🏍️", car: "🚗", antar: "📦", box: "🛻", makan: "🍜", mart: "🛒", pulsa: "📱" };
+// Jenis dasar: Car berjalan seperti Ride, Box seperti Kirim
+const BASE_KIND = { car: "ride", box: "antar" };
+const bk = k => BASE_KIND[k] || k;
+const SVC_TITLE = { ride: ["Pesan Ojek", "Pesan Ojek"], car: ["Pesan Mobil", "Pesan Mobil"], antar: ["Kirim Barang", "Kirim Sekarang"], box: ["Kirim Barang Besar", "Pesan Pickup"], makan: ["Checkout", "Pesan Makanan"], mart: ["Titip Belanja", "Pesan Mart"] };
+// Jenis kendaraan driver dan layanan yang boleh diambil
+const VEH = {
+  motor: { label: "Motor", svc: ["ride", "antar", "makan", "mart"], seats: 1, sim: "SIM C" },
+  mobil: { label: "Mobil 4 kursi", svc: ["car", "mart"], seats: 4, sim: "SIM A" },
+  mobilxl: { label: "Mobil 6–7 kursi", svc: ["car", "mart"], seats: 6, sim: "SIM A" },
+  pickup: { label: "Pickup / mobil bak", svc: ["box"], seats: 1, sim: "SIM A" }
+};
+const vehOf = d => VEH[(d && d.vtype) || "motor"] || VEH.motor;
 const MIN_WD = 20000;          // minimal penarikan saldo driver
 const MIN_TOPUP = 10000;       // minimal top up
 const MAX_CUST = 2000000;      // saldo maksimal LajuPay pelanggan
@@ -1842,6 +1867,10 @@ const DEFAULT_TARIFF = {
   ride:  { base: 4000, perKm: 2500, min: 8000 },
   antar: { base: 5000, perKm: 2500, min: 9000 },
   makan: { base: 4000, perKm: 2000, min: 7000, service: 2000 },
+  car:   { base: 8000, perKm: 4000, min: 15000, xlPct: 30 },
+  box:   { base: 15000, perKm: 5000, min: 25000 },
+  mart:  { base: 5000, perKm: 2500, min: 9000, fee: 3000, maxBudget: 500000 },
+  pulsa: { pulsaFee: 2000, tokenFee: 3000, pulsaList: "5000,10000,20000,25000,50000,100000", tokenList: "20000,50000,100000,200000,500000" },
   size:  { dokumen: 0, kecil: 0, sedang: 5000, besar: 12000 },
   promo: { code: "BARRUBARU", pct: 50, max: 10000, active: true },
   // Pembagian order: driver ≤ near km dapat duluan selama wait detik; driver > max km tidak melihat order
@@ -1877,7 +1906,11 @@ const SEED_RESTOS = [
 const FLOW = {
   ride:  [["searching", "Mencari driver"], ["accepted", "Driver menuju titik jemput"], ["ontrip", "Dalam perjalanan"], ["completed", "Sampai tujuan"]],
   antar: [["searching", "Mencari kurir"], ["accepted", "Kurir menuju lokasi pengirim"], ["picked", "Paket diantar ke penerima"], ["completed", "Paket diterima"]],
-  makan: [["searching", "Mencari driver"], ["accepted", "Driver menuju resto"], ["atresto", "Pesanan disiapkan resto"], ["picked", "Makanan diantar"], ["completed", "Pesanan tiba"]]
+  makan: [["searching", "Mencari driver"], ["accepted", "Driver menuju resto"], ["atresto", "Pesanan disiapkan resto"], ["picked", "Makanan diantar"], ["completed", "Pesanan tiba"]],
+  car:   [["searching", "Mencari mobil"], ["accepted", "Mobil menuju titik jemput"], ["ontrip", "Dalam perjalanan"], ["completed", "Sampai tujuan"]],
+  box:   [["searching", "Mencari pickup"], ["accepted", "Pickup menuju lokasi barang"], ["picked", "Barang diantar"], ["completed", "Barang diterima"]],
+  mart:  [["searching", "Mencari driver"], ["accepted", "Driver menuju toko"], ["atresto", "Driver sedang belanja"], ["picked", "Belanjaan diantar"], ["completed", "Belanjaan tiba"]],
+  pulsa: [["proses", "Menunggu diproses admin"], ["lunas", "Selesai"]]
 };
 const DONE_ST = ["completed", "menunggu_verifikasi", "lunas", "bermasalah"];
 const ACTIVE_ST = ["searching", "accepted", "atresto", "picked", "ontrip", "completed", "menunggu_verifikasi", "bermasalah"];
@@ -1904,9 +1937,10 @@ function contactLinks(phone) {
   return `<a href="tel:${esc(String(phone).replace(/[^\d+]/g, ""))}">📞 Telepon</a><a href="https://wa.me/${waNum(phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>`;
 }
 function setSeg(seg, val, cb) {
+  const valOf = b => b.dataset.pay || b.dataset.v || b.dataset.car;
   seg.querySelectorAll("button").forEach(b => {
-    b.classList.toggle("on", b.dataset.pay === val);
-    b.onclick = () => { seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset.pay); };
+    b.classList.toggle("on", valOf(b) === val);
+    b.onclick = () => { seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); cb(valOf(b)); };
   });
 }
 function haversineKm(lat1, lon1, lat2, lon2) {
@@ -2120,12 +2154,15 @@ function tariff() {
   return o;
 }
 const roundUp = n => Math.ceil(n / 500) * 500;
-function calcFare(kind, km, size) {
+function calcFare(kind, km, size, xl) {
   const t = tariff(), c = t[kind];
   let f = Math.max(+c.min, +c.base + +c.perKm * km);
-  if (kind === "antar") f += +(t.size[size] || 0);
+  if (bk(kind) === "antar") f += +(t.size[size] || 0);
+  if (kind === "car" && xl) f *= 1 + (+c.xlPct || 0) / 100;
+  if (kind === "mart") f += +c.fee || 0;
   return roundUp(f);
 }
+const numList = v => String(v || "").split(",").map(x => parseInt(x.replace(/\D/g, ""), 10)).filter(n => n >= 1000);
 function promoCheck(code, fare) {
   if (!code) return { disc: 0 };
   const p = tariff().promo;
@@ -2557,6 +2594,7 @@ $("order-back").addEventListener("click", () => {
 });
 function openService(kind, preset) {
   if (kind === "makan") return startView(viewRestoList);
+  if (kind === "pulsa") return startView(viewPulsa);
   startView(() => viewBooking(kind, preset));
 }
 
@@ -2578,13 +2616,14 @@ function orderVisibility(o, pos) {
 }
 function visibleOpenOrders(services) {
   const pos = myDriverPos();
-  return Store.all("orders").filter(o => o.status === "searching" && services.includes(o.kind))
+  const me = Store.me && Store.get("drivers", Store.me), seats = vehOf(me).seats;
+  return Store.all("orders").filter(o => o.status === "searching" && services.includes(o.kind) && !(o.kind === "car" && (o.seats || 4) > seats))
     .map(o => ({ o, ...orderVisibility(o, pos) }));
 }
 function driversAround(c, km) { return onlineDrivers().filter(d => d.lat != null && haversineKm(c.lat, c.lng, d.lat, d.lng) <= km); }
 function onlineDrivers() { return Store.all("drivers").filter(d => d.online && d.seenAt && Date.now() - d.seenAt < 15 * 60000); }
 function myOrders() { return Store.all("orders").filter(o => o.passengerId === Store.me).sort((a, b) => b.createdAt - a.createdAt); }
-function myBlockingOrder() { return myOrders().find(o => BLOCKING_ST.includes(o.status)); }
+function myBlockingOrder() { return myOrders().find(o => o.kind !== "pulsa" && BLOCKING_ST.includes(o.status)); }
 function statusText(o) {
   const f = FLOW[o.kind] || FLOW.ride;
   const map = { searching: f[0][1] + "…", completed: o.payment === "Tunai" ? "Sudah sampai • bayar tunai" : "Sudah sampai • bayar QRIS", menunggu_verifikasi: "Pembayaran sedang diverifikasi", bermasalah: "Ada kendala pembayaran", lunas: "Selesai", cancelled: "Dibatalkan" };
@@ -2737,11 +2776,25 @@ function viewResto(id) {
 // ---------- Form pemesanan (Ride / Kirim / Checkout Makan) ----------
 let draft = null, quoteSeq = 0;
 function viewBooking(kind, preset) {
-  $("order-title").textContent = kind === "ride" ? "Pesan Ojek" : kind === "antar" ? "Kirim Barang" : "Checkout";
+  $("order-title").textContent = SVC_TITLE[kind][0];
   const prof = getProfile(), t = tariff(), body = $("order-body");
   const resto = kind === "makan" ? getResto(cart.restoId) : null;
   if (kind === "makan" && (!resto || !cartCount())) { orderStack.pop(); if (orderStack.length) orderStack[orderStack.length - 1](); return; }
   let extra = "";
+  if (kind === "box") extra = `
+    <div class="eyebrow">Barang yang diangkut</div>
+    <input class="field" id="pkg-desc" placeholder="Mis. lemari 2 pintu, kasur, 10 karung gabah" maxlength="80">
+    <div class="eyebrow">Penerima</div>
+    <div class="two"><input class="field" id="rcv-name" placeholder="Nama penerima" maxlength="40"><input class="field" id="rcv-phone" placeholder="No. HP penerima" inputmode="tel" maxlength="16"></div>
+    <div class="gps-note" style="margin:-4px 0 12px">Bantuan angkat bisa dibicarakan dengan driver lewat chat. Dilarang: barang ilegal & mudah meledak.</div>`;
+  else if (kind === "car") extra = `
+    <div class="eyebrow">Jenis mobil</div>
+    <div class="seg" id="car-seg"><button data-car="4" type="button">🚗 4 kursi</button><button data-car="6" type="button">🚙 6–7 kursi (+${t.car.xlPct}%)</button></div><div style="height:12px"></div>`;
+  else if (kind === "mart") extra = `
+    <div class="eyebrow">Daftar belanja</div>
+    <textarea class="field" id="mart-list" rows="4" maxlength="600" placeholder="Tulis satu per baris, mis.&#10;Beras 5 kg&#10;Minyak goreng 2 liter&#10;Telur 1 rak"></textarea>
+    <input class="field" id="mart-budget" inputmode="numeric" placeholder="Batas uang belanja, mis. 150000 (maks ${formatRp(+t.mart.maxBudget)})">
+    <div class="gps-note" style="margin:-4px 0 12px">Driver membayar belanjaan dulu, lalu kamu membayar total sesuai struk + ongkir. Belanjaan tidak boleh melebihi batas uang belanja. Bisa juga untuk titip bayar tagihan di loket.</div>`;
   if (kind === "antar") extra = `
     <div class="eyebrow">Ukuran paket</div>
     <div class="pkg-grid">${PACKAGE_TYPES.map(p => `<div class="pkg-opt"><input type="radio" name="pkg" id="pkg-${p.id}" value="${p.id}" ${p.id === "kecil" ? "checked" : ""}><label for="pkg-${p.id}">${p.label}<small>${p.desc}${+t.size[p.id] ? " • +" + formatRp(t.size[p.id]) : ""}</small></label></div>`).join("")}</div>
@@ -2751,21 +2804,25 @@ function viewBooking(kind, preset) {
     <div class="gps-note" style="margin:-4px 0 12px">Dilarang: barang ilegal, mudah terbakar, hewan hidup, uang tunai.</div>`;
   if (kind === "makan") extra = `<div class="eyebrow">Pesanan dari ${esc(resto.name)}</div><div class="detail-card" style="margin:0 0 12px">${cartLines().map(l => `<div class="receipt-row"><span>${l.qty}× ${esc(l.name)}</span><span>${formatRp(l.qty * l.price)}</span></div>`).join("")}</div>`;
   body.innerHTML = `<div id="pk"></div>${extra}
-    <input class="field" id="o-note" maxlength="200" placeholder="${kind === "ride" ? "Catatan untuk driver (mis. depan masjid)" : kind === "antar" ? "Catatan (mis. titip ke satpam)" : "Catatan (mis. pedas, tanpa bawang)"}">
+    <input class="field" id="o-note" maxlength="200" placeholder="${bk(kind) === "ride" ? "Catatan untuk driver (mis. depan masjid)" : bk(kind) === "antar" ? "Catatan (mis. titip ke satpam)" : kind === "mart" ? "Catatan (mis. merek bebas, telepon kalau habis)" : "Catatan (mis. pedas, tanpa bawang)"}">
     <div class="eyebrow">Pembayaran</div>
-    <div class="seg" id="pay-seg"><button data-pay="LajuPay" type="button">💳 LajuPay</button><button data-pay="QRIS" type="button">📱 QRIS</button><button data-pay="Tunai" type="button">💵 Tunai</button></div>
+    <div class="seg" id="pay-seg">${kind === "mart" ? "" : `<button data-pay="LajuPay" type="button">💳 LajuPay</button>`}<button data-pay="QRIS" type="button">📱 QRIS</button><button data-pay="Tunai" type="button">💵 Tunai</button></div>
     <input class="field" id="o-promo" placeholder="Kode promo (opsional)" autocomplete="off" style="text-transform:uppercase"><div class="promo-msg" id="promo-msg"></div>
     <div id="quote" class="quote"><div class="quote-empty">Pilih lokasi untuk melihat tarif</div></div>
-    <button class="primary-btn" id="o-go" disabled>${kind === "ride" ? "Pesan Ojek" : kind === "antar" ? "Kirim Sekarang" : "Pesan Makanan"}</button>
+    <button class="primary-btn" id="o-go" disabled>${SVC_TITLE[kind][1]}</button>
     <div style="height:20px"></div>`;
   const points = kind === "makan"
     ? [{ key: "pickup", label: "Resto", color: "#E3A73B", tag: "R", fixed: { lat: resto.lat, lng: resto.lng, name: resto.name } },
        { key: "dropoff", label: "Antar ke", color: "#1F9A46", tag: "B", gps: true }]
-    : [{ key: "pickup", label: kind === "ride" ? "Titik jemput" : "Ambil paket di", color: "#124D7A", tag: "A", gps: true },
-       { key: "dropoff", label: kind === "ride" ? "Tujuan" : "Antar ke", color: "#1F9A46", tag: "B", gps: kind === "antar" }];
-  draft = { kind, pay: prof.pay || "QRIS", route: null };
+    : kind === "mart"
+    ? [{ key: "pickup", label: "Belanja di (toko/pasar)", color: "#E3A73B", tag: "T", gps: false },
+       { key: "dropoff", label: "Antar ke", color: "#1F9A46", tag: "B", gps: true }]
+    : [{ key: "pickup", label: bk(kind) === "ride" ? "Titik jemput" : "Ambil barang di", color: "#124D7A", tag: "A", gps: true },
+       { key: "dropoff", label: bk(kind) === "ride" ? "Tujuan" : "Antar ke", color: "#1F9A46", tag: "B", gps: bk(kind) === "antar" }];
+  draft = { kind, pay: kind === "mart" && (prof.pay || "QRIS") === "LajuPay" ? "QRIS" : (prof.pay || "QRIS"), route: null, xl: false };
   draft.pk = mountPicker($("pk"), { points, onChange: () => requote() });
-  if (userCoords) draft.pk.place(kind === "makan" ? "dropoff" : "pickup", userCoords);
+  if (userCoords) draft.pk.place(kind === "makan" || kind === "mart" ? "dropoff" : "pickup", userCoords);
+  if (kind === "car") setSeg($("car-seg"), "4", v => { draft.xl = v === "6"; renderQuote(); });
   if (preset && preset.dropoff) draft.pk.place("dropoff", preset.dropoff, preset.dropoff.name);
   setSeg($("pay-seg"), draft.pay, v => { draft.pay = v; renderQuote(); });
   $("o-promo").addEventListener("input", renderQuote);
@@ -2787,12 +2844,12 @@ function renderQuote() {
   const d = draft; if (!d || !d.pk || !$("quote")) return;
   const q = $("quote"), go = $("o-go"), s = d.pk.state;
   if (!d.route) {
-    q.innerHTML = `<div class="quote-empty">${!s.pickup ? "Tentukan titik " + (d.kind === "ride" ? "jemput" : "ambil paket") : "Tentukan tujuan"} untuk melihat tarif</div>`;
+    q.innerHTML = `<div class="quote-empty">${!s.pickup ? "Tentukan titik " + (bk(d.kind) === "ride" ? "jemput" : "ambil paket") : "Tentukan tujuan"} untuk melihat tarif</div>`;
     go.disabled = true; return;
   }
   const t = tariff(), r = d.route;
   d.size = d.kind === "antar" ? ((document.querySelector("input[name=pkg]:checked") || {}).value || "kecil") : "";
-  d.fareGross = calcFare(d.kind, r.km, d.size);
+  d.fareGross = calcFare(d.kind, r.km, d.size, d.xl);
   const code = ($("o-promo").value || "").trim();
   const pr = promoCheck(code, d.fareGross);
   d.promo = pr.disc ? code.toUpperCase() : ""; d.disc = pr.disc || 0;
@@ -2805,11 +2862,12 @@ function renderQuote() {
   pm.classList.toggle("err", !!pr.err);
   const rows = [];
   if (d.kind === "makan") rows.push(["Harga makanan", formatRp(d.food)]);
-  rows.push([d.kind === "ride" ? "Tarif perjalanan" : "Ongkos kirim" + (d.kind === "antar" && +t.size[d.size] ? " (termasuk ukuran)" : ""), formatRp(d.fareGross)]);
+  rows.push([bk(d.kind) === "ride" ? "Tarif perjalanan" + (d.xl ? " (6–7 kursi)" : "") : d.kind === "mart" ? "Ongkir + jasa belanja" : "Ongkos kirim" + (d.kind === "antar" && +t.size[d.size] ? " (termasuk ukuran)" : ""), formatRp(d.fareGross)]);
+  if (d.kind === "mart") rows.push(["Belanjaan", "sesuai struk"]);
   if (d.service) rows.push(["Biaya layanan", formatRp(d.service)]);
   if (d.disc) rows.push(["Diskon promo", "− " + formatRp(d.disc)]);
   const bal = walletOf(Store.me).cust, short = d.pay === "LajuPay" && bal < d.total;
-  const payTxt = d.pay === "LajuPay" ? `Saldo LajuPay ${formatRp(bal)}` : d.pay === "QRIS" ? "Bayar QRIS setelah sampai" : "Bayar tunai ke driver";
+  const payTxt = (d.pay === "LajuPay" ? `Saldo LajuPay ${formatRp(bal)}` : d.pay === "QRIS" ? "Bayar QRIS setelah sampai" : "Bayar tunai ke driver") + (d.kind === "mart" ? " • + belanjaan" : "");
   q.innerHTML = `<div class="quote-top"><div><div class="quote-route">🛣️ ${r.km.toFixed(1)} km • ±${r.min} menit${r.real ? "" : " (perkiraan)"}</div><div class="quote-route">${payTxt}</div></div><div class="quote-total">${formatRp(d.total)}</div></div>` +
     rows.map(x => `<div class="receipt-row"><span>${x[0]}</span><span>${x[1]}</span></div>`).join("") +
     (short ? `<div class="warn-box">Saldo LajuPay kurang ${formatRp(d.total - bal)}. <a href="#" id="q-topup" style="color:inherit;font-weight:700">Top up</a> atau pilih QRIS/Tunai.</div>` : "");
@@ -2823,7 +2881,14 @@ async function submitDraft() {
   const blocking = myBlockingOrder();
   if (blocking) { showToast("Selesaikan pesanan yang sedang berjalan dulu"); startTracking(blocking.id); return; }
   const s = d.pk.state, pkg = {};
-  if (d.kind === "antar") {
+  let mart = null;
+  if (d.kind === "mart") {
+    const list = $("mart-list").value.trim(), budget = parseInt(($("mart-budget").value || "").replace(/\D/g, ""), 10) || 0, maxB = +tariff().mart.maxBudget;
+    if (!list) { $("mart-list").style.borderColor = "var(--coral)"; showToast("Tulis daftar belanja dulu"); return; }
+    if (budget < 5000 || budget > maxB) { $("mart-budget").style.borderColor = "var(--coral)"; showToast("Batas uang belanja Rp5.000 – " + formatRp(maxB)); return; }
+    mart = { list: list.slice(0, 600), budget };
+  }
+  if (bk(d.kind) === "antar") {
     pkg.size = d.size; pkg.desc = $("pkg-desc").value.trim(); pkg.rcvName = $("rcv-name").value.trim(); pkg.rcvPhone = $("rcv-phone").value.trim();
     const miss = [!pkg.desc && "pkg-desc", !pkg.rcvName && "rcv-name", !pkg.rcvPhone && "rcv-phone"].filter(Boolean);
     if (miss.length) { miss.forEach(i => { $(i).style.borderColor = "var(--coral)"; }); showToast("Lengkapi isi paket & data penerima"); return; }
@@ -2835,7 +2900,7 @@ async function submitDraft() {
   const id = "order_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
   const o = {
     id, kind: d.kind, status: "searching", createdAt: Date.now(),
-    itemName: d.kind === "ride" ? "Ojek ke " + shortName(dropoff.name) : d.kind === "antar" ? "Kirim paket " + sizeLabel(d.size).toLowerCase() : resto.name,
+    itemName: d.kind === "ride" ? "Ojek ke " + shortName(dropoff.name) : d.kind === "car" ? "Mobil ke " + shortName(dropoff.name) : d.kind === "antar" ? "Kirim paket " + sizeLabel(d.size).toLowerCase() : d.kind === "box" ? "Pickup: " + pkg.desc.slice(0, 40) : d.kind === "mart" ? "Belanja di " + shortName(pickup.name) : resto.name,
     pickup, dropoff, address: dropoff.name, km: +d.route.km.toFixed(2), estMin: d.route.min, route: encodeRoute(d.route.line),
     fareGross: d.fareGross, discount: d.disc, fare: d.fare, food: d.food, service: d.service, total: d.food + d.fare + d.service,
     promoCode: d.promo || "", payment: d.pay, kode: d.pay === "QRIS" ? 1 + Math.floor(Math.random() * 99) : 0,
@@ -2843,7 +2908,9 @@ async function submitDraft() {
     passengerId: Store.me, customerName: prof.name, customerPhone: prof.phone,
     driverId: null, driverName: null, driverVehicle: null, driverPhone: null, driverLat: null, driverLng: null
   };
-  if (d.kind === "antar") o.pkg = pkg;
+  if (bk(d.kind) === "antar") o.pkg = pkg;
+  if (d.kind === "car") o.seats = d.xl ? 6 : 4;
+  if (mart) { o.mart = mart; o.budget = mart.budget; }
   if (d.kind === "makan") { o.restoId = resto.id; if (resto.ownerUid) o.restoOwner = resto.ownerUid; o.items = cartLines().map(l => ({ name: l.name, qty: l.qty, price: l.price })); }
   if (o.payment === "LajuPay" && walletOf(Store.me).cust < o.total) { showToast("Saldo LajuPay tidak cukup"); return; }
   const ops = [{ op: "set", col: "orders", id, data: o }];
@@ -2859,11 +2926,12 @@ async function submitDraft() {
 }
 
 // ---------- Pelacakan pesanan ----------
+let strukAmt = 0;
 let trackId = null, trackMap = null, tm = {}, lastStatus = null, payKey = "";
 const STATUS_TOAST = {
-  accepted: o => o.kind === "antar" ? "Kurir ditemukan! 📦" : "Driver ditemukan! 🏍️",
+  accepted: o => bk(o.kind) === "antar" ? "Kurir ditemukan! 📦" : "Driver ditemukan! 🏍️",
   atresto: () => "Driver sudah di resto",
-  picked: o => o.kind === "antar" ? "Paket sudah diambil kurir" : "Makanan diambil, menuju kamu",
+  picked: o => bk(o.kind) === "antar" ? "Barang sudah diambil" : o.kind === "mart" ? "Belanjaan selesai, menuju kamu" : "Makanan diambil, menuju kamu",
   ontrip: () => "Perjalanan dimulai",
   completed: () => "Sudah sampai! 🎉",
   lunas: () => "Pembayaran terverifikasi ✓",
@@ -2881,6 +2949,8 @@ function driverRating(id) {
   return d.ratingCount ? { avg: d.ratingSum / d.ratingCount, n: d.ratingCount } : null;
 }
 function startTracking(id) {
+  const po = getOrderById(id);
+  if (po && po.kind === "pulsa") { startView(() => viewPulsaDetail(id)); return; }
   trackId = id; lastStatus = null; payKey = "";
   $("receipt-area").innerHTML = "";
   if (trackMap) { trackMap.remove(); trackMap = null; }
@@ -2972,13 +3042,15 @@ function updateTrackMap(o, fitNow) {
   }
 }
 function orderDetailHtml(o) {
-  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div><div class="lf-label">${o.kind === "ride" ? "Jemput" : o.kind === "antar" ? "Ambil paket" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div><div class="lf-label">${o.kind === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
-  if (o.kind === "antar" && o.pkg) h += `<div class="receipt-row"><span>Paket</span><span>${esc(sizeLabel(o.pkg.size))} • ${esc(o.pkg.desc)}</span></div><div class="receipt-row"><span>Penerima</span><span>${esc(o.pkg.rcvName)} • ${esc(o.pkg.rcvPhone)}</span></div>`;
+  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
+  if (bk(o.kind) === "antar" && o.pkg) h += `<div class="receipt-row"><span>Paket</span><span>${esc(sizeLabel(o.pkg.size))} • ${esc(o.pkg.desc)}</span></div><div class="receipt-row"><span>Penerima</span><span>${esc(o.pkg.rcvName)} • ${esc(o.pkg.rcvPhone)}</span></div>`;
+  if (o.kind === "mart" && o.mart) h += `<div class="receipt-row"><span>Daftar belanja</span><span style="white-space:pre-line;text-align:right">${esc(o.mart.list)}</span></div><div class="receipt-row"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status !== "searching" && o.status !== "accepted" && o.status !== "atresto" ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}`;
+  if (o.kind === "car" && o.seats) h += `<div class="receipt-row"><span>Mobil</span><span>${o.seats} kursi</span></div>`;
   if (o.kind === "makan" && o.items) h += `<div class="order-items" style="margin:6px 0">${o.items.map(i => `${i.qty}× ${esc(i.name)} — ${formatRp(i.qty * i.price)}`).join("<br>")}</div>`;
   if (o.note) h += `<div class="receipt-row"><span>Catatan</span><span>${esc(o.note)}</span></div>`;
   if (o.food) h += `<div class="receipt-row"><span>Makanan</span><span>${formatRp(o.food)}</span></div>`;
-  h += `<div class="receipt-row"><span>${o.kind === "ride" ? "Tarif" : "Ongkir"} (${(o.km || 0).toFixed(1)} km)</span><span>${formatRp(o.fareGross)}</span></div>`;
+  h += `<div class="receipt-row"><span>${bk(o.kind) === "ride" ? "Tarif" : "Ongkir"} (${(o.km || 0).toFixed(1)} km)</span><span>${formatRp(o.fareGross)}</span></div>`;
   if (o.service) h += `<div class="receipt-row"><span>Biaya layanan</span><span>${formatRp(o.service)}</span></div>`;
   if (o.discount) h += `<div class="receipt-row"><span>Promo ${esc(o.promoCode)}</span><span>− ${formatRp(o.discount)}</span></div>`;
   if (o.payment === "QRIS" && o.kode) h += `<div class="receipt-row"><span>Kode unik QRIS</span><span>${formatRp(o.kode)}</span></div>`;
@@ -2989,7 +3061,7 @@ function renderTracking() {
   if (!trackId || !$("screen-tracking").classList.contains("active")) return;
   const o = getOrderById(trackId); if (!o) return;
   if (!trackMap && hasMap()) setTimeout(() => { if (!trackMap) initTrackMap(); }, 60);
-  if (o.kind === "antar") watchPod(o.id);
+  if (bk(o.kind) === "antar" || o.kind === "mart") watchPod(o.id);
   if (lastStatus && o.status !== lastStatus && STATUS_TOAST[o.status]) {
     showToast(STATUS_TOAST[o.status](o)); try { navigator.vibrate && navigator.vibrate(150); } catch (e) {}
   }
@@ -3012,7 +3084,7 @@ function renderTracking() {
   else if (o.driverLat != null) {
     const tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
     const km = haversineKm(o.driverLat, o.driverLng, tgt.lat, tgt.lng) * 1.3;
-    lab = toPickupPhase(o) ? (o.kind === "ride" ? "Driver tiba di titik jemput" : o.kind === "antar" ? "Kurir tiba di lokasi pengirim" : "Driver tiba di resto") : (o.kind === "ride" ? "Tiba di tujuan" : "Tiba di lokasi tujuan");
+    lab = toPickupPhase(o) ? (bk(o.kind) === "ride" ? "Driver tiba di titik jemput" : bk(o.kind) === "antar" ? "Kurir tiba di lokasi pengirim" : o.kind === "mart" ? "Driver tiba di toko" : "Driver tiba di resto") : (bk(o.kind) === "ride" ? "Tiba di tujuan" : "Tiba di lokasi tujuan");
     val = etaLive(km);
     $("map-dist-badge").textContent = fmtKm(km);
   }
@@ -3042,7 +3114,7 @@ function renderPayment(o) {
   if (key === payKey) return;
   payKey = key;
   const area = $("receipt-area"), total = orderTotal(o);
-  const podHtml = pod && safeImg(pod.img) ? `<div class="eyebrow" style="margin-top:14px">Foto serah terima paket</div><img class="proof-img" src="${safeImg(pod.img)}" alt="Bukti serah terima">` : "";
+  const podHtml = pod && safeImg(pod.img) ? `<div class="eyebrow" style="margin-top:14px">${o.kind === "mart" ? "Foto struk belanja" : "Foto serah terima barang"}</div><img class="proof-img" src="${safeImg(pod.img)}" alt="Bukti serah terima">` : "";
   const again = `<button class="primary-btn" id="again-btn">Pesan lagi</button>`;
   if (o.status === "cancelled") {
     area.innerHTML = `<div class="done-badge"><div class="done-icon" style="background:var(--coral)">✕</div><div class="done-title">Pesanan dibatalkan</div><div class="done-sub">${o.cancelledBy === "admin" ? "Dibatalkan oleh admin LajuGo. " : ""}${o.payment === "LajuPay" ? formatRp(o.total) + " sudah dikembalikan ke saldo LajuPay." : ""}</div></div>${again}`;
@@ -3404,14 +3476,16 @@ function openOrderCard(o, dist) {
   return `<div class="order-card"><div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(KIND_LABEL[o.kind])}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
     <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
     <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
-    <div class="item-sub">🛣️ ${(o.km || 0).toFixed(1)} km • ${esc(o.payment)}${o.kind === "makan" ? ` • talangan makanan ${formatRp(o.food)}` : ""}${o.kind === "antar" && o.pkg ? ` • paket ${esc(sizeLabel(o.pkg.size).toLowerCase())}` : ""}</div>
+    <div class="item-sub">🛣️ ${(o.km || 0).toFixed(1)} km • ${esc(o.payment)}${o.kind === "makan" ? ` • talangan makanan ${formatRp(o.food)}` : ""}${bk(o.kind) === "antar" && o.pkg ? ` • paket ${esc(sizeLabel(o.pkg.size).toLowerCase())}` : ""}</div>
     ${cashShort ? `<div class="warn-box">Order tunai butuh Deposit + Pendapatan minimal ${formatRp(s.platformNet)} untuk komisi. Top up Deposit di tab Dompet.</div>` : `<div class="row-btns"><button class="primary-btn" data-take="${esc(o.id)}">Terima order</button></div>`}</div>`;
 }
 const NEXT = {
   ride:  { accepted: ["ontrip", "Penumpang sudah naik, mulai jalan"], ontrip: ["completed", "Sampai tujuan"] },
   antar: { accepted: ["picked", "Paket sudah diambil"], picked: ["pod", "📷 Foto serah terima & selesai"] },
-  makan: { accepted: ["atresto", "Sudah sampai di resto"], atresto: ["picked", "Makanan sudah diambil"], picked: ["completed", "Pesanan sudah diserahkan"] }
+  makan: { accepted: ["atresto", "Sudah sampai di resto"], atresto: ["picked", "Makanan sudah diambil"], picked: ["completed", "Pesanan sudah diserahkan"] },
+  mart:  { accepted: ["atresto", "Sudah sampai di toko, mulai belanja"], atresto: ["struk", "🧾 Foto struk & mulai antar"], picked: ["completed", "Belanjaan sudah diserahkan"] }
 };
+NEXT.car = NEXT.ride; NEXT.box = NEXT.antar;
 function driverActiveCard(o) {
   const tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
   const nav = `https://www.google.com/maps/dir/?api=1&destination=${tgt.lat},${tgt.lng}&travelmode=driving`;
@@ -3421,17 +3495,18 @@ function driverActiveCard(o) {
   if (o.status === "completed") action = o.payment === "Tunai"
     ? `<button class="primary-btn" id="cash-ok">💵 Tunai ${formatRp(total)} sudah diterima</button>`
     : `<div style="width:100%"><div class="item-sub" style="text-align:center;margin-bottom:6px">${o.payConfirmed ? "✅ Pelanggan sudah konfirmasi bayar QRIS" : "⏳ Menunggu pelanggan bayar QRIS " + formatRp(total)}</div><button class="primary-btn" id="st-paid">📷 Upload bukti QRIS masuk</button></div>`;
+  const martBox = o.kind === "mart" && o.mart ? `<div class="detail-card" style="margin:8px 0"><div class="item-title">🛒 Daftar belanja</div><div class="item-sub" style="white-space:pre-line;margin-top:4px">${esc(o.mart.list)}</div><div class="receipt-row" style="margin-top:6px"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status === "atresto" ? `<input class="field" id="struk-amt" inputmode="numeric" placeholder="Total belanja sesuai struk" style="margin:8px 0 0">` : o.food ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}</div><div class="info-box">Bayar belanjaan pakai uangmu dulu — diganti penuh oleh pelanggan saat ${o.payment === "Tunai" ? "bayar tunai" : "pembayaran QRIS terverifikasi"}. Jangan melebihi batas belanja; kalau barang habis atau harga naik, chat pelanggan dulu.</div>` : "";
   const mNote = o.kind === "makan" && o.mStatus && ["accepted", "atresto"].includes(o.status) ? `<div class="${o.mStatus === "habis" ? "warn-box" : "info-box"}">${o.mStatus === "dimasak" ? "🍳 Warung sedang memasak" : o.mStatus === "siap" ? "✅ Makanan sudah siap diambil" : "⚠️ Warung: " + esc(o.mNote || "ada menu habis") + " — hubungi pelanggan"}</div>` : "";
-  const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : o.kind === "antar" ? "pengirim" : "titik jemput") : (o.kind === "antar" ? "penerima" : o.kind === "makan" ? "pelanggan" : "tujuan");
+  const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : o.kind === "mart" ? "toko" : bk(o.kind) === "antar" ? "pengirim" : "titik jemput") : (bk(o.kind) === "antar" ? "penerima" : o.kind === "makan" || o.kind === "mart" ? "pelanggan" : "tujuan");
   const payNote = o.payment === "LajuPay" ? `<div class="info-box">💳 Dibayar LajuPay — <b>jangan tagih uang</b>. Saldo kamu +${formatRp(s.share + (o.food || 0))} otomatis saat selesai.</div>`
     : o.payment === "Tunai" ? `<div class="info-box">💵 Tagih tunai <b>${formatRp(total)}</b>. Komisi ${formatRp(Math.max(0, s.platformNet))} dipotong dari Deposit (lalu Pendapatan).</div>` : "";
-  return `<div class="eyebrow">Order aktif • ${esc(statusText(o))}</div>${mNote}<div class="order-card">
+  return `<div class="eyebrow">Order aktif • ${esc(statusText(o))}</div>${mNote}${martBox}${o.kind === "car" && o.seats ? `<div class="info-box">🚗 Penumpang memesan mobil ${o.seats} kursi</div>` : ""}<div class="order-card">
     <div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(o.itemName)}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
     <div class="item-sub">Pelanggan: <b>${esc(o.customerName || "-")}</b></div>
     <div class="contact-row"><button id="drv-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.customerPhone)}</div>
     <div style="margin-top:10px">${orderDetailHtml(o)}</div>${payNote}
     ${o.kind === "makan" ? `<div class="info-box">Bayar makanan ke resto ${formatRp(o.food)} pakai uang kamu dulu — diganti penuh ${o.payment === "Tunai" ? "dari uang tunai pelanggan" : "ke Dompet saat order selesai/terverifikasi"}.</div>` : ""}
-    ${o.kind === "antar" && o.pkg ? `<div class="item-sub" style="margin-top:8px">Penerima: <b>${esc(o.pkg.rcvName)}</b></div><div class="contact-row">${contactLinks(o.pkg.rcvPhone)}</div>` : ""}
+    ${bk(o.kind) === "antar" && o.pkg ? `<div class="item-sub" style="margin-top:8px">Penerima: <b>${esc(o.pkg.rcvName)}</b></div><div class="contact-row">${contactLinks(o.pkg.rcvPhone)}</div>` : ""}
     ${o.status !== "completed" ? `<div class="warn-box" style="margin-top:12px">📡 Pakai Navigasi LajuGo di bawah supaya pelanggan tetap bisa melihat posisimu. Kalau pindah ke aplikasi lain atau layar mati, lokasimu berhenti terkirim.</div><button class="primary-btn nav-open-btn" type="button" data-nav-open style="margin-top:8px">🧭 Navigasi ke ${tgtName}</button><a class="gps-note" style="display:block;margin-top:6px;text-decoration:underline" href="${nav}" target="_blank" rel="noopener">atau buka di Google Maps (lokasimu berhenti terkirim selama di sana)</a>` : ""}
     <div class="row-btns">${action}</div>
     <input type="file" id="drv-file" accept="image/*" capture="environment" style="display:none">
@@ -3456,13 +3531,14 @@ function bindZoom(root) {
   }));
 }
 $("zoom-modal").addEventListener("click", () => $("zoom-modal").classList.remove("show"));
+let apVtype = "motor";
 const KYC_DOCS = [
   ["wajah", "Pas foto wajah", "Jelas, tanpa masker & kacamata hitam. Jadi foto profil driver."],
   ["ktp", "Foto KTP", "Seluruh kartu terlihat dan tulisan terbaca."],
   ["selfie", "Selfie memegang KTP", "Wajah dan KTP terlihat jelas dalam satu foto."],
-  ["sim", "Foto SIM C", "Masih berlaku, tulisan terbaca."],
+  ["sim", "Foto SIM", "SIM C untuk motor, SIM A untuk mobil. Masih berlaku."],
   ["stnk", "Foto STNK", "Pajak masih berlaku, plat sesuai motor."],
-  ["motor", "Foto motor", "Tampak samping, plat nomor terlihat."]
+  ["motor", "Foto kendaraan", "Tampak samping, plat nomor terlihat."]
 ];
 const kycDoc = (u, t) => Store.get("kyc", u + "_" + t);
 function kycRows(u, editable) {
@@ -3482,14 +3558,16 @@ function registerForm(app) {
     <input class="field" id="ap-name" placeholder="Nama lengkap sesuai KTP" maxlength="40" value="${esc(a.name || p.name || "")}">
     <input class="field" id="ap-nik" placeholder="NIK (16 digit, sesuai KTP)" inputmode="numeric" maxlength="16" value="${esc(a.nik || "")}">
     <input class="field" id="ap-phone" placeholder="Nomor WhatsApp" inputmode="tel" maxlength="16" value="${esc(a.phone || p.phone || "")}">
-    <div class="two"><input class="field" id="ap-veh" placeholder="Motor, mis. Honda Beat" maxlength="40" value="${esc(a.vehicleModel || "")}"><input class="field" id="ap-plate" placeholder="Plat, mis. DD 1234 KJ" maxlength="12" style="text-transform:uppercase" value="${esc(a.plate || "")}"></div>
-    <div class="two"><input class="field" id="ap-sim" placeholder="Nomor SIM C" inputmode="numeric" maxlength="16" value="${esc(a.simNo || "")}"><input class="field" id="ap-simexp" type="date" title="SIM berlaku sampai" value="${esc(a.simExp || "")}"></div>
+    <div class="eyebrow">Jenis kendaraan</div>
+    <select class="field" id="ap-vtype">${Object.entries(VEH).map(([k, v]) => `<option value="${k}" ${(a.vtype || apVtype) === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+    <div class="two"><input class="field" id="ap-veh" placeholder="Merek & tipe, mis. Honda Beat / Avanza" maxlength="40" value="${esc(a.vehicleModel || "")}"><input class="field" id="ap-plate" placeholder="Plat, mis. DD 1234 KJ" maxlength="12" style="text-transform:uppercase" value="${esc(a.plate || "")}"></div>
+    <div class="two"><input class="field" id="ap-sim" placeholder="Nomor SIM (C motor / A mobil)" inputmode="numeric" maxlength="16" value="${esc(a.simNo || "")}"><input class="field" id="ap-simexp" type="date" title="SIM berlaku sampai" value="${esc(a.simExp || "")}"></div>
     <div class="gps-note" style="text-align:left;margin:-4px 0 12px">Tanggal di kanan: SIM berlaku sampai.</div>
     <div class="eyebrow">Foto dokumen</div>
     ${kycRows(Store.me, true)}
     <input type="file" id="kyc-file" accept="image/*" style="display:none">
     <div class="eyebrow">Layanan yang diambil</div>
-    <div class="chk-row">${["ride", "antar", "makan"].map(k => `<label><input type="checkbox" class="ap-svc" value="${k}" checked> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
+    <div class="chk-row" id="ap-svc-row">${VEH[a.vtype || apVtype].svc.map(k => `<label><input type="checkbox" class="ap-svc" value="${k}" checked> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
     <div class="eyebrow">Rekening untuk penarikan saldo</div>
     <input class="field" id="ap-bank" placeholder="Nama bank / e-wallet" maxlength="30" value="${esc(a.bank || "")}">
     <input class="field" id="ap-rek" placeholder="Nomor rekening" inputmode="numeric" maxlength="24" value="${esc(a.rek || "")}">
@@ -3509,10 +3587,15 @@ function renderDriver() {
     }
     // simpan isian yang sedang diketik supaya tidak hilang saat layar diperbarui (mis. setelah unggah foto)
     const keep = {}; ["ap-name", "ap-nik", "ap-phone", "ap-veh", "ap-plate", "ap-sim", "ap-simexp", "ap-bank", "ap-rek", "ap-owner"].forEach(id => { const x = $(id); if (x) keep[id] = x.value; });
+    if ($("ap-vtype")) apVtype = $("ap-vtype").value;
     const svcKeep = el.querySelector(".ap-svc") ? [...el.querySelectorAll(".ap-svc")].map(c => c.checked) : null;
-    el.innerHTML = registerForm(app);
+    el.innerHTML = registerForm(app && app.status === "rejected" ? { ...app, vtype: apVtype } : app);
     Object.entries(keep).forEach(([id, v]) => { const x = $(id); if (x) x.value = v; });
-    if (svcKeep) el.querySelectorAll(".ap-svc").forEach((c, i) => c.checked = svcKeep[i]);
+    if (svcKeep && svcKeep.length === el.querySelectorAll(".ap-svc").length) el.querySelectorAll(".ap-svc").forEach((c, i) => c.checked = svcKeep[i]);
+    $("ap-vtype").addEventListener("change", () => {
+      apVtype = $("ap-vtype").value;
+      $("ap-svc-row").innerHTML = VEH[apVtype].svc.map(k => `<label><input type="checkbox" class="ap-svc" value="${k}" checked> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("");
+    });
     bindZoom(el);
     let kycType = "";
     el.querySelectorAll("[data-kyc]").forEach(b => b.addEventListener("click", () => { kycType = b.dataset.kyc; $("kyc-file").click(); }));
@@ -3537,7 +3620,7 @@ function renderDriver() {
       if (new Date(v("ap-simexp")) < new Date()) { showToast("Masa berlaku SIM sudah habis"); return; }
       const missing = KYC_DOCS.filter(([t]) => !kycDoc(me, t));
       if (missing.length) { showToast("Foto belum lengkap: " + missing.map(x => x[1]).join(", ")); return; }
-      const r = await guard(Store.set("applications", me, { name: v("ap-name"), nik, phone: v("ap-phone"), vehicleModel: v("ap-veh"), plate, vehicle: v("ap-veh") + " " + plate, simNo: v("ap-sim"), simExp: v("ap-simexp"), bank: v("ap-bank"), rek: v("ap-rek"), owner: v("ap-owner"), services, email: (Store.user && Store.user.email) || "", status: "pending", at: Date.now() }));
+      const r = await guard(Store.set("applications", me, { name: v("ap-name"), nik, phone: v("ap-phone"), vehicleModel: v("ap-veh"), vtype: $("ap-vtype").value, plate, vehicle: v("ap-veh") + " " + plate, simNo: v("ap-sim"), simExp: v("ap-simexp"), bank: v("ap-bank"), rek: v("ap-rek"), owner: v("ap-owner"), services, email: (Store.user && Store.user.email) || "", status: "pending", at: Date.now() }));
       if (r !== "__err") showToast("Pendaftaran terkirim, menunggu verifikasi");
       afterLocalWrite();
     });
@@ -3569,7 +3652,7 @@ function renderDriver() {
   } else {
     const a = app || {};
     h += `<div class="eyebrow">Layanan yang diambil</div>
-      <div class="chk-row">${["ride", "antar", "makan"].map(k => `<label><input type="checkbox" class="pf-svc" value="${k}" ${services.includes(k) ? "checked" : ""}> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
+      <div class="chk-row">${vehOf(drv).svc.map(k => `<label><input type="checkbox" class="pf-svc" value="${k}" ${services.includes(k) ? "checked" : ""}> ${KIND_ICON[k]} ${KIND_LABEL[k].replace("LajuGo ", "")}</label>`).join("")}</div>
       <input class="field" id="pf-dphone" value="${esc(drv.phone || "")}" placeholder="Nomor WhatsApp" inputmode="tel">
       <div class="kv"><span>Motor terverifikasi</span><b>${esc(drv.vehicle || "-")}</b></div><div class="gps-note" style="text-align:left;margin:4px 0 10px">Ganti motor? Hubungi admin untuk verifikasi STNK baru.</div>
       <div class="item-sub" style="margin-bottom:10px">Rekening penarikan: ${esc(a.bank || "-")} • ${esc(a.rek || "-")} a.n. ${esc(a.owner || "-")} (ubah lewat admin)</div>
@@ -3609,6 +3692,12 @@ function renderDriver() {
     el.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => {
       const nx = b.dataset.next;
       if (nx === "pod") { fileMode = "pod"; $("drv-file").click(); return; }
+      if (nx === "struk") {
+        const amt = parseInt((($("struk-amt") || {}).value || "").replace(/\D/g, ""), 10) || 0;
+        if (amt < 500) { showToast("Isi total belanja sesuai struk dulu"); return; }
+        if (amt > act.budget) { showToast("Melebihi batas belanja " + formatRp(act.budget) + " — chat pelanggan dulu"); return; }
+        strukAmt = amt; fileMode = "struk"; $("drv-file").click(); return;
+      }
       if (nx === "completed" && act.payment === "LajuPay") { settleByDriver(act); return; }
       updateOrder(act.id, { status: nx, [nx + "At"]: Date.now() });
     }));
@@ -3622,7 +3711,11 @@ function renderDriver() {
       try {
         const img = await shrink(f, 900, 0.6);
         if (img.length > 230000) { showToast("Foto terlalu besar, coba lagi"); return; }
-        if (fileMode === "pod") {
+        if (fileMode === "struk") {
+          if ((await guard(Store.set("pods", act.id, { img, by: me, at: Date.now(), type: "struk" }))) === "__err") return;
+          const r = await guard(Store.upd("orders", act.id, { status: "picked", pickedAt: Date.now(), food: strukAmt, total: strukAmt + act.fare + (act.service || 0) }));
+          if (r !== "__err") showToast("Struk terkirim — antar belanjaan ke pelanggan");
+        } else if (fileMode === "pod") {
           if ((await guard(Store.set("pods", act.id, { img, by: me, at: Date.now() }))) === "__err") return;
           if (act.payment === "LajuPay") await settleByDriver(act);
           else { await guard(Store.upd("orders", act.id, { status: "completed", completedAt: Date.now() })); showToast("Paket selesai diantar"); }
@@ -3650,12 +3743,13 @@ function pendingCounts() {
     pay: Store.all("orders").filter(o => o.status === "menunggu_verifikasi" || o.status === "bermasalah").length,
     wd: Store.all("withdrawals").filter(w => w.status === "diajukan" || w.status === "disetujui").length,
     tu: Store.all("topups").filter(t => t.status === "pending").length,
+    pz: Store.all("orders").filter(o => o.kind === "pulsa" && o.status === "proses").length,
     ap: Store.all("applications").filter(a => a.status === "pending").length + Store.all("merchantApps").filter(a => a.status === "pending").length
   };
 }
 function notifyAdmin() {
   if (!Store.admin) return;
-  const c = pendingCounts(), n = c.pay + c.wd + c.tu + c.ap;
+  const c = pendingCounts(), n = c.pay + c.wd + c.tu + c.ap + c.pz;
   $("go-admin").textContent = "Panel Admin" + (n ? " (" + n + ")" : "");
   if (lastAlert >= 0 && n > lastAlert) { showToast("Ada yang perlu diproses admin"); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} }
   lastAlert = n;
@@ -3688,7 +3782,7 @@ function renderAdmin() {
   const set = Store.get("settings", "app") || {}, t = tariff(), c = pendingCounts();
   const orders = Store.all("orders"), day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const wallets = Store.all("wallets"), floatCust = wallets.reduce((s, w) => s + (+w.cust || 0), 0), drvSum = wallets.reduce((s, w) => s + (+w.drv || 0), 0), depSum = wallets.reduce((s, w) => s + (+w.dep || 0), 0);
-  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
+  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
   if (admTab === "ringkas") {
     const todayO = orders.filter(o => o.createdAt >= day0.getTime()), lunas = orders.filter(o => o.status === "lunas");
     const net = lunas.reduce((s, o) => s + (o.platformNet || 0), 0);
@@ -3748,13 +3842,13 @@ function renderAdmin() {
       <div class="item-title">${esc(a.name)}</div>
       <div class="kv"><span>NIK</span><b>${esc(a.nik || "-")}</b></div>
       <div class="kv"><span>WhatsApp</span><b>${esc(a.phone || "-")}</b></div>
-      <div class="kv"><span>Motor</span><b>${esc(a.vehicleModel || a.vehicle || "-")} • ${esc(a.plate || "")}</b></div>
+      <div class="kv"><span>Kendaraan</span><b>${esc(vehOf(a).label)}: ${esc(a.vehicleModel || a.vehicle || "-")} • ${esc(a.plate || "")}</b></div>
       <div class="kv"><span>SIM C</span><b>${esc(a.simNo || "-")} • s.d. ${esc(a.simExp || "-")} ${a.simExp ? (simOk(a) ? "✅" : "⚠️ habis") : ""}</b></div>
       <div class="kv"><span>Rekening</span><b>${esc(a.bank || "")} ${esc(a.rek || "")} a.n. ${esc(a.owner || "")}</b></div>
       <div class="kv"><span>Layanan</span><b>${(a.services || ["ride", "antar", "makan"]).map(k => KIND_LABEL[k].replace("LajuGo ", "")).join(", ")}</b></div>
       ${kycRows(a.id, false)}
       <div class="eyebrow" style="margin-top:10px">Cek sebelum menyetujui</div>
-      <div class="chk-list">${["Wajah di selfie sama dengan pas foto & foto KTP", "Nama & NIK di form sama dengan KTP", "SIM C asli dan masih berlaku", "Plat di STNK sama dengan plat di foto motor", "Nama rekening sama dengan nama KTP"].map((c, i) => `<label><input type="checkbox" class="chk-${esc(a.id)}"> ${c}</label>`).join("")}</div>
+      <div class="chk-list">${["Wajah di selfie sama dengan pas foto & foto KTP", "Nama & NIK di form sama dengan KTP", "SIM asli, sesuai kendaraan (C motor / A mobil), dan masih berlaku", "Plat di STNK sama dengan plat di foto kendaraan", "Nama rekening sama dengan nama KTP"].map((c, i) => `<label><input type="checkbox" class="chk-${esc(a.id)}"> ${c}</label>`).join("")}</div>
       <div class="contact-row">${contactLinks(a.phone)}</div>
       <button class="primary-btn" data-appok="${esc(a.id)}">Setujui jadi mitra</button>
       <input class="field" id="rej-${esc(a.id)}" placeholder="Alasan penolakan, mis. foto KTP buram" style="margin-top:12px">
@@ -3784,6 +3878,12 @@ function renderAdmin() {
     h += row("ride", "🏍️ Ride (ojek)") + row("antar", "📦 Kirim (kurir barang)") +
       `<div class="form-grid">${PACKAGE_TYPES.slice(1).map(p => `<div><label>+ ${p.label}</label><input class="field" data-t="size.${p.id}" inputmode="numeric" value="${t.size[p.id]}"></div>`).join("")}</div>` +
       row("makan", "🍜 Makan (ongkir)") +
+      row("car", "🚗 Car (mobil 4 kursi)") + `<div class="form-grid"><div><label>Tambahan 6–7 kursi %</label><input class="field" data-t="car.xlPct" inputmode="numeric" value="${t.car.xlPct}"></div><div></div><div></div></div>` +
+      row("box", "🛻 Box (pickup barang besar)") +
+      row("mart", "🛒 Mart (ongkir titip belanja)") + `<div class="form-grid"><div><label>Jasa belanja</label><input class="field" data-t="mart.fee" inputmode="numeric" value="${t.mart.fee}"></div><div><label>Maks belanja</label><input class="field" data-t="mart.maxBudget" inputmode="numeric" value="${t.mart.maxBudget}"></div><div></div></div>` +
+      `<div class="eyebrow">📱 Pulsa & Token</div><div class="form-grid"><div><label>Untung pulsa</label><input class="field" data-t="pulsa.pulsaFee" inputmode="numeric" value="${t.pulsa.pulsaFee}"></div><div><label>Untung token</label><input class="field" data-t="pulsa.tokenFee" inputmode="numeric" value="${t.pulsa.tokenFee}"></div><div></div></div>
+      <label class="item-sub">Nominal pulsa (pisahkan koma)</label><input class="field" data-ts="pulsa.pulsaList" value="${esc(t.pulsa.pulsaList)}">
+      <label class="item-sub">Nominal token PLN (pisahkan koma)</label><input class="field" data-ts="pulsa.tokenList" value="${esc(t.pulsa.tokenList)}">` +
       `<div class="form-grid"><div><label>Biaya layanan</label><input class="field" data-t="makan.service" inputmode="numeric" value="${t.makan.service}"></div><div><label>Komisi %</label><input class="field" data-t="pct" inputmode="numeric" value="${t.pct}"></div><div></div></div>
             <div class="eyebrow" style="margin-top:12px">🎟️ Promo pengguna baru</div>
       <div class="form-grid"><div><label>Kode</label><input class="field" data-ts="promo.code" value="${esc(t.promo.code)}"></div><div><label>Diskon %</label><input class="field" data-t="promo.pct" inputmode="numeric" value="${t.promo.pct}"></div><div><label>Maks Rp</label><input class="field" data-t="promo.max" inputmode="numeric" value="${t.promo.max}"></div></div>
@@ -3794,6 +3894,8 @@ function renderAdmin() {
       <div class="gps-note" style="text-align:left;margin:-4px 0 10px">Order ditawarkan dulu ke driver yang dekat titik jemput. Setelah lama prioritas habis, semua driver sampai jarak maks bisa mengambil. Jarak maks 0 = tanpa batas.</div>
       <div class="info-box">Contoh: ojek 3 km = ${formatRp(calcFare("ride", 3))} • kirim paket kecil 3 km = ${formatRp(calcFare("antar", 3, "kecil"))} • ongkir makan 3 km = ${formatRp(calcFare("makan", 3))}</div>
       <button class="primary-btn" id="tarif-save">Simpan tarif</button>`;
+  } else if (admTab === "pulsa") {
+    h += adminPulsaHTML();
   } else if (admTab === "tempat") {
     const ps = getPlaces().sort((a, b) => a.name.localeCompare(b.name));
     h += `<div class="info-box">Tempat di sini muncul paling atas saat pelanggan mencari (tanda ✅). Isi tempat yang sering dicari tapi tidak ketemu: masjid, sekolah, pasar, kantor desa, kos, warung, lorong.</div>
@@ -3826,6 +3928,7 @@ function renderAdmin() {
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   const all = (sel, fn) => el.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => fn(b)));
   const done = () => afterLocalWrite();
+  bindAdminPulsa(el, done);
   if (admTab === "ringkas") {
     const q = safeImg(set.qris); if (q) { $("adm-qris").src = q; $("adm-qris").style.display = "block"; }
     adminOrders(); $("adm-search").addEventListener("input", adminOrders);
@@ -3884,7 +3987,7 @@ function renderAdmin() {
     if (KYC_DOCS.some(([t]) => !kycDoc(a.id, t))) { showToast("Foto dokumen belum lengkap"); return; }
     let photo = "";
     try { const w = kycDoc(a.id, "wajah"); photo = await thumbFromDataUrl(w.img, 200); } catch (e) {}
-    await guard(Store.set("drivers", a.id, { name: a.name, phone: a.phone || "", vehicle: a.vehicle, plate: a.plate || "", photo, services: a.services || ["ride", "antar", "makan"], online: false, ratingSum: 0, ratingCount: 0, verifiedAt: Date.now(), verifiedBy: Store.me, at: Date.now() }));
+    await guard(Store.set("drivers", a.id, { name: a.name, phone: a.phone || "", vehicle: a.vehicle, vtype: a.vtype || "motor", seats: vehOf(a).seats, plate: a.plate || "", photo, services: a.services || ["ride", "antar", "makan"], online: false, ratingSum: 0, ratingCount: 0, verifiedAt: Date.now(), verifiedBy: Store.me, at: Date.now() }));
     await guard(Store.upd("applications", a.id, { status: "approved", reviewedAt: Date.now(), reviewedBy: Store.me }));
     showToast("Mitra disetujui"); done();
   });
@@ -3978,7 +4081,7 @@ function navSpeak(t) {
 function navTarget() {
   const o = driverActive(); if (!o || o.status === "completed") return null;
   const t = toPickupPhase(o) ? o.pickup : o.dropoff;
-  const name = toPickupPhase(o) ? (o.kind === "makan" ? "Resto" : o.kind === "antar" ? "Pengirim" : "Titik jemput") : (o.kind === "antar" ? "Penerima" : o.kind === "makan" ? "Pelanggan" : "Tujuan");
+  const name = toPickupPhase(o) ? (o.kind === "makan" ? "Resto" : o.kind === "mart" ? "Toko" : bk(o.kind) === "antar" ? "Pengirim" : "Titik jemput") : (bk(o.kind) === "antar" ? "Penerima" : o.kind === "makan" ? "Pelanggan" : "Tujuan");
   return { o, t, name };
 }
 async function navFetchRoute(from, to) {
@@ -4240,6 +4343,136 @@ function renderFood() {
   });
 }
 
+
+// =====================================================================
+// Pulsa & Token PLN — diproses manual oleh admin lewat aplikasi agen
+// =====================================================================
+const OPERATOR = [["Telkomsel", /^08(11|12|13|21|22|23|51|52|53)/], ["Indosat", /^08(14|15|16|55|56|57|58)/], ["XL", /^08(17|18|19|59|77|78)/], ["Axis", /^08(31|32|33|38)/], ["Tri", /^08(95|96|97|98|99)/], ["Smartfren", /^08(81|82|83|84|85|86|87|88|89)/], ["by.U", /^0851/]];
+const opName = n => { const x = OPERATOR.find(([, r]) => r.test(n)); return x ? x[0] : ""; };
+let pz = { prod: "pulsa", nom: 0, pay: "QRIS" };
+function viewPulsa() {
+  pzDetailId = null;
+  $("order-title").textContent = "Pulsa & Token";
+  const t = tariff(), prof = getProfile(), body = $("order-body");
+  if (!pz.pay || pz.pay === "Tunai") pz.pay = prof.pay === "LajuPay" ? "LajuPay" : "QRIS";
+  const list = numList(pz.prod === "pulsa" ? t.pulsa.pulsaList : t.pulsa.tokenList), fee = +(pz.prod === "pulsa" ? t.pulsa.pulsaFee : t.pulsa.tokenFee) || 0;
+  if (!list.includes(pz.nom)) pz.nom = list[1] || list[0] || 0;
+  const mine = myOrders().filter(o => o.kind === "pulsa").sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
+  body.innerHTML = `<div style="padding:16px">
+    <div class="seg" id="pz-prod"><button data-v="pulsa" type="button">📱 Pulsa</button><button data-v="token" type="button">⚡ Token PLN</button></div>
+    <div style="height:12px"></div>
+    <input class="field" id="pz-target" inputmode="numeric" maxlength="16" placeholder="${pz.prod === "pulsa" ? "Nomor HP, mis. 081234567890" : "Nomor meter / ID pelanggan PLN"}" value="${esc(pz.target || (pz.prod === "pulsa" ? prof.phone || "" : ""))}">
+    <div class="gps-note" id="pz-op" style="text-align:left;margin:-4px 0 10px"></div>
+    <div class="eyebrow">Pilih nominal</div>
+    <div class="pulsa-grid">${list.map(n => `<button class="pulsa-opt ${n === pz.nom ? "on" : ""}" data-nom="${n}" type="button"><b>${formatRp(n).replace("Rp ", "")}</b><small>Bayar ${formatRp(n + fee)}</small></button>`).join("")}</div>
+    <div class="eyebrow">Pembayaran</div>
+    <div class="seg" id="pz-pay"><button data-pay="LajuPay" type="button">💳 LajuPay</button><button data-pay="QRIS" type="button">📱 QRIS</button></div>
+    <div class="quote" style="margin-top:12px"><div class="quote-top"><div><div class="quote-route">${pz.prod === "pulsa" ? "Pulsa" : "Token listrik"} ${formatRp(pz.nom)}</div><div class="quote-route">Diproses admin LajuGo, biasanya 5–30 menit (07.00–22.00)</div></div><div class="quote-total">${formatRp(pz.nom + fee)}</div></div></div>
+    <button class="primary-btn" id="pz-go">Beli ${formatRp(pz.nom + fee)}</button>
+    ${mine.length ? `<div class="eyebrow" style="margin-top:18px">Pembelian terakhir</div>` + mine.map(o => `<div class="card-block" data-pzo="${esc(o.id)}" style="cursor:pointer"><div class="oc-head"><div><div class="item-title">${esc(o.itemName)}</div><div class="item-sub">${new Date(o.createdAt).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div></div><b>${o.status === "lunas" ? "✅ Selesai" : o.status === "cancelled" ? "Batal" : "⏳ Diproses"}</b></div></div>`).join("") : ""}
+  </div>`;
+  const showOp = () => { const v = $("pz-target").value.replace(/\D/g, ""); $("pz-op").textContent = pz.prod === "pulsa" ? (opName(v) ? "Operator: " + opName(v) : v.length >= 4 ? "Periksa lagi nomor HP-nya" : "") : "Nomor meter ada di kartu/struk token atau di meteran listrik (11–12 digit)."; };
+  setSeg($("pz-prod"), pz.prod, v => { pz.prod = v; pz.target = ""; pz.nom = 0; viewPulsa(); });
+  setSeg($("pz-pay"), pz.pay, v => { pz.pay = v; });
+  $("pz-target").addEventListener("input", () => { pz.target = $("pz-target").value; showOp(); }); showOp();
+  body.querySelectorAll("[data-nom]").forEach(b => b.addEventListener("click", () => { pz.nom = +b.dataset.nom; pz.target = $("pz-target").value; viewPulsa(); }));
+  body.querySelectorAll("[data-pzo]").forEach(b => b.addEventListener("click", () => pushView(() => viewPulsaDetail(b.dataset.pzo))));
+  $("pz-go").addEventListener("click", async () => {
+    const target = $("pz-target").value.replace(/\D/g, ""), prof2 = getProfile();
+    if (pz.prod === "pulsa" && !/^08\d{8,12}$/.test(target)) { showToast("Nomor HP belum benar"); return; }
+    if (pz.prod === "token" && !/^\d{10,13}$/.test(target)) { showToast("Nomor meter/ID PLN 10–13 digit"); return; }
+    if (!prof2.name || !prof2.phone) { openProfile(() => {}); return; }
+    const price = pz.nom + fee, id = "order_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    if (pz.pay === "LajuPay" && walletOf(Store.me).cust < price) { showToast("Saldo LajuPay kurang — top up dulu atau pilih QRIS"); return; }
+    if (!(await askConfirm("Beli " + (pz.prod === "pulsa" ? "pulsa" : "token PLN") + "?", `${pz.prod === "pulsa" ? "Nomor HP" : "Nomor meter"}: ${target}\nNominal: ${formatRp(pz.nom)}\nBayar: ${formatRp(price)} (${pz.pay})\n\nPastikan nomornya benar. Pulsa/token yang sudah terkirim ke nomor yang salah tidak bisa ditarik.`, "Ya, beli"))) return;
+    const c = userCoords || currentOrigin(), pt = { lat: +(+c.lat).toFixed(6), lng: +(+c.lng).toFixed(6), name: "-" };
+    const o = {
+      id, kind: "pulsa", status: "proses", createdAt: Date.now(), product: pz.prod, target, nominal: pz.nom,
+      itemName: (pz.prod === "pulsa" ? "Pulsa " + (opName(target) || "") : "Token PLN") + " " + formatRp(pz.nom).replace("Rp ", "") + " • " + target,
+      pickup: pt, dropoff: pt, address: "-", km: 0, estMin: 0, route: "",
+      fareGross: price, discount: 0, fare: price, food: 0, service: 0, total: price, promoCode: "", payment: pz.pay,
+      kode: pz.pay === "QRIS" ? 1 + Math.floor(Math.random() * 99) : 0, note: "",
+      passengerId: Store.me, customerName: prof2.name, customerPhone: prof2.phone,
+      driverId: null, driverName: null, driverVehicle: null, driverPhone: null, driverLat: null, driverLng: null
+    };
+    const ops = [{ op: "set", col: "orders", id, data: o }];
+    if (o.payment === "LajuPay") ops.push(...walletOps(Store.me, "cust", -price, "pay_" + id, { orderId: id, note: "Bayar " + o.itemName }));
+    $("pz-go").disabled = true;
+    const r = await guard(Store.batch(ops));
+    if (r === "__err") { $("pz-go").disabled = false; return; }
+    afterLocalWrite(); pz.target = "";
+    orderStack = []; startView(() => viewPulsaDetail(id));
+  });
+}
+let pzDetailId = null, pzKey = "";
+function viewPulsaDetail(id) {
+  pzDetailId = id;
+  const o = getOrderById(id), body = $("order-body");
+  $("order-title").textContent = "Pulsa & Token";
+  if (!o) { body.innerHTML = `<div class="empty-state">Memuat…</div>`; return; }
+  const set = Store.get("settings", "app") || {}, pay = o.total + (o.kode || 0);
+  let h = `<div style="padding:16px"><div class="detail-card"><div class="item-title">${esc(o.itemName)}</div><div class="receipt-row"><span>${o.product === "token" ? "Nomor meter" : "Nomor HP"}</span><span>${esc(o.target)}</span></div><div class="receipt-row"><span>Harga</span><span>${formatRp(o.total)}</span></div><div class="receipt-row"><span>Pembayaran</span><span>${esc(o.payment)}</span></div></div>`;
+  if (o.status === "lunas") {
+    h += `<div class="done-badge"><div class="done-icon">✓</div><div class="done-title">${o.product === "token" ? "Token listrik siap" : "Pulsa sudah dikirim"}</div></div>` +
+      (o.sn ? `<div class="eyebrow">${o.product === "token" ? "Nomor token (masukkan ke meteran)" : "Nomor referensi (SN)"}</div><div class="token-box" id="pz-sn">${esc(o.sn)}</div><button class="ghost-btn" id="pz-copy">Salin</button>` : "");
+  } else if (o.status === "cancelled") {
+    h += `<div class="done-badge"><div class="done-icon" style="background:var(--coral)">✕</div><div class="done-title">Pembelian dibatalkan</div><div class="done-sub">${esc(o.cancelNote || "")}${o.payment === "LajuPay" ? " Saldo LajuPay sudah dikembalikan." : o.payConfirmed ? " Admin akan mengembalikan uangmu lewat transfer." : ""}</div></div>`;
+  } else {
+    if (o.payment === "QRIS" && !o.payConfirmed) {
+      h += `<div class="receipt-box" style="text-align:center"><div class="eta-label">Scan QRIS dan bayar tepat</div><img id="pz-qris" alt="QRIS LajuGo" style="width:100%;max-width:260px;border-radius:12px;display:none;margin:8px auto"><div class="eta-value">${formatRp(pay)}</div><div class="gps-note">Termasuk kode unik ${o.kode} supaya pembayaranmu mudah dikenali.</div></div><button class="primary-btn" id="pz-paid">Saya sudah bayar</button>`;
+    } else h += `<div class="done-badge"><div class="done-icon" style="background:var(--accent,#E3A73B)">⏳</div><div class="done-title">Sedang diproses admin</div><div class="done-sub">${o.payment === "QRIS" ? "Admin mengecek pembayaranmu lalu mengirim " : "Admin sedang mengirim "}${o.product === "token" ? "token listrik" : "pulsa"}. Halaman ini otomatis berubah saat selesai.</div></div>`;
+    h += `<button class="ghost-btn" id="pz-cancel">Batalkan</button>`;
+  }
+  body.innerHTML = h + `</div>`;
+  const q = $("pz-qris"), src = safeImg(set.qris); if (q && src) { q.src = src; q.style.display = "block"; }
+  const on = (i, f) => { const b = $(i); if (b) b.addEventListener("click", f); };
+  on("pz-paid", async () => { await guard(Store.upd("orders", o.id, { payConfirmed: true })); afterLocalWrite(); showToast("Terima kasih, admin segera memproses"); });
+  on("pz-copy", () => { try { navigator.clipboard.writeText(o.sn); showToast("Disalin"); } catch (e) {} });
+  on("pz-cancel", async () => {
+    if (o.payment === "QRIS" && o.payConfirmed) { showToast("Sudah dibayar — hubungi admin lewat WhatsApp untuk membatalkan"); return; }
+    if (!(await askConfirm("Batalkan pembelian?", o.payment === "LajuPay" ? formatRp(o.total) + " dikembalikan ke saldo LajuPay." : "Pembelian dibatalkan.", "Ya, batalkan"))) return;
+    const ops = [{ op: "upd", col: "orders", id: o.id, data: { status: "cancelled", cancelledBy: "customer", cancelledAt: Date.now() } }];
+    if (o.payment === "LajuPay") ops.push(...walletOps(Store.me, "cust", o.total, "refund_" + o.id, { orderId: o.id, note: "Batal " + o.itemName }));
+    await guard(Store.batch(ops)); afterLocalWrite();
+  });
+}
+// Admin: daftar pulsa & token yang menunggu diproses
+function adminPulsaHTML() {
+  const list = Store.all("orders").filter(o => o.kind === "pulsa" && o.status === "proses").sort((a, b) => a.createdAt - b.createdAt);
+  const done = Store.all("orders").filter(o => o.kind === "pulsa" && o.status !== "proses").sort((a, b) => b.createdAt - a.createdAt).slice(0, 15);
+  return `<div class="info-box">Beli pulsa/token lewat aplikasi agen PPOB kamu, lalu tempel nomor token / SN di sini dan tekan Selesai. Untuk QRIS, cek dulu mutasi masuk sesuai nominal (termasuk kode unik).</div>` +
+    (list.map(o => `<div class="card-block">
+      <div class="item-title">${o.product === "token" ? "⚡ Token PLN" : "📱 Pulsa " + esc(opName(o.target))} ${formatRp(o.nominal)}</div>
+      <div class="kv"><span>${o.product === "token" ? "Nomor meter" : "Nomor HP"}</span><b>${esc(o.target)}</b></div>
+      <div class="kv"><span>Pembeli</span><b>${esc(o.customerName || "")} • ${esc(o.customerPhone || "")}</b></div>
+      <div class="kv"><span>Bayar</span><b>${o.payment === "LajuPay" ? "LajuPay ✅ sudah terpotong" : "QRIS " + formatRp(o.total + (o.kode || 0)) + (o.payConfirmed ? " • pembeli bilang sudah bayar" : " • ⏳ belum bayar")}</b></div>
+      <div class="kv"><span>Untung</span><b>${formatRp(o.total - o.nominal)}</b></div>
+      <input class="field" id="sn-${esc(o.id)}" placeholder="${o.product === "token" ? "Nomor token 20 digit" : "SN / nomor referensi"}" style="margin-top:10px">
+      <button class="primary-btn" data-pzok="${esc(o.id)}">✅ Selesai — kirim ke pembeli</button>
+      <input class="field" id="pzn-${esc(o.id)}" placeholder="Alasan gagal, mis. nomor meter tidak ditemukan" style="margin-top:12px">
+      <button class="ghost-btn" data-pzno="${esc(o.id)}" style="margin-top:0">Gagal & batalkan${o.payment === "LajuPay" ? " (saldo dikembalikan otomatis)" : ""}</button></div>`).join("") || `<div class="empty-state">Tidak ada pulsa/token yang menunggu.</div>`) +
+    (done.length ? `<div class="eyebrow" style="margin-top:16px">Terakhir diproses</div>` + done.map(o => `<div class="card-block"><div class="oc-head"><div><div class="item-title">${esc(o.itemName)}</div><div class="item-sub">${esc(o.customerName || "")}${o.sn ? " • " + esc(o.sn) : ""}</div></div><b>${o.status === "lunas" ? "✅" : "Batal"}</b></div></div>`).join("") : "");
+}
+function bindAdminPulsa(el, done) {
+  el.querySelectorAll("[data-pzok]").forEach(b => b.addEventListener("click", async () => {
+    const o = getOrderById(b.dataset.pzok); if (!o) return;
+    const sn = ($("sn-" + o.id).value || "").trim();
+    if (o.product === "token" && sn.replace(/\D/g, "").length < 16) { showToast("Tempel nomor token dulu"); return; }
+    if (o.payment === "QRIS" && !(await askConfirm("Pembayaran QRIS sudah masuk?", "Pastikan mutasi " + formatRp(o.total + (o.kode || 0)) + " sudah masuk ke rekening/QRIS LajuGo.", "Sudah masuk"))) return;
+    await guard(Store.upd("orders", o.id, { status: "lunas", sn: sn.slice(0, 60), doneAt: Date.now(), doneBy: Store.me, platformNet: o.total - o.nominal, commission: 0, driverShare: 0 }));
+    showToast("Selesai — pembeli melihat " + (o.product === "token" ? "tokennya" : "statusnya")); done();
+  }));
+  el.querySelectorAll("[data-pzno]").forEach(b => b.addEventListener("click", async () => {
+    const o = getOrderById(b.dataset.pzno); if (!o) return;
+    const note = ($("pzn-" + o.id).value || "").trim();
+    if (!note) { showToast("Tulis alasannya untuk pembeli"); return; }
+    const ops = [{ op: "upd", col: "orders", id: o.id, data: { status: "cancelled", cancelledBy: "admin", cancelledAt: Date.now(), cancelNote: note.slice(0, 160) } }];
+    if (o.payment === "LajuPay") ops.push(...walletOps(o.passengerId, "cust", o.total, "refund_" + o.id, { orderId: o.id, note: "Batal " + o.itemName }));
+    await guard(Store.batch(ops));
+    showToast(o.payment === "QRIS" && o.payConfirmed ? "Dibatalkan — jangan lupa transfer balik uang pembeli" : "Dibatalkan"); done();
+  }));
+}
+
 // ---------- Sinkronisasi ----------
 function startListeners() {
   const me = Store.me, L = (c, q) => Store.listen(c, q, onData);
@@ -4263,6 +4496,7 @@ function onData() {
   if (APP_MODE === "admin") notifyAdmin();
   if (APP_MODE === "driver") driverAlerts();
   if (APP_MODE === "food") { foodAlerts(); renderFood(); }
+  if (pzDetailId && $("screen-order").classList.contains("active") && orderStack.length) { const o = getOrderById(pzDetailId), k = o ? o.status + "|" + !!o.payConfirmed + "|" + (o.sn || "") : ""; if (k !== pzKey) { pzKey = k; viewPulsaDetail(pzDetailId); } }
   if ($("screen-home").classList.contains("active")) renderHome();
   if ($("screen-riwayat").classList.contains("active")) renderRiwayat();
   if ($("screen-wallet").classList.contains("active")) renderWallet($("wallet-body"), "cust");
@@ -4303,7 +4537,7 @@ async function afterSignedIn(user) {
   startListeners();
   $("go-admin").style.display = Store.admin && APP_MODE === "admin" ? "block" : "none";
   $("link-admin").classList.toggle("hidden", !Store.admin);
-  $("server-note").textContent = "Terhubung ke server LajuGo";
+  $("server-note").textContent = "© PT Laju Jaya Abadi";
   goHome();
   setTimeout(() => { if (!getProfile().phone) openProfile(); }, 900);
 }
