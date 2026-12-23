@@ -758,6 +758,10 @@ body{
   max-width:220px;
   animation: pulse 1.8s ease-in-out infinite;
 }
+.qr-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;font-weight:600;color:var(--ink,#1b2a36)}
+.qr-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(18,77,122,.18);border-top-color:#124D7A;animation:qrSpin .9s linear infinite;flex:none}
+@keyframes qrSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.qr-spin{animation-duration:2.4s}}
 @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
 .splash-tag{
   font-family:var(--font-display);
@@ -3299,12 +3303,11 @@ function renderPayment(o) {
         <div id="qris-none" class="empty-state" style="padding:20px">QRIS belum diatur admin</div>
         <div class="receipt-row total"><span>Bayar tepat</span><span>${formatRp(total)}</span></div>
       </div>${podHtml}
-      ${o.payConfirmed ? `<div class="gps-note" style="margin-top:10px">Terima kasih. Pembayaranmu sedang dicocokkan otomatis…</div>` : `<button class="primary-btn" id="pay-confirm">Saya sudah bayar</button>`}`;
+      ${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="gps-note" style="margin-top:4px">Pesanan selesai otomatis begitu pembayaran ${formatRp(total)} terdeteksi.</div>`;
     const src = safeImg(set.qris);
     if (src) { $("qris-img").src = src; $("qris-img").style.display = "block"; $("qris-none").style.display = "none"; }
-    const b = $("pay-confirm"); if (b) b.addEventListener("click", () => { updateOrder(o.id, { payConfirmed: true }); showToast("Konfirmasi terkirim"); });
   } else if (o.status === "menunggu_verifikasi") {
-    area.innerHTML = `<div class="done-badge"><div class="done-icon">⏳</div><div class="done-title">Pembayaran diverifikasi</div><div class="done-sub">Admin sedang mencocokkan pembayaran QRIS kamu</div></div>${podHtml}`;
+    area.innerHTML = `<div class="done-badge"><div class="done-icon">⏳</div><div class="done-title">Pembayaran diverifikasi</div><div class="done-sub">Pembayaran QRIS kamu sedang dicocokkan</div></div>${SPIN_HTML("Sebentar lagi selesai…")}${podHtml}`;
   } else if (o.status === "bermasalah") {
     area.innerHTML = `<div class="done-badge"><div class="done-icon" style="background:var(--coral)">!</div><div class="done-title">Ada kendala pembayaran</div><div class="done-sub">Admin LajuGo akan menghubungi kamu</div></div>`;
   } else if (o.status === "lunas") {
@@ -3516,11 +3519,12 @@ function qrisAmount(t) {
 }
 function qrisCandidates(amt) {
   const c = [];
-  Store.all("topups").forEach(t => { if (t.status === "pending" && +t.total === amt && !qrisUsed.has("topup:" + t.id)) c.push({ type: "topup", x: t }); });
+  const fresh = Date.now() - 6 * 3600e3;
+  Store.all("topups").forEach(t => { if (t.status === "pending" && +t.total === amt && (t.at || 0) > fresh && !qrisUsed.has("topup:" + t.id)) c.push({ type: "topup", x: t }); });
   Store.all("orders").forEach(o => {
     if (o.payment !== "QRIS" || qrisUsed.has("order:" + o.id) || qrisUsed.has("pulsa:" + o.id)) return;
-    if (o.kind === "pulsa") { if (o.status === "proses" && o.payConfirmed && !o.qrisOk && o.total + (o.kode || 0) === amt) c.push({ type: "pulsa", x: o }); return; }
-    const st = o.status === "menunggu_verifikasi" || o.status === "bermasalah" || (o.status === "completed" && o.payConfirmed);
+    if (o.kind === "pulsa") { if (o.status === "proses" && !o.qrisOk && o.total + (o.kode || 0) === amt) c.push({ type: "pulsa", x: o }); return; }
+    const st = o.status === "menunggu_verifikasi" || o.status === "bermasalah" || o.status === "completed";
     if (st && o.driverId && orderTotal(o) === amt) c.push({ type: "order", x: o });
   });
   return c;
@@ -3551,6 +3555,9 @@ async function autoQris() {
   if (qrisBusy || !Store.admin || APP_MODE !== "admin") return;
   if (!qrisTimer) qrisTimer = setInterval(autoQris, 60000);
   if ((Store.get("settings", "app") || {}).qrisAuto === false) return;
+  // top up yang tidak pernah dibayar ditutup setelah 24 jam
+  const old = Date.now() - 24 * 3600e3;
+  Store.all("topups").filter(t => t.status === "pending" && !t.img && (t.at || 0) < old && !qrisUsed.has("exp:" + t.id)).forEach(t => { qrisUsed.add("exp:" + t.id); Store.upd("topups", t.id, { status: "expired", doneAt: Date.now() }).catch(() => {}); });
   const list = Store.all("qrisIn").filter(q => !q.st && !qrisUsed.has("q:" + q.id));
   if (!list.length) return;
   qrisBusy = true;
@@ -3595,6 +3602,12 @@ function cancelOps(o, by) {
 
 // Tampilan dompet (dipakai layar LajuPay pelanggan & tab Dompet driver)
 let wDraft = null;
+const tuHidden = new Set();
+const SPIN_HTML = t => `<div class="qr-wait"><span class="qr-spin" aria-hidden="true"></span><span>${t}</span></div>`;
+// Top up yang sedang menunggu pembayaran (dibuat < 30 menit lalu, belum ditutup pengguna)
+function tuLive(u, wallet) {
+  return Store.all("topups").filter(t => t.uid === u && t.wallet === wallet && t.status === "pending" && Date.now() - (t.at || 0) < 30 * 60000 && !tuHidden.has(t.id)).sort((a, b) => b.at - a.at)[0] || null;
+}
 function renderWallet(el, role) {
   if (!el) return;
   if (el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
@@ -3611,21 +3624,23 @@ function renderWallet(el, role) {
        <div class="stat-grid" style="grid-template-columns:1fr"><div class="stat"><div class="s-label">Deposit — untuk komisi order tunai</div><div class="s-val">${formatRp(w.dep)}</div>
        <div class="item-sub">Diisi lewat top up. Tidak bisa ditarik. Komisi tunai dipotong dari Deposit dulu, lalu dari Pendapatan.</div></div></div>`;
   h += `<div class="eyebrow" style="margin-top:14px">${role === "cust" ? "Top up saldo" : "Top up Deposit"}</div>`;
-  if (wDraft && wDraft.role === role) {
+  const live = tuLive(me, tuWallet);
+  const justIn = Store.all("topups").find(t => t.uid === me && t.wallet === tuWallet && t.status === "approved" && Date.now() - (t.doneAt || 0) < 120000 && !tuHidden.has(t.id));
+  if (justIn) h += `<div class="done-badge"><div class="done-icon">✓</div><div class="done-title">Top up ${formatRp(justIn.total)} masuk</div><div class="done-sub">${role === "cust" ? "Saldo LajuPay" : "Deposit"} sudah bertambah.</div></div>`;
+  if (live) {
     const q = safeImg(set.qris);
     h += `<div class="receipt-box" style="text-align:center">
       ${q ? `<img src="${q}" alt="QRIS LajuGo" style="width:100%;max-width:240px;border-radius:12px">` : `<div class="empty-state" style="padding:16px">QRIS belum diatur admin</div>`}
-      <div class="eta-label" style="margin-top:8px">Bayar tepat (termasuk kode unik)</div><div class="eta-value">${formatRp(wDraft.total)}</div>
-      <div class="gps-note" style="margin:6px 0 0">Setelah bayar, tekan <b>Saya sudah bayar</b>. ${role === "cust" ? "Saldo" : "Deposit"} bertambah ${formatRp(wDraft.total)} otomatis begitu pembayaran terdeteksi, biasanya dalam beberapa menit.</div></div>
-      <input type="file" id="${P}tu-file" accept="image/*" style="display:none">
-      <button class="primary-btn" id="${P}tu-paid">✅ Saya sudah bayar</button>
-      <div class="row-btns"><button class="ghost-btn" id="${P}tu-cancel" style="margin:0">Batal</button><button class="ghost-btn" id="${P}tu-proof" style="margin:0">📷 Kirim dengan foto bukti</button></div>`;
+      <div class="eta-label" style="margin-top:8px">Bayar tepat (termasuk kode unik)</div><div class="eta-value">${formatRp(live.total)}</div>
+      ${SPIN_HTML("Menunggu pembayaran masuk…")}
+      <div class="gps-note" style="margin:4px 0 0">Scan QRIS lalu bayar <b>persis ${formatRp(live.total)}</b>. ${role === "cust" ? "Saldo" : "Deposit"} bertambah otomatis begitu pembayaran terdeteksi. Halaman ini boleh ditutup.</div></div>
+      <button class="ghost-btn" id="${P}tu-cancel">Tutup</button>`;
   } else {
     h += `<div class="chk-row">${[20000, 50000, 100000, 200000].map(v => `<label><input type="radio" name="${P}tu" value="${v}" ${v === 50000 ? "checked" : ""}> ${formatRp(v).replace("Rp ", "")}</label>`).join("")}</div>
       <input class="field" id="${P}tu-amt" inputmode="numeric" placeholder="Atau isi nominal lain (min ${formatRp(MIN_TOPUP)})">
       <button class="primary-btn" id="${P}tu-go">Lanjut bayar QRIS</button>`;
   }
-  if (tops.length) h += tops.map(t => `<div class="item-card" style="margin-top:8px"><div class="item-main"><div class="item-title">Top up ${formatRp(t.total)}</div><div class="item-sub">${new Date(t.at).toLocaleString("id-ID")}</div></div><div class="item-price"><span class="pill">${t.status === "pending" ? "menunggu" : t.status === "approved" ? "masuk" : "ditolak"}</span></div></div>`).join("");
+  if (tops.length) h += tops.map(t => `<div class="item-card" style="margin-top:8px"><div class="item-main"><div class="item-title">Top up ${formatRp(t.total)}</div><div class="item-sub">${new Date(t.at).toLocaleString("id-ID")}</div></div><div class="item-price"><span class="pill">${t.status === "pending" ? "menunggu" : t.status === "approved" ? "masuk" : t.status === "expired" ? "kedaluwarsa" : "ditolak"}</span></div></div>`).join("");
   if (role === "drv") {
     const myWd = Store.all("withdrawals").filter(x => x.uid === me).sort((a, b) => b.at - a.at).slice(0, 5);
     const app = Store.get("applications", me) || {};
@@ -3640,34 +3655,18 @@ function renderWallet(el, role) {
   h += `<div class="eyebrow" style="margin-top:18px">Mutasi</div>` + (led.length ? led.map(l => `<div class="item-card"><div class="item-main"><div class="item-title">${esc(l.note || (l.type === "kredit" ? "Saldo masuk" : "Saldo keluar"))}</div><div class="item-sub">${role === "drv" ? `<span class="pill">${WALLET_LABEL[l.wallet] || l.wallet}</span> ` : ""}${l.wallet === "mix" ? `Deposit ${formatRp(l.depPart || 0)} + Pendapatan ${formatRp(l.drvPart || 0)} • ` : ""}${new Date(l.at).toLocaleString("id-ID")}</div></div><div class="item-price" style="color:${l.type === "kredit" ? "var(--green)" : "var(--coral)"}">${l.type === "kredit" ? "+" : "−"} ${formatRp(l.amount)}</div></div>`).join("") : `<div class="empty-state" style="padding:20px">Belum ada mutasi.</div>`);
   el.innerHTML = h;
   const b = id => el.querySelector("#" + P + id);
-  if (b("tu-go")) b("tu-go").addEventListener("click", () => {
+  if (b("tu-go")) b("tu-go").addEventListener("click", async () => {
     const custom = parseInt((b("tu-amt").value || "").replace(/\D/g, ""), 10) || 0;
     const amount = custom || +((el.querySelector(`input[name="${P}tu"]:checked`) || {}).value || 0);
     if (amount < MIN_TOPUP) { showToast("Minimal top up " + formatRp(MIN_TOPUP)); return; }
     if (role === "cust" && bal + amount > MAX_CUST) { showToast("Saldo maksimal LajuPay " + formatRp(MAX_CUST)); return; }
-    const kode = 1 + Math.floor(Math.random() * 99);
-    wDraft = { role, amount, kode, total: amount + kode };
-    renderWallet(el, role);
+    const kode = 1 + Math.floor(Math.random() * 99), prof = getProfile();
+    b("tu-go").disabled = true;
+    const r = await guard(Store.set("topups", uid("tu"), { uid: me, wallet: tuWallet, amount, kode, total: amount + kode, img: "", name: prof.name || "", status: "pending", at: Date.now() }));
+    if (r === "__err") { b("tu-go").disabled = false; return; }
+    afterLocalWrite(); renderWallet(el, role);
   });
-  if (b("tu-cancel")) b("tu-cancel").addEventListener("click", () => { wDraft = null; renderWallet(el, role); });
-  if (b("tu-proof")) b("tu-proof").addEventListener("click", () => b("tu-file").click());
-  if (b("tu-paid")) b("tu-paid").addEventListener("click", async () => {
-    if (!wDraft) return;
-    const prof = getProfile(), d = wDraft; b("tu-paid").disabled = true;
-    const r = await guard(Store.set("topups", uid("tu"), { uid: me, wallet: tuWallet, amount: d.amount, kode: d.kode, total: d.total, img: "", name: prof.name || "", status: "pending", at: Date.now() }));
-    if (r !== "__err") { wDraft = null; showToast("Terkirim — saldo masuk otomatis setelah pembayaran terdeteksi"); renderWallet(el, role); } else b("tu-paid").disabled = false;
-  });
-  if (b("tu-file")) b("tu-file").addEventListener("change", async () => {
-    const f = b("tu-file").files[0]; if (!f || !wDraft) return;
-    try {
-      const img = await shrink(f, 900, 0.6);
-      if (img.length > 230000) { showToast("Foto terlalu besar, coba lagi"); return; }
-      const prof = getProfile(), d = wDraft;
-      const r = await guard(Store.set("topups", uid("tu"), { uid: me, wallet: tuWallet, amount: d.amount, kode: d.kode, total: d.total, img, name: prof.name || "", status: "pending", at: Date.now() }));
-      if (r !== "__err") { wDraft = null; showToast("Top up dikirim, menunggu verifikasi admin"); }
-      afterLocalWrite(); renderWallet(el, role);
-    } catch (e) { showToast("Foto gagal diproses"); }
-  });
+  if (b("tu-cancel")) b("tu-cancel").addEventListener("click", () => { const l = tuLive(me, tuWallet); if (l) tuHidden.add(l.id); renderWallet(el, role); });
   if (b("wd-go")) b("wd-go").addEventListener("click", async () => {
     const amt = parseInt((b("wd-amt").value || "").replace(/\D/g, ""), 10) || 0, app = Store.get("applications", me) || {}, drv = Store.get("drivers", me) || {};
     if (amt < MIN_WD) { showToast("Minimal penarikan " + formatRp(MIN_WD)); return; }
@@ -3786,7 +3785,7 @@ function driverActiveCard(o) {
   let action = step ? `<button class="primary-btn" data-next="${step[0]}">${step[1]}</button>` : "";
   if (o.status === "completed") action = o.payment === "Tunai"
     ? `<button class="primary-btn" id="cash-ok">💵 Tunai ${formatRp(total)} sudah diterima</button>`
-    : `<div style="width:100%"><div class="item-sub" style="text-align:center;margin-bottom:6px">${o.payConfirmed ? "✅ Pelanggan sudah konfirmasi bayar QRIS" : "⏳ Menunggu pelanggan bayar QRIS " + formatRp(total)}</div><button class="primary-btn" id="st-paid">📷 Upload bukti QRIS masuk</button></div>`;
+    : `<div style="width:100%">${SPIN_HTML("Menunggu pelanggan bayar QRIS " + formatRp(total))}<div class="item-sub" style="text-align:center">Order selesai & saldo masuk otomatis begitu pembayaran terdeteksi.</div></div>`;
   const martBox = o.kind === "mart" && o.mart ? `<div class="detail-card" style="margin:8px 0"><div class="item-title">🛒 Daftar belanja</div><div class="item-sub" style="white-space:pre-line;margin-top:4px">${esc(o.mart.list)}</div><div class="receipt-row" style="margin-top:6px"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status === "atresto" ? `<input class="field" id="struk-amt" inputmode="numeric" placeholder="Total belanja sesuai struk" style="margin:8px 0 0">` : o.food ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}</div><div class="info-box">Bayar belanjaan pakai uangmu dulu — diganti penuh oleh pelanggan saat ${o.payment === "Tunai" ? "bayar tunai" : "pembayaran QRIS terverifikasi"}. Jangan melebihi batas belanja; kalau barang habis atau harga naik, chat pelanggan dulu.</div>` : "";
   const mNote = o.kind === "makan" && o.mStatus && ["accepted", "atresto"].includes(o.status) ? `<div class="${o.mStatus === "habis" ? "warn-box" : "info-box"}">${o.mStatus === "dimasak" ? "🍳 Warung sedang memasak" : o.mStatus === "siap" ? "✅ Makanan sudah siap diambil" : "⚠️ Warung: " + esc(o.mNote || "ada menu habis") + " — hubungi pelanggan"}</div>` : "";
   const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : o.kind === "mart" ? "toko" : bk(o.kind) === "antar" ? "pengirim" : "titik jemput") : (bk(o.kind) === "antar" ? "penerima" : o.kind === "makan" || o.kind === "mart" ? "pelanggan" : "tujuan");
@@ -4139,7 +4138,7 @@ function renderAdmin() {
       <div class="item-sub">LajuPay ${formatRp(+w.cust || 0)} • Pendapatan ${formatRp(+w.drv || 0)} • Deposit ${formatRp(+w.dep || 0)}</div>
       <div class="row-btns"><select class="field" style="margin:0;flex:1" id="adjw-${esc(w.id)}"><option value="dep">Deposit</option><option value="drv">Pendapatan</option><option value="cust">LajuPay</option></select><input class="field" style="margin:0;flex:1" inputmode="numeric" id="adja-${esc(w.id)}" placeholder="±Rp, mis. -5000"><button class="small-btn" data-adj="${esc(w.id)}">Catat</button></div></div>`).join("") || `<div class="empty-state">Belum ada saldo.</div>`);
   } else if (admTab === "verif") {
-    const pend = orders.filter(o => o.status === "menunggu_verifikasi" || o.status === "bermasalah");
+    const pend = orders.filter(o => o.status === "menunggu_verifikasi" || o.status === "bermasalah" || (o.status === "completed" && o.payment === "QRIS" && Date.now() - (o.completedAt || o.createdAt) > 10 * 60000));
     h += `<div class="eyebrow">Verifikasi pembayaran QRIS (${pend.length})</div>` + (pend.map(o => {
       const p = Store.get("proofs", o.id);
       return `<div class="card-block"><div class="item-title">${esc(o.itemName)} • ${esc(o.driverName)}</div>
@@ -4812,18 +4811,17 @@ function viewPulsaDetail(id) {
   } else if (o.status === "cancelled") {
     h += `<div class="done-badge"><div class="done-icon" style="background:var(--coral)">✕</div><div class="done-title">Pembelian dibatalkan</div><div class="done-sub">${esc(o.cancelNote || "")}${o.payment === "LajuPay" ? " Saldo LajuPay sudah dikembalikan." : o.payConfirmed ? " Admin akan mengembalikan uangmu lewat transfer." : ""}</div></div>`;
   } else {
-    if (o.payment === "QRIS" && !o.payConfirmed) {
-      h += `<div class="receipt-box" style="text-align:center"><div class="eta-label">Scan QRIS dan bayar tepat</div><img id="pz-qris" alt="QRIS LajuGo" style="width:100%;max-width:260px;border-radius:12px;display:none;margin:8px auto"><div class="eta-value">${formatRp(pay)}</div><div class="gps-note">Termasuk kode unik ${o.kode} supaya pembayaranmu mudah dikenali.</div></div><button class="primary-btn" id="pz-paid">Saya sudah bayar</button>`;
-    } else h += `<div class="done-badge"><div class="done-icon" style="background:var(--accent,#E3A73B)">⏳</div><div class="done-title">Sedang diproses admin</div><div class="done-sub">${o.payment === "QRIS" ? "Admin mengecek pembayaranmu lalu mengirim " : "Admin sedang mengirim "}${o.product === "token" ? "token listrik" : "pulsa"}. Halaman ini otomatis berubah saat selesai.</div></div>`;
-    h += `<button class="ghost-btn" id="pz-cancel">Batalkan</button>`;
+    if (o.payment === "QRIS" && !o.qrisOk) {
+      h += `<div class="receipt-box" style="text-align:center"><div class="eta-label">Scan QRIS dan bayar tepat</div><img id="pz-qris" alt="QRIS LajuGo" style="width:100%;max-width:260px;border-radius:12px;display:none;margin:8px auto"><div class="eta-value">${formatRp(pay)}</div>${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="gps-note">Termasuk kode unik ${o.kode} supaya pembayaranmu dikenali otomatis.</div></div>`;
+      h += `<button class="ghost-btn" id="pz-cancel">Batalkan</button>`;
+    } else h += `<div class="done-badge"><div class="done-icon" style="background:var(--accent,#E3A73B)">⏳</div><div class="done-title">${o.payment === "QRIS" ? "Pembayaran diterima" : "Sedang diproses admin"}</div><div class="done-sub">Admin sedang mengirim ${o.product === "token" ? "token listrik" : "pulsa"}. Halaman ini otomatis berubah saat selesai.</div></div>${SPIN_HTML("Sedang diproses…")}` + (o.payment === "LajuPay" ? `<button class="ghost-btn" id="pz-cancel">Batalkan</button>` : "");
   }
   body.innerHTML = h + `</div>`;
   const q = $("pz-qris"), src = safeImg(set.qris); if (q && src) { q.src = src; q.style.display = "block"; }
   const on = (i, f) => { const b = $(i); if (b) b.addEventListener("click", f); };
-  on("pz-paid", async () => { await guard(Store.upd("orders", o.id, { payConfirmed: true })); afterLocalWrite(); showToast("Terima kasih, admin segera memproses"); });
   on("pz-copy", () => { try { navigator.clipboard.writeText(o.sn); showToast("Disalin"); } catch (e) {} });
   on("pz-cancel", async () => {
-    if (o.payment === "QRIS" && o.payConfirmed) { showToast("Sudah dibayar — hubungi admin lewat WhatsApp untuk membatalkan"); return; }
+    if (o.payment === "QRIS" && o.qrisOk) { showToast("Sudah dibayar — hubungi admin lewat WhatsApp untuk membatalkan"); return; }
     if (!(await askConfirm("Batalkan pembelian?", o.payment === "LajuPay" ? formatRp(o.total) + " dikembalikan ke saldo LajuPay." : "Pembelian dibatalkan.", "Ya, batalkan"))) return;
     const ops = [{ op: "upd", col: "orders", id: o.id, data: { status: "cancelled", cancelledBy: "customer", cancelledAt: Date.now() } }];
     if (o.payment === "LajuPay") ops.push(...walletOps(Store.me, "cust", o.total, "refund_" + o.id, { orderId: o.id, note: "Batal " + o.itemName }));
@@ -4932,7 +4930,7 @@ function onData() {
   if (APP_MODE === "admin") { notifyAdmin(); autoQris(); if (!window.__hotTried && Store.all("orders").length) { window.__hotTried = 1; setTimeout(() => updateHotAreas(false), 4000); } }
   if (APP_MODE === "driver") driverAlerts();
   if (APP_MODE === "food") { foodAlerts(); renderFood(); }
-  if (pzDetailId && $("screen-order").classList.contains("active") && orderStack.length) { const o = getOrderById(pzDetailId), k = o ? o.status + "|" + !!o.payConfirmed + "|" + (o.sn || "") : ""; if (k !== pzKey) { pzKey = k; viewPulsaDetail(pzDetailId); } }
+  if (pzDetailId && $("screen-order").classList.contains("active") && orderStack.length) { const o = getOrderById(pzDetailId), k = o ? o.status + "|" + !!o.qrisOk + "|" + (o.sn || "") : ""; if (k !== pzKey) { pzKey = k; viewPulsaDetail(pzDetailId); } }
   if ($("screen-home").classList.contains("active")) renderHome();
   if ($("screen-riwayat").classList.contains("active")) renderRiwayat();
   if ($("screen-wallet").classList.contains("active")) renderWallet($("wallet-body"), "cust");
