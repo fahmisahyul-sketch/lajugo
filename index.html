@@ -777,7 +777,7 @@ body{
 /* Order masuk dengan peta layar penuh (driver & warung) */
 #inc-ov{position:fixed;inset:0;z-index:960;display:none;background:#e8eef0}
 #inc-ov.show{display:block}
-#inc-ov .inc-map{position:absolute;inset:0}
+#inc-ov .inc-map{position:absolute!important;top:0;left:0;right:0;bottom:0}
 #inc-ov .inc-top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1100;background:#D93A2B;color:#fff;font-weight:800;font-size:16px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:incPulse 1s ease-in-out infinite alternate;white-space:nowrap}
 @keyframes incPulse{to{transform:translateX(-50%) scale(1.06)}}
 #inc-ov .inc-sheet{position:absolute;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.22);max-height:62vh;overflow:auto}
@@ -797,6 +797,25 @@ body{
 .promo-slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;border-radius:18px;scrollbar-width:none}
 .promo-slider::-webkit-scrollbar{display:none}
 .promo-slider img{flex:0 0 100%;width:100%;aspect-ratio:1080/577;object-fit:cover;border-radius:18px;scroll-snap-align:start;display:block;background:#1FB25A}
+/* Dasbor driver: peta layar penuh */
+#drv-home-map{display:none}
+.drv-mapmode .sub-header{display:none}
+.drv-mapmode #drv-home-map{display:block;position:fixed!important;top:0;left:0;right:0;bottom:0;z-index:1;background:#e8eef0}
+.drv-mapmode #driver-body{position:relative;z-index:2;padding:0;min-height:0}
+.drv-mapmode .drv-hero{position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;z-index:30;margin:0;padding:0}
+.drv-mapmode .drv-hero .switch-row{padding:10px 12px;border-radius:18px}
+.drv-mapmode .drv-hero > .stat-grid,.drv-mapmode .drv-hero > .item-sub,.drv-mapmode .drv-hero > .bonus-line,.drv-mapmode #drv-tabs{display:none}
+.dh-sheet{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:30;background:var(--bg,#f4f7f6);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);max-height:48vh;overflow:auto;padding:6px 14px 14px;transition:max-height .25s ease}
+.dh-sheet.min{max-height:118px;overflow:hidden}
+.dh-grab{display:block;width:100%;border:0;background:none;padding:6px 0 8px}
+.dh-grab::before{content:"";display:block;width:46px;height:5px;border-radius:5px;background:#c3ced5;margin:0 auto}
+.dh-stats{display:flex;gap:8px;margin-bottom:10px}
+.dh-stats div{flex:1;background:#fff;border-radius:14px;padding:8px 10px;border:1px solid var(--line,#e3e9ec)}
+.dh-stats b{display:block;font-size:15px;color:#124D7A}
+.dh-stats span{font-size:11px;color:#5b6b78}
+.dh-center{position:fixed;right:12px;top:calc(118px + env(safe-area-inset-top));z-index:31;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.25);font-size:20px;display:none}
+.drv-mapmode .dh-center{display:block}
+.order-pin{background:#1F9A46;color:#fff;border:3px solid #fff;border-radius:16px;padding:3px 8px;font:800 12px var(--font-display);box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap;transform:translate(-50%,-100%);display:inline-block}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -1945,7 +1964,7 @@ else {
   </div>
 </section>
 
-<section id="screen-driver" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Dasbor Driver</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="driver-body"></div></section>
+<section id="screen-driver" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Dasbor Driver</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="drv-home-map" aria-label="Peta order sekitar"></div><div id="driver-body"></div></section>
 <section id="screen-admin" class="screen"><header class="sub-header"><button class="back-btn" data-back="akun">←</button><h2>Panel Admin</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="admin-body"></div></section>
 <section id="screen-food" class="screen"><header class="sub-header"><h2>LajuGo Food</h2><button class="hdr-out" type="button" data-logout>Keluar</button></header><div id="food-body"></div></section>
 
@@ -4049,6 +4068,25 @@ function driverAlerts() {
     if (prev && prev !== x.status) showToast(x.status === "dibayar" ? "💸 Penarikan " + formatRp(x.amount) + " sudah ditransfer" : x.status === "disetujui" ? "Penarikan disetujui admin" : x.status === "ditolak" ? "Penarikan ditolak, saldo dikembalikan" : "Status penarikan: " + x.status);
   });
 }
+// Peta penuh di dasbor driver: posisi driver + order yang bisa diambil (ketuk pin untuk detail & terima)
+const DH = { map: null, layers: [], me: null, min: false, centered: false };
+function driverHomeMap(services) {
+  const box = $("drv-home-map"); if (!box) return;
+  const pos = myDriverPos(), c = pos || userCoords || DEFAULT_COORDS;
+  if (!DH.map) DH.map = makeMap(box, c); else setTimeout(() => DH.map.invalidateSize(), 60);
+  if (pos && !DH.centered) { DH.map.setView([pos.lat, pos.lng], 15); DH.centered = true; }
+  DH.layers.forEach(l => DH.map.removeLayer(l)); DH.layers = [];
+  if (pos) DH.layers.push(L.marker([pos.lat, pos.lng], { icon: motoIcon() }).addTo(DH.map));
+  const drv = Store.get("drivers", Store.me) || {};
+  if (!drv.online) return;
+  visibleOpenOrders(services).filter(x => x.show).forEach(({ o }) => {
+    const p = o.pickup; if (!p || p.lat == null) return;
+    const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "", html: `<div class="order-pin">${KIND_ICON[o.kind] || ""} +${formatRp(splitOf(o).share).replace("Rp ", "")}</div>`, iconSize: [10, 10], iconAnchor: [0, 0] }) }).addTo(DH.map);
+    const el = m.getElement && m.getElement();
+    if (el) el.addEventListener("click", ev => { ev.stopPropagation(); driverIncoming(o); });
+    DH.layers.push(m);
+  });
+}
 // Ambil order; kalau berhasil langsung buka navigasi menuju titik jemput / resto
 async function takeOrder(id, autoNav) {
   const me = Store.me, drv = Store.get("drivers", me) || {}, pos = myDriverPos(), o = getOrderById(id);
@@ -4246,11 +4284,13 @@ function renderDriver() {
   const day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const today = tripsOf(me, day0.getTime());
   const rating = driverRating(me);
-  let h = `${drvTab === "order" ? announceBanner("driver") : ""}<div class="drv-hero"><div class="switch-row"><div class="drv-photo" style="margin-right:12px">${avatarHTML(drv.photo, drv.name)}</div><div style="flex:1"><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
+  const mapMode = drvTab === "order" && !act && hasMap();
+  let h = `${drvTab === "order" && !mapMode ? announceBanner("driver") : ""}<div class="drv-hero"><div class="switch-row"><div class="drv-photo" style="margin-right:12px">${avatarHTML(drv.photo, drv.name)}</div><div style="flex:1"><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
     <div class="stat-grid"><div class="stat"><div class="s-label">Pendapatan</div><div class="s-val">${formatRp(w.drv)}</div></div><div class="stat"><div class="s-label">Deposit</div><div class="s-val">${formatRp(w.dep)}</div></div></div>
     <div class="item-sub" style="margin:-4px 0 ${+tariff().bonus.on ? 4 : 10}px">Hari ini: ${today.length} trip • ${formatRp(today.reduce((s, o) => s + (o.driverShare || 0), 0))}</div>
     ${+tariff().bonus.on ? `<div class="bonus-line">${bonusLine(today.length)}<span>Bonus dibayar admin ke saldo Pendapatan.</span></div>` : ""}
     </div><div class="tabs" id="drv-tabs">${[["order", "Order"], ["riwayat", "Riwayat"], ["dompet", "Dompet"], ["profil", "Profil"]].map(t => `<button data-dt="${t[0]}" class="${drvTab === t[0] ? "on" : ""}">${t[1]}</button>`).join("")}</div>`;
+  const heroEnd = h.length;
   if (drvTab === "order") {
     if (cashCapacity(me) < 5000 && !act) h += `<div class="warn-box">Deposit rendah — kamu hanya bisa ambil order QRIS/LajuPay. Top up Deposit untuk order tunai.</div>`;
     if (act) h += driverActiveCard(act);
@@ -4288,8 +4328,16 @@ function renderDriver() {
       ${reviewsHTML(Store.all("reviews").filter(r => r.driverId === me), "Ulasan pelanggan untukmu")}
       ${announceList("driver")}`;
   }
+  if (mapMode) {
+    const todayRp = today.reduce((s, o) => s + (o.driverShare || 0), 0);
+    h = h.slice(0, heroEnd) + `<button class="dh-center" id="dh-center" type="button" aria-label="Ke posisiku">◎</button><div class="dh-sheet ${DH.min ? "min" : ""}" id="dh-sheet"><button class="dh-grab" id="dh-grab" type="button" aria-label="Perbesar atau perkecil daftar"></button>
+      <div class="dh-stats"><div><span>Pendapatan</span><b>${formatRp(w.drv)}</b></div><div><span>Deposit</span><b>${formatRp(w.dep)}</b></div><div><span>Hari ini</span><b>${today.length} trip</b></div></div>
+      ${+tariff().bonus.on ? `<div class="bonus-line">${bonusLine(today.length)}<span>Bonus dibayar admin ke saldo Pendapatan.</span></div>` : ""}${announceBanner("driver")}` + h.slice(heroEnd) + `</div>`;
+  }
+  $("screen-driver").classList.toggle("drv-mapmode", mapMode);
   el.innerHTML = h; el.dataset.tab = drvTab;
   renderModeNav(APP_MODE === "driver");
+  if (mapMode) driverHomeMap(services); else if (DH.map) DH.layers.forEach(l => DH.map.removeLayer(l));
   if (drvTab === "area" && $("hot-map")) {
     const hot = (Store.get("settings", "hot") || {}).cells || [], c0 = pos || (hot[0] ? { lat: hot[0].lat, lng: hot[0].lng } : DEFAULT_COORDS), mx = Math.max(1, ...hot.map(c => c.n));
     const hm = makeMap($("hot-map"), c0);
@@ -4300,6 +4348,8 @@ function renderDriver() {
   if (drvTab === "dompet") renderWallet($("drv-wallet"), "drv");
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   el.querySelectorAll("[data-dt]").forEach(b => b.addEventListener("click", () => { drvTab = b.dataset.dt; renderDriver(); }));
+  on("dh-grab", () => { DH.min = !DH.min; const s = $("dh-sheet"); if (s) s.classList.toggle("min", DH.min); });
+  on("dh-center", () => { const p = myDriverPos(); if (p && DH.map) DH.map.setView([p.lat, p.lng], 16); else showToast("GPS belum aktif"); });
   on("drv-online", () => {
     const nx = !drv.online;
     guard(Store.upd("drivers", me, { online: nx, seenAt: Date.now(), ...(drvPos ? { lat: drvPos.lat, lng: drvPos.lng } : {}) }));
