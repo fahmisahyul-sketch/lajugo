@@ -886,6 +886,46 @@ body{
 #nav-chat .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#D93A2B;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
 #nav-chat .badge.hidden{display:none}
 .toast{z-index:990!important}
+/* Dasbor performa */
+.pf-hero{background:linear-gradient(135deg,#0F3E63 0%,#1B5FA0 60%,#2A7BC8 100%);color:#fff;border-radius:22px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:0 10px 24px rgba(15,62,99,.25)}
+.pf-hero .pf-eye{font-size:11px;letter-spacing:.12em;opacity:.8;font-weight:700}
+.pf-hero .pf-hi{font-size:22px;font-weight:800;margin:2px 0}
+.pf-hero .pf-range{font-size:13px;opacity:.85;margin-bottom:12px}
+.pf-seg{display:flex;gap:6px}
+.pf-seg button{flex:1;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:9px 4px;font-weight:700;font-size:13px}
+.pf-seg button.on{background:#fff;color:#124D7A;border-color:#fff}
+.pf-score{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line,#e3e9ec);border-radius:20px;padding:14px;margin-bottom:12px}
+.pf-score .ps-num{flex:none;width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,#1B5FA0,#2A7BC8);color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pf-score .ps-lab{font-size:18px;font-weight:800;color:#1b2a36}
+.pf-score .ps-desc{font-size:13px;color:#5b6b78;line-height:1.4}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pf-card{background:#fff;border:1px solid var(--line,#e3e9ec);border-radius:18px;padding:12px;min-width:0}
+.pf-card .pc-ico{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:6px}
+.pf-card .pc-lab{font-size:11px;font-weight:800;letter-spacing:.04em;color:#5b6b78;text-transform:uppercase}
+.pf-card .pc-val{font-size:22px;font-weight:800;color:#1b2a36;line-height:1.15;margin:2px 0;word-break:break-word}
+.pf-card .pc-val small{font-size:12px;color:#8a98a3;font-weight:600}
+.pf-card .pc-desc{font-size:11.5px;color:#6b7a86;line-height:1.35}
+.pf-card .pc-bar{height:6px;border-radius:6px;background:#eef2f4;overflow:hidden;margin-top:8px}
+.pf-card .pc-bar i{display:block;height:100%;border-radius:6px}
+.pf-sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
+.pf-sec b{font-size:17px;color:#1b2a36}
+.pf-sec span{font-size:12px;color:#6b7a86}
+.pf-box{background:#fff;border:1px solid var(--line,#e3e9ec);border-radius:18px;padding:14px;margin-bottom:12px}
+.pf-chart{display:flex;align-items:flex-end;gap:6px;height:150px;overflow-x:auto;padding-top:18px}
+.pf-chart .pcol{flex:1 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.pf-chart .pcol i{display:block;width:70%;max-width:22px;min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#2A7BC8,#124D7A)}
+.pf-chart .pcol b{font-size:10.5px;color:#33434f;margin-bottom:3px}
+.pf-chart .pcol span{font-size:9.5px;color:#8a98a3;margin-top:4px;white-space:nowrap}
+.pf-brk .pb-row{margin-bottom:10px}
+.pf-brk .pb-top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#1b2a36;margin-bottom:5px}
+.pf-brk .pb-top span{font-weight:600;color:#5b6b78}
+.pf-brk .pb-bar{height:8px;border-radius:8px;background:#eef2f4;overflow:hidden}
+.pf-brk .pb-bar i{display:block;height:100%;border-radius:8px;background:#2A7BC8}
+.pf-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pf-mini div{background:#f4f7f8;border-radius:14px;padding:10px 6px;text-align:center}
+.pf-mini b{display:block;font-size:20px;color:#1b2a36}
+.pf-mini span{font-size:11.5px;color:#6b7a86}
+.pf-note{font-size:12px;color:#6b7a86;line-height:1.45;margin-top:8px}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -3134,6 +3174,170 @@ function bindPromoAdmin(el) {
     if (r !== "__err") { donEdit = null; donImgDraft = ""; showToast("Program donasi disimpan"); } done();
   });
 }
+// ---------- Dasbor performa (driver, warung, admin) ----------
+let perfP = "bulan";
+const PF_DONE = ["completed", "menunggu_verifikasi", "lunas"];
+function perfRange(p) {
+  const t0 = periodStart(p), f = d => new Date(d).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+  return { t0, label: (p === "hari" ? "Hari ini, " : p === "pekan" ? "Pekan ini, " : "Bulan ini, ") + (p === "hari" ? f(t0) : f(t0) + " – " + f(Date.now())) };
+}
+function perfHero(eye, name, p) {
+  return `<div class="pf-hero"><div class="pf-eye">${esc(eye)}</div><div class="pf-hi">Hai, ${esc(name || "")}</div><div class="pf-range">${esc(perfRange(p).label)}</div>
+    <div class="pf-seg">${[["hari", "Hari ini"], ["pekan", "Pekan ini"], ["bulan", "Bulan ini"]].map(([v, l]) => `<button type="button" data-pfp="${v}" class="${p === v ? "on" : ""}">${l}</button>`).join("")}</div></div>`;
+}
+function perfScoreHTML(score, who) {
+  if (score == null) return `<div class="pf-score"><div class="ps-num" style="font-size:24px">–</div><div><div class="ps-lab">Belum ada data</div><div class="ps-desc">Skor muncul setelah ada order selesai pada periode ini.</div></div></div>`;
+  const s = Math.round(score), lab = s >= 90 ? "Istimewa" : s >= 75 ? "Baik" : s >= 60 ? "Cukup" : "Perlu ditingkatkan";
+  const desc = s >= 90 ? `Terima kasih telah menjaga kualitas layanan ${who}. Pertahankan pencapaian baik ini.` : s >= 75 ? "Performa sudah baik. Tingkatkan kecepatan respons dan rating untuk naik ke Istimewa." : s >= 60 ? "Masih bisa lebih baik: kurangi pembatalan dan percepat respons order." : "Perhatikan pembatalan, kecepatan respons, dan kualitas layanan.";
+  return `<div class="pf-score"><div class="ps-num">${s}</div><div><div class="ps-lab">${lab}</div><div class="ps-desc">${desc}</div></div></div>`;
+}
+function pfCard(ico, bg, lab, val, desc, pct, color) {
+  return `<div class="pf-card"><span class="pc-ico" style="background:${bg}">${ico}</span><div class="pc-lab">${lab}</div><div class="pc-val">${val}</div><div class="pc-desc">${desc}</div>${pct != null ? `<div class="pc-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${color}"></i></div>` : ""}</div>`;
+}
+// Grafik batang: per jam (hari ini) atau per hari (pekan/bulan)
+function pfChart(items, p, t0, timeOf) {
+  let cols;
+  if (p === "hari") {
+    const hrs = [...Array(24)].map((_, i) => ({ k: i, n: 0 }));
+    items.forEach(o => { const d = new Date(timeOf(o)); hrs[d.getHours()].n++; });
+    const used = hrs.filter(x => x.n); const lo = used.length ? Math.max(0, used[0].k - 1) : 6, hi = used.length ? Math.min(23, used[used.length - 1].k + 1) : 22;
+    cols = hrs.slice(lo, hi + 1).map(x => ({ n: x.n, l: String(x.k).padStart(2, "0") + "" }));
+  } else {
+    const days = Math.max(1, Math.ceil((Date.now() - t0) / 864e5));
+    cols = [...Array(days)].map((_, i) => { const d0 = t0 + i * 864e5; return { n: items.filter(o => { const t = timeOf(o); return t >= d0 && t < d0 + 864e5; }).length, l: new Date(d0).toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit" }) }; });
+  }
+  const mx = Math.max(1, ...cols.map(c => c.n));
+  return `<div class="pf-chart">${cols.map(c => `<div class="pcol"><b>${c.n || ""}</b><i style="height:${Math.round(c.n / mx * 100)}%"></i><span>${c.l}</span></div>`).join("")}</div>`;
+}
+function pfBreak(rows, unit) {
+  const mx = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="pf-brk">${rows.map(([l, n, extra]) => `<div class="pb-row"><div class="pb-top">${esc(l)}<span>${n} ${unit}${extra ? " • " + extra : ""}</span></div><div class="pb-bar"><i style="width:${Math.round(n / mx * 100)}%"></i></div></div>`).join("") || `<div class="item-sub">Belum ada data.</div>`}</div>`;
+}
+const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const fmtDur = s => s == null ? "–" : s < 60 ? Math.round(s) + " detik" : s < 3600 ? Math.round(s / 60) + " menit" : (s / 3600).toFixed(1).replace(".", ",") + " jam";
+function respScore(sec) { return sec == null ? null : sec <= 15 ? 100 : sec >= 180 ? 40 : 100 - (sec - 15) / 165 * 60; }
+function bindPerf(el, rerender) { el.querySelectorAll("[data-pfp]").forEach(b => b.addEventListener("click", () => { perfP = b.dataset.pfp; rerender(); })); }
+
+// ----- Driver -----
+function driverPerfHTML(uid) {
+  const drv = Store.get("drivers", uid) || {}, { t0 } = perfRange(perfP);
+  const mine = Store.all("orders").filter(o => o.driverId === uid && o.kind !== "pulsa");
+  const inP = mine.filter(o => (PF_DONE.includes(o.status) ? tripTime(o) : (o.cancelledAt || o.acceptedAt || o.createdAt)) >= t0);
+  const done = inP.filter(o => PF_DONE.includes(o.status)), batal = inP.filter(o => o.status === "cancelled"), kendala = inP.filter(o => o.status === "bermasalah");
+  const earn = done.reduce((s, o) => s + (o.driverShare != null ? +o.driverShare : splitOf(o).share), 0);
+  const compl = done.length + batal.length ? done.length / (done.length + batal.length) * 100 : null;
+  const rated = done.filter(o => o.rating), rAvg = rated.length ? avg(rated.map(o => +o.rating)) : null, rAll = driverRating(uid);
+  const resp = avg(inP.filter(o => o.acceptedAt && o.createdAt && o.acceptedAt - o.createdAt < 30 * 60000).map(o => (o.acceptedAt - o.createdAt) / 1000));
+  const trip = avg(done.filter(o => o.completedAt && o.acceptedAt).map(o => (o.completedAt - o.acceptedAt) / 1000));
+  const days = new Set(done.map(o => new Date(tripTime(o)).toDateString())).size;
+  const rs = rAvg != null ? rAvg : rAll ? rAll.avg : null;
+  const score = done.length ? (compl ?? 100) * 0.45 + (rs != null ? rs / 5 * 100 : 90) * 0.35 + (respScore(resp) ?? 85) * 0.2 : null;
+  const byK = {}; done.forEach(o => { byK[o.kind] = (byK[o.kind] || 0) + 1; });
+  const revs = Store.all("reviews").filter(r => r.driverId === uid).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 5);
+  return perfHero("LAPORAN PERFORMA", drv.name, perfP) + perfScoreHTML(score, "LajuGo") +
+    `<div class="pf-grid">
+      ${pfCard("✓", "#e6f6ec", "Order diselesaikan", compl == null ? "–" : Math.round(compl) + "%", `${done.length} dari ${done.length + batal.length} order berhasil diselesaikan.`, compl, "#1F9A46")}
+      ${pfCard("⚡", "#e8f1fb", "Respons order", fmtDur(resp), "Rata-rata dari order masuk sampai kamu terima.", respScore(resp), "#2A7BC8")}
+      ${pfCard("★", "#fdf1e3", "Rating", rs == null ? "–" : rs.toFixed(2).replace(".", ",") + " <small>/ 5,00</small>", rated.length ? `Dari ${rated.length} penilaian pada periode ini.` : rAll ? `Rata-rata dari ${rAll.n} penilaian.` : "Belum ada penilaian.", rs != null ? rs / 5 * 100 : null, "#E3A73B")}
+      ${pfCard("⏱", "#f0ebfb", "Lama perjalanan", fmtDur(trip), "Rata-rata dari terima order sampai selesai.", null)}
+    </div>
+    <div class="pf-sec"><b>Ringkasan</b><span>${esc(perfRange(perfP).label)}</span></div>
+    <div class="pf-grid">
+      ${pfCard("🧾", "#e8f1fb", "Order selesai", done.length, "Order terselesaikan", null)}
+      ${pfCard("💰", "#e6f6ec", "Pendapatan", `<span style="color:#1F9A46">${formatRp(earn)}</span>`, "Bagian driver setelah komisi", null)}
+      ${pfCard("📅", "#f0ebfb", "Hari aktif", days, "Hari dengan minimal 1 order selesai", null)}
+      ${pfCard("🎯", "#fdf1e3", "Rata-rata per hari", days ? (done.length / days).toFixed(1).replace(".", ",") : "0", "Order selesai per hari aktif", null)}
+    </div>
+    <div class="pf-sec"><b>Aktivitas order</b><span>${perfP === "hari" ? "Order selesai per jam" : "Order selesai per hari"}</span></div>
+    <div class="pf-box">${pfChart(done, perfP, t0, tripTime)}</div>
+    <div class="pf-sec"><b>Per layanan</b><span>Kontribusi order selesai</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(byK).sort((a, b) => b[1] - a[1]).map(([k, n]) => [KIND_LABEL[k] || k, n]), "order")}</div>
+    <div class="pf-sec"><b>Pembatalan & kendala</b><span>Pada periode terpilih</span></div>
+    <div class="pf-box"><div class="pf-mini"><div><b style="color:#D93A2B">${batal.length}</b><span>Order batal</span></div><div><b>${kendala.length}</b><span>Kendala bayar</span></div><div><b>${inP.filter(o => o.status === "cancelled" && o.cancelledBy === "admin").length}</b><span>Dibatalkan admin</span></div></div>
+      <div class="pf-note">Jaga koneksi tetap stabil, segera respons order yang masuk, dan hindari pembatalan supaya skor performa tetap tinggi.</div></div>` +
+    (revs.length ? `<div class="pf-sec"><b>Ulasan terbaru</b><span>Dari pelanggan</span></div><div class="pf-box">${revs.map(r => `<div class="receipt-row" style="align-items:flex-start"><span>${"★".repeat(r.stars || 0)}<span style="opacity:.25">${"★".repeat(5 - (r.stars || 0))}</span>${r.text ? `<br><span class="item-sub">${esc(r.text)}</span>` : ""}</span><span class="item-sub">${r.at ? new Date(r.at).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : ""}</span></div>`).join("")}</div>` : "");
+}
+
+// ----- Warung -----
+function foodPerfHTML(r) {
+  const { t0 } = perfRange(perfP), ownerName = (Store.get("users", Store.me) || {}).name || r.name;
+  const all = restoOrders().filter(o => (o.createdAt || 0) >= t0);
+  const sold = all.filter(o => ["picked", ...PF_DONE].includes(o.status)), batal = all.filter(o => o.status === "cancelled"), habis = all.filter(o => o.mStatus === "habis");
+  const sales = sold.reduce((s, o) => s + (+o.food || 0), 0), cut = Store.all("ledger").filter(l => l.uid === Store.me && l.kind === "rcut" && l.at >= t0).reduce((s, l) => s + (+l.amount || 0), 0);
+  const accRate = all.length ? (all.length - batal.length - habis.length) / all.length * 100 : null;
+  const resp = avg(all.filter(o => o.mAt && o.createdAt && o.mAt - o.createdAt < 60 * 60000).map(o => (o.mAt - o.createdAt) / 1000));
+  const rAvg = r.rCount ? r.rSum / r.rCount : null;
+  const score = sold.length ? (accRate ?? 100) * 0.45 + (rAvg != null ? rAvg / 5 * 100 : 90) * 0.35 + (respScore(resp) ?? 85) * 0.2 : null;
+  const top = {}; sold.forEach(o => (o.items || []).forEach(i => { top[i.name] = (top[i.name] || 0) + (+i.qty || 1); }));
+  const hrs = {}; sold.forEach(o => { const hh = new Date(o.createdAt).getHours(); hrs[hh] = (hrs[hh] || 0) + 1; });
+  const peak = Object.entries(hrs).sort((a, b) => b[1] - a[1])[0];
+  return perfHero("LAPORAN PERFORMA WARUNG", ownerName, perfP) + perfScoreHTML(score, "warung") +
+    `<div class="pf-grid">
+      ${pfCard("✓", "#e6f6ec", "Pesanan diterima", accRate == null ? "–" : Math.round(accRate) + "%", `${all.length - batal.length - habis.length} dari ${all.length} pesanan dilayani.`, accRate, "#1F9A46")}
+      ${pfCard("⚡", "#e8f1fb", "Respons pesanan", fmtDur(resp), "Rata-rata dari pesanan masuk sampai diterima warung.", respScore(resp), "#2A7BC8")}
+      ${pfCard("★", "#fdf1e3", "Rating warung", rAvg == null ? "–" : rAvg.toFixed(2).replace(".", ",") + " <small>/ 5,00</small>", r.rCount ? `Dari ${r.rCount} penilaian pelanggan.` : "Belum ada penilaian.", rAvg != null ? rAvg / 5 * 100 : null, "#E3A73B")}
+      ${pfCard("🕐", "#f0ebfb", "Jam tersibuk", peak ? String(peak[0]).padStart(2, "0") + ".00" : "–", peak ? peak[1] + " pesanan pada jam ini" : "Belum ada data", null)}
+    </div>
+    <div class="pf-sec"><b>Ringkasan</b><span>${esc(perfRange(perfP).label)}</span></div>
+    <div class="pf-grid">
+      ${pfCard("🧾", "#e8f1fb", "Pesanan selesai", sold.length, "Makanan sudah diambil driver", null)}
+      ${pfCard("💰", "#e6f6ec", "Penjualan", `<span style="color:#1F9A46">${formatRp(sales)}</span>`, "Total harga makanan", null)}
+      ${pfCard("✂️", "#fdecea", "Potongan LajuGo", formatRp(cut), (+tariff().restoPct || 0) + "% dari harga makanan", null)}
+      ${pfCard("🏦", "#e6f6ec", "Penjualan bersih", formatRp(Math.max(0, sales - cut)), "Setelah potongan", null)}
+    </div>
+    <div class="pf-sec"><b>Aktivitas pesanan</b><span>${perfP === "hari" ? "Per jam" : "Per hari"}</span></div>
+    <div class="pf-box">${pfChart(sold, perfP, t0, o => o.createdAt)}</div>
+    <div class="pf-sec"><b>Menu terlaris</b><span>Porsi terjual</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 6), "porsi")}</div>
+    <div class="pf-sec"><b>Pembatalan</b><span>Pada periode terpilih</span></div>
+    <div class="pf-box"><div class="pf-mini"><div><b style="color:#D93A2B">${batal.length}</b><span>Pesanan batal</span></div><div><b>${habis.length}</b><span>Menu habis</span></div><div><b>${all.length}</b><span>Total masuk</span></div></div>
+      <div class="pf-note">Terima pesanan secepatnya dan perbarui menu yang habis supaya pelanggan tidak kecewa.</div></div>`;
+}
+
+// ----- Admin -----
+function adminPerfHTML() {
+  const { t0, label } = perfRange(perfP);
+  const os = Store.all("orders").filter(o => (o.createdAt || 0) >= t0);
+  const done = os.filter(o => PF_DONE.includes(o.status)), batal = os.filter(o => o.status === "cancelled"), aktif = os.filter(o => !PF_DONE.includes(o.status) && o.status !== "cancelled");
+  const gmv = done.reduce((s, o) => s + orderTotal(o), 0);
+  const plat = done.filter(o => o.kind !== "pulsa").reduce((s, o) => s + (o.platformNet != null ? +o.platformNet : splitOf(o).platformNet), 0);
+  const cut = Store.all("ledger").filter(l => l.kind === "rcut" && l.at >= t0).reduce((s, l) => s + (+l.amount || 0), 0);
+  const compl = done.length + batal.length ? done.length / (done.length + batal.length) * 100 : null;
+  const resp = avg(os.filter(o => o.acceptedAt && o.createdAt && o.acceptedAt - o.createdAt < 30 * 60000).map(o => (o.acceptedAt - o.createdAt) / 1000));
+  const users = new Set(os.map(o => o.passengerId)).size, drivers = new Set(done.map(o => o.driverId).filter(Boolean)).size, restos = new Set(done.filter(o => o.restoId).map(o => o.restoId)).size;
+  const byK = {}; done.forEach(o => { byK[o.kind] = (byK[o.kind] || 0) + 1; });
+  const byPay = {}; done.forEach(o => { byPay[o.payment] = (byPay[o.payment] || 0) + 1; });
+  const topD = {}; done.filter(o => o.driverId).forEach(o => { topD[o.driverId] = (topD[o.driverId] || 0) + 1; });
+  const topR = {}; done.filter(o => o.restoId).forEach(o => { topR[o.restoId] = (topR[o.restoId] || 0) + 1; });
+  const tu = Store.all("topups").filter(t => t.status === "approved" && (t.doneAt || t.at) >= t0).reduce((s, t) => s + (+t.total || 0), 0);
+  const don = Store.all("donations").filter(x => x.status === "paid" && (x.paidAt || 0) >= t0).reduce((s, x) => s + (+x.amount || 0), 0);
+  const online = Store.all("drivers").filter(d => d.online && (!d.seenAt || Date.now() - d.seenAt < 30 * 60000)).length;
+  return perfHero("DASBOR LAJUGO", "Admin", perfP) +
+    `<div class="pf-grid">
+      ${pfCard("🧾", "#e8f1fb", "Order selesai", done.length, `${os.length} order masuk • ${aktif.length} masih berjalan`, null)}
+      ${pfCard("💰", "#e6f6ec", "Nilai transaksi", `<span style="color:#1F9A46">${formatRp(gmv)}</span>`, "Total dibayar pelanggan (order selesai)", null)}
+      ${pfCard("🏦", "#e6f6ec", "Pendapatan LajuGo", formatRp(plat + cut), `Komisi ${formatRp(plat)} + potongan warung ${formatRp(cut)}`, null)}
+      ${pfCard("✓", "#e6f6ec", "Rasio penyelesaian", compl == null ? "–" : Math.round(compl) + "%", `${batal.length} order batal`, compl, "#1F9A46")}
+      ${pfCard("⚡", "#e8f1fb", "Respons driver", fmtDur(resp), "Rata-rata order masuk sampai diterima", respScore(resp), "#2A7BC8")}
+      ${pfCard("🛵", "#f0ebfb", "Driver", drivers, `${online} online sekarang`, null)}
+      ${pfCard("👥", "#fdf1e3", "Pelanggan aktif", users, "Pelanggan yang memesan", null)}
+      ${pfCard("🍽️", "#fdf1e3", "Warung aktif", restos, "Warung dengan pesanan selesai", null)}
+    </div>
+    <div class="pf-sec"><b>Aktivitas order</b><span>${perfP === "hari" ? "Order selesai per jam" : "Order selesai per hari"}</span></div>
+    <div class="pf-box">${pfChart(done, perfP, t0, tripTime)}</div>
+    <div class="pf-sec"><b>Per layanan</b><span>Order selesai</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(byK).sort((a, b) => b[1] - a[1]).map(([k, n]) => [KIND_LABEL[k] || k, n]), "order")}</div>
+    <div class="pf-sec"><b>Metode pembayaran</b><span>Order selesai</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(byPay).sort((a, b) => b[1] - a[1]), "order")}</div>
+    <div class="pf-sec"><b>Driver teratas</b><span>Order selesai</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(topD).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([u, n]) => [(Store.get("drivers", u) || {}).name || userName(u), n]), "order")}</div>
+    <div class="pf-sec"><b>Warung teratas</b><span>Pesanan selesai</span></div>
+    <div class="pf-box">${pfBreak(Object.entries(topR).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => [(getResto(id) || {}).name || "Resto", n]), "pesanan")}</div>
+    <div class="pf-sec"><b>Uang masuk lainnya</b><span>${esc(label)}</span></div>
+    <div class="pf-box"><div class="pf-mini"><div><b style="font-size:15px">${formatRp(tu)}</b><span>Top up saldo</span></div><div><b style="font-size:15px">${formatRp(don)}</b><span>Donasi</span></div><div><b style="color:#D93A2B">${batal.length}</b><span>Order batal</span></div></div>
+      <div class="pf-note">Top up dan donasi bukan pendapatan LajuGo: top up adalah saldo pengguna/driver, donasi disalurkan sesuai program.</div></div>
+    <div class="pf-sec"><b>Rincian lain</b><span></span></div>`;
+}
 // ---------- Admin: aktivitas driver & restoran per periode ----------
 let actPeriod = "hari", actView = "driver";
 function periodStart(p) {
@@ -3407,7 +3611,7 @@ const NAVIC = {
   warung: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 5 4.5h14L20.5 9"/><path d="M3.5 9a2.8 2.8 0 0 0 5.7 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.7 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-4.5h4V20"/></svg>`
 };
 const MODE_TABS = {
-  driver: [["order", NAVIC.order, "Beranda"], ["area", NAVIC.area, "Area ramai"], ["riwayat", NAVIC.riwayat, "Riwayat"], ["dompet", NAVIC.dompet, "Dompet"], ["profil", NAVIC.profil, "Akun"]],
+  driver: [["order", NAVIC.order, "Beranda"], ["area", NAVIC.area, "Area ramai"], ["riwayat", NAVIC.riwayat, "Performa"], ["dompet", NAVIC.dompet, "Dompet"], ["profil", NAVIC.profil, "Akun"]],
   food: [["pesanan", NAVIC.pesanan, "Pesanan"], ["menu", NAVIC.menu, "Menu"], ["laporan", NAVIC.laporan, "Laporan"], ["saldo", NAVIC.dompet, "Saldo"], ["warung", NAVIC.warung, "Warung"]]
 };
 function renderModeNav(show) {
@@ -4651,7 +4855,7 @@ function renderDriver() {
   } else if (drvTab === "riwayat") {
     const hist = Store.all("orders").filter(o => o.driverId === me && ["lunas", "cancelled", "bermasalah"].includes(o.status)).sort((a, b) => tripTime(b) - tripTime(a)).slice(0, 60);
     const done = hist.filter(o => o.status === "lunas");
-    h += `<div class="page-title">Riwayat order</div><div class="stat-grid"><div class="stat"><div class="s-label">Total trip</div><div class="s-val">${done.length}</div></div><div class="stat"><div class="s-label">Total pendapatan</div><div class="s-val">${formatRp(done.reduce((x, o) => x + (o.driverShare || 0), 0))}</div></div></div>` +
+    h += driverPerfHTML(me) + `<div class="pf-sec"><b>Riwayat order</b><span>60 terakhir</span></div><div class="stat-grid"><div class="stat"><div class="s-label">Total trip</div><div class="s-val">${done.length}</div></div><div class="stat"><div class="s-label">Total pendapatan</div><div class="s-val">${formatRp(done.reduce((x, o) => x + (o.driverShare || 0), 0))}</div></div></div>` +
       (hist.map(o => `<div class="hist-card"><div class="hc-ico">${KIND_ICON[o.kind] || "🛵"}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(o.itemName || KIND_LABEL[o.kind])}</div><div class="item-sub">${new Date(tripTime(o)).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} • ${esc(o.payment)}${o.rating ? " • " + "★".repeat(o.rating) : ""}</div></div><div class="hc-amt ${o.status === "lunas" ? "" : "muted"}">${o.status === "lunas" ? "+" + formatRp(o.driverShare || 0) : o.status === "cancelled" ? "Batal" : "Kendala"}</div></div>`).join("") || `<div class="empty-state"><div class="big">🧾</div>Belum ada order selesai.</div>`);
   } else if (drvTab === "area") {
     const hot = Store.get("settings", "hot") || {}, cells = hot.cells || [];
@@ -4693,6 +4897,7 @@ function renderDriver() {
   if (drvTab === "dompet") renderWallet($("drv-wallet"), "drv");
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   el.querySelectorAll("[data-dt]").forEach(b => b.addEventListener("click", () => { drvTab = b.dataset.dt; renderDriver(); }));
+  bindPerf(el, renderDriver);
   el.querySelectorAll("[data-qpop]").forEach(b => b.addEventListener("click", () => { const o = getOrderById(b.dataset.qpop); if (o) openQrisPop(o); }));
   on("dh-grab", () => { DH.min = !DH.min; const s = $("dh-sheet"); if (s) s.classList.toggle("min", DH.min); });
   on("dh-center", () => { const p = myDriverPos(); if (p && DH.map) DH.map.setView([p.lat, p.lng], 16); else showToast("GPS belum aktif"); });
@@ -4804,6 +5009,7 @@ function renderAdmin() {
   const wallets = Store.all("wallets"), floatCust = wallets.reduce((s, w) => s + (+w.cust || 0), 0), drvSum = wallets.reduce((s, w) => s + (+w.drv || 0), 0), depSum = wallets.reduce((s, w) => s + (+w.dep || 0), 0);
   let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["bonus", "Bonus & Ulasan"], ["info", "Info"], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["aktivitas", "Aktivitas"], ["promo", "Slide & Donasi"], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
   if (admTab === "ringkas") {
+    h += adminPerfHTML();
     const todayO = orders.filter(o => o.createdAt >= day0.getTime()), lunas = orders.filter(o => o.status === "lunas");
     const net = lunas.reduce((s, o) => s + (o.platformNet || 0), 0);
     const gmv = todayO.filter(o => o.status === "lunas").reduce((s, o) => s + orderTotal(o), 0);
@@ -4973,6 +5179,7 @@ function renderAdmin() {
   bindZoom(el);
   el.querySelectorAll("[data-at]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.at; renderAdmin(); }));
   if (admTab === "promo") bindPromoAdmin(el);
+  bindPerf(el, renderAdmin);
   el.querySelectorAll("[data-actp]").forEach(b => b.addEventListener("click", () => { actPeriod = b.dataset.actp; renderAdmin(); }));
   el.querySelectorAll("[data-actv]").forEach(b => b.addEventListener("click", () => { actView = b.dataset.actv; renderAdmin(); }));
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
@@ -5418,6 +5625,7 @@ function renderFood() {
   } else if (foodTab === "saldo") {
     h += `<div id="food-wallet"></div>`;
   } else if (foodTab === "laporan") {
+    h += foodPerfHTML(r) + `<div class="pf-sec"><b>Laporan detail</b><span></span></div>`;
     const now0 = new Date(); now0.setHours(0, 0, 0, 0);
     const sold = all.filter(o => ["picked", "completed", "lunas", "menunggu_verifikasi"].includes(o.status));
     const days = [...Array(repDays)].map((_, i) => { const d0 = now0.getTime() - (repDays - 1 - i) * 864e5, os = sold.filter(o => o.createdAt >= d0 && o.createdAt < d0 + 864e5); return { d0, n: os.length, rp: os.reduce((x, o) => x + (o.food || 0), 0) }; });
@@ -5451,6 +5659,7 @@ function renderFood() {
   }
   el.innerHTML = h; renderModeNav(true);
   if ($("food-wallet")) renderWallet($("food-wallet"), "cust");
+  bindPerf(el, renderFood);
   el.querySelectorAll("[data-gosaldo]").forEach(b => b.addEventListener("click", () => { foodTab = "saldo"; renderFood(); window.scrollTo(0, 0); }));
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   const upd = async (data, msg) => { const res = await guard(Store.upd("restos", r.id, data)); if (res !== "__err" && msg) showToast(msg); afterLocalWrite(); };
