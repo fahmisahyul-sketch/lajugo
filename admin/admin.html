@@ -816,6 +816,31 @@ body{
 .dh-center{position:fixed;right:12px;top:calc(118px + env(safe-area-inset-top));z-index:31;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.25);font-size:20px;display:none}
 .drv-mapmode .dh-center{display:block}
 .order-pin{background:#1F9A46;color:#fff;border:3px solid #fff;border-radius:16px;padding:3px 8px;font:800 12px var(--font-display);box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap;transform:translate(-50%,-100%);display:inline-block}
+/* Donasi */
+.don-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.don-scroll::-webkit-scrollbar{display:none}
+.don-card{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:#fff;border:1px solid var(--line,#e3e9ec);border-radius:18px;overflow:hidden;text-align:left;padding:0;box-shadow:var(--shadow-sm)}
+.don-card img,.don-hero{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dfeee5}
+.don-card .dc-body{padding:10px 12px 12px}
+.don-card .dc-title{font-weight:700;font-size:14px;color:#1b2a36;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.don-bar{height:7px;border-radius:7px;background:#e4ece8;overflow:hidden;margin:6px 0 4px}
+.don-bar i{display:block;height:100%;background:linear-gradient(90deg,#1F9A46,#38C172);border-radius:7px}
+.don-meta{font-size:12px;color:#5b6b78}
+.don-meta b{color:#1F9A46}
+.don-hero{border-radius:16px;margin-bottom:12px}
+.amt-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}
+.amt-chips button{border:1.5px solid var(--line,#dfe6ea);background:#fff;border-radius:12px;padding:10px 4px;font-weight:700;font-size:13px;color:#1b2a36}
+.amt-chips button.on{border-color:#1F9A46;background:#eaf7ef;color:#1F9A46}
+.slide-adm{display:flex;gap:10px;align-items:center}
+.slide-adm img{width:110px;aspect-ratio:1080/577;object-fit:cover;border-radius:10px;flex:none;background:#dfeee5}
+/* Popup QRIS driver */
+#qris-pop{position:fixed;inset:0;z-index:955;display:none;background:#fff;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}
+#qris-pop.show{display:flex}
+#qris-pop .qp-title{font-size:20px;font-weight:800;color:#1b2a36;margin-bottom:4px}
+#qris-pop img{width:100%;max-width:340px;border-radius:14px;margin:10px auto}
+#qris-pop .qp-amt{font-size:34px;font-weight:800;color:#124D7A;line-height:1.1}
+#qris-pop .qp-ok{font-size:64px;color:#1F9A46}
+#qris-pop .ghost-btn{max-width:340px;margin-top:12px}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -1765,7 +1790,7 @@ else {
       <button class="svc-card svc-makan" data-open="makan"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-1.6 1.6-1.6 1.6-3.2M12 8.5c0-1.6 1.6-1.6 1.6-3.2M16 8.5c0-1.6 1.6-1.6 1.6-3.2"/></svg></span><div class="svc-name">Makan</div><div class="svc-sub">Pesan antar</div></button>
     </div>
     <div class="soon-row">
-      <div class="more-svc"><button class="ms-btn" data-open="car"><span class="ms-ico ms-car"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13 5.6 8.1A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.8 1.1l2.1 4.9v4h-1.8"/><path d="M3.5 13v4h1.8"/><path d="M3.5 13h17"/><circle cx="7.6" cy="17" r="1.8"/><circle cx="16.4" cy="17" r="1.8"/><path d="M9.4 17h5.2"/></svg></span><b>Car</b><small>Mobil</small></button><button class="ms-btn" data-open="box"><span class="ms-ico ms-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5V6.5h11v9"/><path d="M13.5 9.5h4l3 3.2v2.8h-1.3"/><circle cx="6.3" cy="16.6" r="1.8"/><circle cx="16.6" cy="16.6" r="1.8"/><path d="M8.1 16.6h6.7"/><path d="M2.5 15.5h2"/></svg></span><b>Box</b><small>Pickup</small></button><button class="ms-btn" data-open="mart"><span class="ms-ico ms-mart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.1 9.8a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.6" cy="19.3" r="1.3"/><circle cx="17" cy="19.3" r="1.3"/></svg></span><b>Mart</b><small>Titip belanja</small></button><button class="ms-btn" data-open="pulsa"><span class="ms-ico ms-pulsa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12.8 6.8 10.6 11h2.8l-2.2 4.2"/></svg></span><b>Pulsa</b><small>& token PLN</small></button></div>
+      <div class="more-svc"><button class="ms-btn" data-open="car"><span class="ms-ico ms-car"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13 5.6 8.1A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.8 1.1l2.1 4.9v4h-1.8"/><path d="M3.5 13v4h1.8"/><path d="M3.5 13h17"/><circle cx="7.6" cy="17" r="1.8"/><circle cx="16.4" cy="17" r="1.8"/><path d="M9.4 17h5.2"/></svg></span><b>Car</b><small>Mobil</small></button><button class="ms-btn" data-open="box"><span class="ms-ico ms-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5V6.5h11v9"/><path d="M13.5 9.5h4l3 3.2v2.8h-1.3"/><circle cx="6.3" cy="16.6" r="1.8"/><circle cx="16.6" cy="16.6" r="1.8"/><path d="M8.1 16.6h6.7"/><path d="M2.5 15.5h2"/></svg></span><b>Box</b><small>Pickup</small></button><button class="ms-btn" data-open="mart"><span class="ms-ico ms-mart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.1 9.8a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.6" cy="19.3" r="1.3"/><circle cx="17" cy="19.3" r="1.3"/></svg></span><b>Mart</b><small>Titip belanja</small></button><button class="ms-btn" data-open="pulsa"><span class="ms-ico ms-pulsa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12.8 6.8 10.6 11h2.8l-2.2 4.2"/></svg></span><b>Pulsa</b><small>& token PLN</small></button><button class="ms-btn" type="button" data-donasi><span class="ms-ico" style="background:#1F9A46"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></span>Donasi</button></div>
       <span class="soon-chip">Segera hadir: Travel antarkota</span>
     </div>
   </div>
@@ -1786,9 +1811,9 @@ else {
     </div>
   </div>
 
-  <div class="section-block" id="recent-block">
-    <div class="section-title">Tujuan terakhir</div>
-    <div class="frequent-scroll" id="recent-scroll"></div>
+  <div class="section-block hidden" id="donasi-block">
+    <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">💚 Donasi <button class="link-btn" type="button" id="donasi-all" style="font-size:13px;font-weight:700;color:#1F9A46;background:none;border:0">Lihat semua</button></div>
+    <div class="don-scroll" id="donasi-scroll"></div>
   </div>
 
   <div class="section-block">
@@ -2897,6 +2922,172 @@ async function showIncoming(cfg) {
   }
   if (INC.id === cfg.id) setTimeout(fitAll, 50);
 }
+// ---------- Slide promo (diatur admin) ----------
+let slideTimer = null;
+function slideList() { return Store.all("slides").filter(s => !s.deleted && s.active !== false && safeImg(s.img)).sort((a, b) => (a.order || 0) - (b.order || 0)); }
+function renderSlides() {
+  const box = $("promo-slider"); if (!box) return;
+  const sl = slideList();
+  const html = sl.length ? sl.map(s => `<img src="${safeImg(s.img)}" alt="${esc(s.title || "Promo LajuGo")}" data-slide="${esc(s.id)}" decoding="async">`).join("")
+    : `<img src="promo-1.jpg" alt="Beli makan, beli barang — sekarang lebih cepat dengan LajuGo" decoding="async">`;
+  if (setHTML(box, html)) box.querySelectorAll("[data-slide]").forEach(im => im.addEventListener("click", () => {
+    const s = Store.get("slides", im.dataset.slide) || {}, ln = String(s.link || "");
+    if (ln === "donasi") openDonasi(); else if (ln.startsWith("donasi:")) openDonasi(ln.slice(7));
+    else if (["ride", "antar", "makan", "car", "box", "mart", "pulsa"].includes(ln)) openService(ln);
+  }));
+  clearInterval(slideTimer);
+  if (sl.length > 1) slideTimer = setInterval(() => {
+    if (!box.isConnected || !$("screen-home").classList.contains("active")) return;
+    const w = box.clientWidth + 10, i = Math.round(box.scrollLeft / w), n = box.children.length;
+    box.scrollTo({ left: ((i + 1) % n) * w, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  }, 4500);
+}
+// ---------- Donasi ----------
+function donasiList() { return Store.all("donasi").filter(d => !d.deleted && d.active !== false).sort((a, b) => (b.at || 0) - (a.at || 0)); }
+const donPct = d => d.target > 0 ? Math.min(100, Math.round((+d.collected || 0) / d.target * 100)) : 0;
+function donCardHTML(d) {
+  return `<button class="don-card" type="button" data-don="${esc(d.id)}">${safeImg(d.img) ? `<img src="${safeImg(d.img)}" alt="">` : `<div class="don-hero" style="margin:0;border-radius:0"></div>`}<div class="dc-body"><div class="dc-title">${esc(d.title)}</div>
+    ${d.target > 0 ? `<div class="don-bar"><i style="width:${donPct(d)}%"></i></div>` : ""}<div class="don-meta">Terkumpul <b>${formatRp(d.collected || 0)}</b>${d.target > 0 ? " dari " + formatRp(d.target) : ""}</div></div></button>`;
+}
+function bindDonCards(box) { box.querySelectorAll("[data-don]").forEach(b => b.addEventListener("click", () => openDonasi(b.dataset.don))); }
+function openDonasi(id) {
+  startView(viewDonasiList);
+  if (id && Store.get("donasi", id)) pushView(() => viewDonasi(id));
+}
+function myDonations() { return Store.all("donations").filter(x => x.uid === Store.me).sort((a, b) => b.at - a.at); }
+function viewDonasiList() {
+  $("order-title").textContent = "Donasi";
+  const ds = donasiList(), mine = myDonations().filter(x => x.status === "paid").slice(0, 10);
+  $("order-body").innerHTML = `<div style="padding:16px"><div class="gps-note" style="text-align:left;margin:0 0 12px">Salurkan donasi lewat LajuGo. Bayar dengan QRIS (DANA, GoPay, OVO, ShopeePay, m-banking) — tercatat otomatis.</div>
+    <div style="display:flex;flex-direction:column;gap:12px">${ds.map(d => donCardHTML(d).replace('class="don-card"', 'class="don-card" style="flex:none;max-width:none;width:100%"')).join("") || `<div class="empty-state"><div class="big">💚</div>Belum ada program donasi.</div>`}</div>
+    ${mine.length ? `<div class="eyebrow" style="margin-top:18px">Donasi saya</div>` + mine.map(x => { const d = Store.get("donasi", x.cid) || {}; return `<div class="hist-card"><div class="hc-ico">💚</div><div style="flex:1;min-width:0"><div class="item-title">${esc(d.title || "Donasi")}</div><div class="item-sub">${new Date(x.paidAt || x.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div></div><div class="hc-amt">${formatRp(x.amount)}</div></div>`; }).join("") : ""}</div>`;
+  $("order-body").querySelectorAll("[data-don]").forEach(b => b.addEventListener("click", () => pushView(() => viewDonasi(b.dataset.don))));
+}
+let donAmt = 25000, donAnon = false, donViewId = null;
+function donLive(cid) { return myDonations().find(x => x.cid === cid && x.status === "pending" && Date.now() - x.at < 30 * 60000 && !tuHidden.has(x.id)) || null; }
+function viewDonasi(id) {
+  const d = Store.get("donasi", id); if (!d) { viewDonasiList(); return; }
+  donViewId = id;
+  $("order-title").textContent = "Donasi";
+  const live = donLive(id), set = Store.get("settings", "app") || {}, q = safeImg(set.qris);
+  const justPaid = myDonations().find(x => x.cid === id && x.status === "paid" && Date.now() - (x.paidAt || 0) < 3 * 60000 && !tuHidden.has(x.id));
+  let h = `<div style="padding:16px">${safeImg(d.img) ? `<img class="don-hero" src="${safeImg(d.img)}" alt="">` : ""}
+    <div class="page-title" style="margin-bottom:6px">${esc(d.title)}</div>
+    ${d.target > 0 ? `<div class="don-bar"><i style="width:${donPct(d)}%"></i></div>` : ""}
+    <div class="don-meta" style="margin-bottom:12px">Terkumpul <b>${formatRp(d.collected || 0)}</b>${d.target > 0 ? " dari target " + formatRp(d.target) : ""} • ${+d.donors || 0} donatur</div>
+    ${d.desc ? `<div class="item-sub" style="white-space:pre-line;margin-bottom:14px;color:#33434f;font-size:14px;line-height:1.55">${esc(d.desc)}</div>` : ""}`;
+  if (justPaid) {
+    h += `<div class="done-badge"><div class="done-icon">✓</div><div class="done-title">Terima kasih! Donasi ${formatRp(justPaid.amount)} diterima</div><div class="done-sub">Semoga menjadi amal kebaikan.</div></div><button class="ghost-btn" id="don-again" type="button">Donasi lagi</button>`;
+  } else if (live) {
+    h += `<div class="receipt-box" style="text-align:center">${q ? `<img src="${q}" alt="QRIS LajuGo" style="width:100%;max-width:240px;border-radius:12px">` : `<div class="empty-state" style="padding:16px">QRIS belum diatur admin</div>`}
+      <div class="eta-label" style="margin-top:8px">Bayar tepat (termasuk kode unik)</div><div class="eta-value">${formatRp(live.total)}</div>
+      ${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="gps-note" style="margin:4px 0 0">Scan QRIS dengan DANA, GoPay, OVO, ShopeePay, atau m-banking lalu bayar <b>persis ${formatRp(live.total)}</b>. Donasi tercatat otomatis.</div></div>
+      <button class="ghost-btn" id="don-close" type="button">Tutup</button>`;
+  } else {
+    h += `<div class="eyebrow">Pilih nominal donasi</div>
+      <div class="amt-chips">${[10000, 25000, 50000, 100000].map(v => `<button type="button" data-amt="${v}" class="${donAmt === v ? "on" : ""}">${v / 1000}rb</button>`).join("")}</div>
+      <input class="field" id="don-amt" inputmode="numeric" placeholder="atau nominal lain, mis. 15000" value="${[10000, 25000, 50000, 100000].includes(donAmt) ? "" : donAmt || ""}">
+      <label class="chk-line"><input type="checkbox" id="don-anon" ${donAnon ? "checked" : ""}> Sembunyikan nama saya (Hamba Allah)</label>
+      <button class="primary-btn" id="don-go" type="button">💚 Donasi via QRIS</button>`;
+  }
+  $("order-body").innerHTML = h + `</div>`;
+  const b = $("order-body");
+  b.querySelectorAll("[data-amt]").forEach(x => x.addEventListener("click", () => { donAmt = +x.dataset.amt; viewDonasi(id); }));
+  const inp = $("don-amt"); if (inp) inp.addEventListener("input", () => { const v = parseInt(inp.value.replace(/\D/g, ""), 10) || 0; if (v) { donAmt = v; b.querySelectorAll("[data-amt]").forEach(x => x.classList.remove("on")); } });
+  const an = $("don-anon"); if (an) an.addEventListener("change", () => { donAnon = an.checked; });
+  if ($("don-close")) $("don-close").addEventListener("click", () => { const l = donLive(id); if (l) tuHidden.add(l.id); viewDonasi(id); });
+  if ($("don-again")) $("don-again").addEventListener("click", () => { if (justPaid) tuHidden.add(justPaid.id); viewDonasi(id); });
+  if ($("don-go")) $("don-go").addEventListener("click", async () => {
+    const amount = Math.round(donAmt || 0);
+    if (amount < 1000) { showToast("Minimal donasi Rp 1.000"); return; }
+    if (amount > 10000000) { showToast("Maksimal Rp 10.000.000 per donasi"); return; }
+    $("don-go").disabled = true;
+    const kode = 1 + Math.floor(Math.random() * 99), prof = getProfile();
+    const r = await guard(Store.set("donations", uid("dn"), { uid: Store.me, cid: id, amount, kode, total: amount + kode, name: donAnon ? "Hamba Allah" : (prof.name || "Donatur"), status: "pending", at: Date.now() }));
+    if (r === "__err") { $("don-go").disabled = false; return; }
+    afterLocalWrite(); viewDonasi(id);
+  });
+}
+// Halaman donasi ikut berubah saat pembayaran terdeteksi
+function refreshDonasiView() {
+  if (!$("screen-order").classList.contains("active") || !donViewId || !orderStack.length) return;
+  if ($("order-title").textContent !== "Donasi" || !$("order-body").querySelector(".don-hero, .page-title")) return;
+  const ae = document.activeElement; if (ae && ae.tagName === "INPUT" && $("order-body").contains(ae)) return;
+  const k = JSON.stringify(myDonations().filter(x => x.cid === donViewId).map(x => x.id + x.status));
+  if (refreshDonasiView.k !== k) { refreshDonasiView.k = k; viewDonasi(donViewId); }
+}
+// ---------- Admin: slide promo & program donasi ----------
+let donEdit = null, slideImgDraft = "", donImgDraft = "";
+function promoAdminHTML() {
+  const sl = Store.all("slides").filter(s => !s.deleted).sort((a, b) => (a.order || 0) - (b.order || 0)), dl = Store.all("donasi").filter(d => !d.deleted).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const linkOpts = cur => [["", "Tanpa tautan"], ["donasi", "Daftar donasi"], ...dl.map(d => ["donasi:" + d.id, "Donasi: " + d.title.slice(0, 30)]), ["makan", "Layanan Makan"], ["ride", "Layanan Ride"], ["mart", "Layanan Mart"], ["pulsa", "Pulsa & Token"]].map(([v, l]) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("");
+  const de = donEdit && donEdit !== "new" ? Store.get("donasi", donEdit) || {} : {};
+  const dons = Store.all("donations").filter(x => x.status === "paid").sort((a, b) => (b.paidAt || 0) - (a.paidAt || 0)).slice(0, 30);
+  return `<div class="page-title">Slide di atas saldo</div>
+    <div class="gps-note" style="text-align:left;margin:-6px 0 10px">Gambar lebar (perbandingan ±2:1, mis. 1080×577). Slide bergeser otomatis di beranda pengguna. Kalau kosong, banner bawaan LajuGo yang tampil.</div>
+    ${sl.map((s, i) => `<div class="card-block"><div class="slide-adm"><img src="${safeImg(s.img)}" alt=""><div style="flex:1;min-width:0"><div class="item-title">${esc(s.title || "Slide " + (i + 1))}</div><div class="item-sub">${s.active === false ? "⚪ disembunyikan" : "🟢 tampil"}</div>
+      <select class="field" data-slink="${esc(s.id)}" style="margin:6px 0 0;padding:8px">${linkOpts(s.link || "")}</select></div></div>
+      <div class="row-btns" style="margin-top:8px"><button class="small-btn" data-sup="${esc(s.id)}" ${i === 0 ? "disabled" : ""}>↑</button><button class="small-btn" data-sdown="${esc(s.id)}" ${i === sl.length - 1 ? "disabled" : ""}>↓</button><button class="small-btn" data-shide="${esc(s.id)}">${s.active === false ? "Tampilkan" : "Sembunyikan"}</button><button class="small-btn" data-sdel="${esc(s.id)}" style="color:#D93A2B">Hapus</button></div></div>`).join("") || `<div class="empty-state">Belum ada slide.</div>`}
+    <div class="card-block"><div class="item-title" style="margin-bottom:6px">➕ Tambah slide</div>
+      <input type="file" id="sl-file" accept="image/*" style="display:none"><button class="ghost-btn" id="sl-pick" type="button" style="margin-top:0">${slideImgDraft ? "✓ Gambar dipilih — ganti" : "📷 Pilih gambar"}</button>
+      ${slideImgDraft ? `<img src="${slideImgDraft}" alt="" style="width:100%;border-radius:12px;margin:8px 0">` : ""}
+      <input class="field" id="sl-title" placeholder="Judul (untuk pembaca layar), mis. Promo Makan" maxlength="60">
+      <select class="field" id="sl-link">${linkOpts("")}</select>
+      <button class="primary-btn" id="sl-save" type="button">Simpan slide</button></div>
+
+    <div class="page-title" style="margin-top:22px">Program donasi</div>
+    ${dl.map(d => `<div class="card-block"><div class="slide-adm"><img src="${safeImg(d.img)}" alt="" style="aspect-ratio:16/9"><div style="flex:1;min-width:0"><div class="item-title">${esc(d.title)}</div>
+      <div class="item-sub">${formatRp(d.collected || 0)}${d.target > 0 ? " / " + formatRp(d.target) + " (" + donPct(d) + "%)" : ""} • ${+d.donors || 0} donatur • ${d.active === false ? "⚪ ditutup" : "🟢 aktif"}</div></div></div>
+      <div class="row-btns" style="margin-top:8px"><button class="small-btn" data-dedit="${esc(d.id)}">Ubah</button><button class="small-btn" data-dhide="${esc(d.id)}">${d.active === false ? "Buka lagi" : "Tutup"}</button><button class="small-btn" data-ddel="${esc(d.id)}" style="color:#D93A2B">Hapus</button></div></div>`).join("") || `<div class="empty-state">Belum ada program donasi.</div>`}
+    ${donEdit ? `<div class="card-block"><div class="item-title" style="margin-bottom:6px">${donEdit === "new" ? "➕ Program donasi baru" : "✏️ Ubah program"}</div>
+      <input class="field" id="dn-title" placeholder="Judul, mis. Bantu Masjid Al-Ikhlas Barru" maxlength="80" value="${esc(de.title || "")}">
+      <textarea class="field" id="dn-desc" rows="5" placeholder="Cerita / keterangan program" maxlength="2000">${esc(de.desc || "")}</textarea>
+      <input class="field" id="dn-target" inputmode="numeric" placeholder="Target dana (kosongkan kalau tanpa target)" value="${de.target || ""}">
+      <input type="file" id="dn-file" accept="image/*" style="display:none"><button class="ghost-btn" id="dn-pick" type="button" style="margin-top:0">${donImgDraft || safeImg(de.img) ? "✓ Gambar ada — ganti" : "📷 Pilih gambar"}</button>
+      ${donImgDraft || safeImg(de.img) ? `<img src="${donImgDraft || safeImg(de.img)}" alt="" style="width:100%;border-radius:12px;margin:8px 0">` : ""}
+      <div class="row-btns"><button class="ghost-btn" id="dn-cancel" type="button" style="margin:0">Batal</button><button class="primary-btn" id="dn-save" type="button" style="margin:0">Simpan program</button></div></div>`
+      : `<button class="primary-btn" id="dn-new" type="button">➕ Buat program donasi</button>`}
+    <div class="eyebrow" style="margin-top:18px">Donasi masuk terbaru</div>
+    ${dons.map(x => { const d = Store.get("donasi", x.cid) || {}; return `<div class="hist-card"><div class="hc-ico">💚</div><div style="flex:1;min-width:0"><div class="item-title">${esc(x.name || "Donatur")}</div><div class="item-sub">${esc(d.title || "-")} • ${new Date(x.paidAt || x.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div></div><div class="hc-amt">${formatRp(x.amount)}</div></div>`; }).join("") || `<div class="empty-state">Belum ada donasi masuk.</div>`}`;
+}
+function bindPromoAdmin(el) {
+  const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
+  const all = (sel, fn) => el.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => fn(b)));
+  const done = () => { afterLocalWrite(); renderAdmin(); };
+  const pickImg = async (fileId, w, cb) => {
+    const f = $(fileId); f.onchange = async () => { const file = f.files[0]; if (!file) return; try { let d = await shrink(file, w, 0.78); if (d.length > 280000) d = await shrink(file, Math.round(w * 0.75), 0.7); cb(d); renderAdmin(); } catch (e) { showToast("Gambar tidak bisa dibaca"); } }; f.click();
+  };
+  on("sl-pick", () => pickImg("sl-file", 1080, d => { slideImgDraft = d; }));
+  on("sl-save", async () => {
+    if (!slideImgDraft) { showToast("Pilih gambar slide dulu"); return; }
+    const sl = Store.all("slides"), order = sl.reduce((m, s) => Math.max(m, s.order || 0), 0) + 1;
+    const r = await guard(Store.set("slides", uid("sl"), { img: slideImgDraft, title: ($("sl-title").value || "").trim().slice(0, 60), link: $("sl-link").value, order, active: true, at: Date.now() }));
+    if (r !== "__err") { slideImgDraft = ""; showToast("Slide ditambahkan"); } done();
+  });
+  el.querySelectorAll("[data-slink]").forEach(s => s.addEventListener("change", async () => { await guard(Store.upd("slides", s.dataset.slink, { link: s.value })); showToast("Tautan slide disimpan"); afterLocalWrite(); }));
+  const move = async (id, dir) => {
+    const sl = Store.all("slides").filter(s => !s.deleted).sort((a, b) => (a.order || 0) - (b.order || 0)), i = sl.findIndex(s => s.id === id), j = i + dir;
+    if (i < 0 || j < 0 || j >= sl.length) return;
+    await guard(Store.batch(sl.map((s, k) => ({ op: "upd", col: "slides", id: s.id, data: { order: k === i ? j : k === j ? i : k } })))); done();
+  };
+  all("[data-sup]", b => move(b.dataset.sup, -1)); all("[data-sdown]", b => move(b.dataset.sdown, 1));
+  all("[data-shide]", async b => { const s = Store.get("slides", b.dataset.shide) || {}; await guard(Store.upd("slides", s.id, { active: s.active === false })); done(); });
+  all("[data-sdel]", async b => { if (!(await askConfirm("Hapus slide ini?", "Slide hilang dari beranda pengguna.", "Hapus"))) return; await guard(Store.upd("slides", b.dataset.sdel, { deleted: true, active: false })); done(); });
+  on("dn-new", () => { donEdit = "new"; donImgDraft = ""; renderAdmin(); });
+  on("dn-cancel", () => { donEdit = null; donImgDraft = ""; renderAdmin(); });
+  on("dn-pick", () => pickImg("dn-file", 960, d => { donImgDraft = d; }));
+  all("[data-dedit]", b => { donEdit = b.dataset.dedit; donImgDraft = ""; renderAdmin(); window.scrollTo(0, document.body.scrollHeight); });
+  all("[data-dhide]", async b => { const d = Store.get("donasi", b.dataset.dhide) || {}; await guard(Store.upd("donasi", d.id, { active: d.active === false })); done(); });
+  all("[data-ddel]", async b => { const d = Store.get("donasi", b.dataset.ddel) || {}; if (!(await askConfirm("Hapus program \"" + (d.title || "") + "\"?", "Catatan donasi yang sudah masuk tetap tersimpan.", "Hapus"))) return; await guard(Store.upd("donasi", d.id, { deleted: true, active: false })); done(); });
+  on("dn-save", async () => {
+    const title = $("dn-title").value.trim(), desc = $("dn-desc").value.trim(), target = parseInt($("dn-target").value.replace(/\D/g, ""), 10) || 0;
+    if (title.length < 4) { showToast("Isi judul program"); return; }
+    const old = donEdit !== "new" ? Store.get("donasi", donEdit) || {} : null;
+    const data = { title: title.slice(0, 80), desc: desc.slice(0, 2000), target, img: donImgDraft || (old && safeImg(old.img)) || "", active: old ? old.active !== false : true };
+    const r = old ? await guard(Store.upd("donasi", donEdit, data)) : await guard(Store.set("donasi", uid("dz"), { ...data, collected: 0, donors: 0, at: Date.now() }));
+    if (r !== "__err") { donEdit = null; donImgDraft = ""; showToast("Program donasi disimpan"); } done();
+  });
+}
 // ---------- Admin: aktivitas driver & restoran per periode ----------
 let actPeriod = "hari", actView = "driver";
 function periodStart(p) {
@@ -2959,6 +3150,40 @@ function askConfirm(title, sub, yes) {
   });
 }
 
+// ---------- Tombol kembali bawaan HP: tutup lapisan teratas / mundur satu layar, tidak langsung keluar ----------
+function hwBack() {
+  const vis = id => { const e = $(id); return !!(e && e.classList.contains("show")); };
+  if (vis("inc-ov")) { const s = $("inc-ov").querySelector(".inc-skip"); if (s) s.click(); else incClose(); return true; }
+  if (vis("alarm-ov")) { stopAlarm(); return true; }
+  if (vis("qris-pop")) { closeQrisPop(); return true; }
+  if (vis("zoom-modal")) { $("zoom-modal").classList.remove("show"); return true; }
+  if (vis("chat-modal")) { $("chat-close").click(); return true; }
+  if (vis("confirm-modal")) { $("confirm-no").click(); return true; }
+  if (vis("cancel-modal")) { $("cancel-modal").classList.remove("show"); return true; }
+  if (vis("profile-modal")) return true;
+  if (typeof NAV !== "undefined" && NAV.open) { closeNav(); return true; }
+  const mf = document.querySelector(".map-box.full .mf-x"); if (mf) { mf.click(); return true; }
+  const act = document.querySelector(".screen.active"); if (!act) return false;
+  if (APP_MODE === "user") {
+    if (act.id === "screen-home") return false;
+    if (act.id === "screen-order") { $("order-back").click(); return true; }
+    const bb = act.querySelector(".back-btn, [data-back]"); if (bb) { bb.click(); return true; }
+    goTab("home"); return true;
+  }
+  if (APP_MODE === "driver" && drvTab !== "order") { drvTab = "order"; renderDriver(); return true; }
+  if (APP_MODE === "food" && foodTab !== "pesanan") { foodTab = "pesanan"; renderFood(); return true; }
+  if (APP_MODE === "admin" && admTab !== "ringkas") { admTab = "ringkas"; renderAdmin(); return true; }
+  return false;
+}
+let backGuard = false;
+function armBack() { if (!backGuard) { try { history.pushState({ lajugo: 1 }, ""); backGuard = true; } catch (e) {} } }
+addEventListener("popstate", () => {
+  backGuard = false;
+  if (hwBack()) armBack();
+  else history.back();   // di beranda: keluar seperti biasa
+});
+// Chrome hanya menghormati entri riwayat yang dibuat setelah pengguna menyentuh layar
+document.addEventListener("pointerdown", armBack, { capture: true, passive: true });
 // Tumpukan tampilan di layar pemesanan (supaya tombol kembali bekerja bertingkat)
 let orderStack = [];
 function pushView(fn) { orderStack.push(fn); showScreen("screen-order"); fn(); }
@@ -3022,12 +3247,14 @@ function renderHome() {
     $("active-banners").querySelectorAll("[data-track]").forEach(b => b.addEventListener("click", () => startTracking(b.dataset.track)));
   $("bell-dot").classList.toggle("hidden", !act.length);
 
-  const seen = new Set(), rec = [];
-  myOrders().filter(o => o.kind !== "makan" && o.status !== "cancelled" && o.dropoff).forEach(o => {
-    const k = o.dropoff.name; if (!seen.has(k) && rec.length < 5) { seen.add(k); rec.push(o); }
-  });
-  $("recent-block").classList.toggle("hidden", !rec.length);
-  if (setHTML($("recent-scroll"), rec.map((o, i) => `<div class="freq-card" data-rec="${i}"><div class="freq-icon">📍</div><div class="freq-title">${esc(shortName(o.dropoff.name))}</div><div class="freq-sub">${KIND_LABEL[o.kind]}</div></div>`).join("")))
+  renderSlides();
+  const dons = donasiList();
+  $("donasi-block").classList.toggle("hidden", !dons.length);
+  if (setHTML($("donasi-scroll"), dons.map(donCardHTML).join(""))) bindDonCards($("donasi-scroll"));
+  const rec = [];
+  if (false) {
+  }
+  if (false && setHTML($("recent-scroll"), rec.map((o, i) => `<div class="freq-card" data-rec="${i}"><div class="freq-icon">📍</div><div class="freq-title">${esc(shortName(o.dropoff.name))}</div><div class="freq-sub">${KIND_LABEL[o.kind]}</div></div>`).join("")))
     $("recent-scroll").querySelectorAll("[data-rec]").forEach(c => c.addEventListener("click", () => { const o = rec[+c.dataset.rec]; openService(o.kind, { dropoff: o.dropoff }); }));
 
   const o = currentOrigin();
@@ -3036,6 +3263,8 @@ function renderHome() {
     bindResto($("resto-scroll"));
 }
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openService(b.dataset.open)));
+document.querySelectorAll("[data-donasi]").forEach(b => b.addEventListener("click", () => openDonasi()));
+if ($("donasi-all")) $("donasi-all").addEventListener("click", () => openDonasi());
 document.querySelectorAll("[data-promo]").forEach(c => c.addEventListener("click", () => {
   const k = c.dataset.promo;
   if (k === "code") {
@@ -3812,6 +4041,7 @@ function qrisCandidates(amt) {
   const c = [];
   const fresh = Date.now() - 6 * 3600e3;
   Store.all("topups").forEach(t => { if (t.status === "pending" && +t.total === amt && (t.at || 0) > fresh && !qrisUsed.has("topup:" + t.id)) c.push({ type: "topup", x: t }); });
+  Store.all("donations").forEach(x => { if (x.status === "pending" && +x.total === amt && (x.at || 0) > fresh && !qrisUsed.has("donasi:" + x.id)) c.push({ type: "donasi", x }); });
   Store.all("orders").forEach(o => {
     if (o.payment !== "QRIS" || qrisUsed.has("order:" + o.id) || qrisUsed.has("pulsa:" + o.id)) return;
     if (o.kind === "pulsa") { if (o.status === "proses" && !o.qrisOk && o.total + (o.kode || 0) === amt) c.push({ type: "pulsa", x: o }); return; }
@@ -3832,6 +4062,9 @@ async function applyQris(c, q, amt) {
     ops = [{ op: "upd", col: "orders", id: x.id, data: { status: "lunas", pct: s.pct, commission: s.commission, driverShare: s.share, platformNet: s.platformNet, verifiedBy: Store.me, verifiedAt: now, autoQris: true } },
       ...walletOps(x.driverId, "drv", amount, "ord_" + x.id, { orderId: x.id, note: "Order " + x.id.slice(-5).toUpperCase() + " (QRIS)" + (x.food ? " +talangan makanan" : "") })];
     msg = "Order " + x.id.slice(-5).toUpperCase() + " lunas otomatis";
+  } else if (c.type === "donasi") {
+    ops = [{ op: "upd", col: "donations", id: x.id, data: { status: "paid", paidAt: now } }, { op: "inc", col: "donasi", id: x.cid, data: { collected: +x.amount, donors: 1 } }];
+    msg = "Donasi " + formatRp(x.amount) + " dari " + (x.name || "donatur") + " diterima";
   } else {
     ops = [{ op: "upd", col: "orders", id: x.id, data: { qrisOk: true, qrisAt: now } }];
     msg = "Pembayaran " + x.itemName + " masuk — kirim " + (x.product === "token" ? "tokennya" : "pulsanya");
@@ -3848,6 +4081,7 @@ async function autoQris() {
   if ((Store.get("settings", "app") || {}).qrisAuto === false) return;
   // top up yang tidak pernah dibayar ditutup setelah 24 jam
   const old = Date.now() - 24 * 3600e3;
+  Store.all("donations").filter(x => x.status === "pending" && (x.at || 0) < old && !qrisUsed.has("exp:" + x.id)).forEach(x => { qrisUsed.add("exp:" + x.id); Store.upd("donations", x.id, { status: "expired" }).catch(() => {}); });
   Store.all("topups").filter(t => t.status === "pending" && !t.img && (t.at || 0) < old && !qrisUsed.has("exp:" + t.id)).forEach(t => { qrisUsed.add("exp:" + t.id); Store.upd("topups", t.id, { status: "expired", doneAt: Date.now() }).catch(() => {}); });
   const list = Store.all("qrisIn").filter(q => !q.st && !qrisUsed.has("q:" + q.id));
   if (!list.length) return;
@@ -3887,6 +4121,7 @@ function qrisInHTML() {
   const list = Store.all("qrisIn").sort((a, b) => (b.doneAt || b.firstSeen || 9e15) - (a.doneAt || a.firstSeen || 9e15)).slice(0, 20);
   const lab = { cocok: "✅ cocok", manual: "⚠️ cek manual", abaikan: "bukan uang masuk", dicek: "sudah dicek" };
   const refTxt = r => { const [t, id] = String(r || "").split(":"); const x = t === "topup" ? Store.get("topups", id) : getOrderById(id);
+    if (t === "donasi") { const dn = Store.get("donations", id); return dn ? "Donasi " + esc(dn.name || "") : ""; }
     return !x ? "" : t === "topup" ? "Top up " + (x.wallet === "cust" ? "LajuPay " : "Deposit ") + esc(x.name || userName(x.uid)) : esc(x.itemName || "Order") + " • " + esc(x.customerName || ""); };
   return `<div class="eyebrow" style="margin-top:18px">QRIS otomatis (DANA Bisnis + MacroDroid)</div>
     <div class="card-block"><div class="oc-head"><div><div class="item-title">${on ? "🟢 Aktif" : "⚪ Mati"}</div><div class="item-sub">Pembayaran yang nominalnya cocok tepat dengan satu tagihan langsung disetujui. Panel admin ini harus sedang terbuka di salah satu HP admin.</div></div>
@@ -4108,6 +4343,36 @@ async function takeOrder(id, autoNav) {
   if (autoNav) { drvTab = "order"; showScreen("screen-driver"); renderDriver(); let n = 0; const t = setInterval(() => { if (driverActive() || ++n > 20) { clearInterval(t); if (driverActive()) openNav(); } }, 250); }
   return true;
 }
+// ---------- Popup QRIS untuk driver saat pelanggan bayar QRIS ----------
+const QP = { id: "", shown: new Set(), t: null };
+function qrisPopEl() {
+  let el = $("qris-pop");
+  if (!el) { el = document.createElement("div"); el.id = "qris-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "QRIS pembayaran"); document.body.appendChild(el); }
+  return el;
+}
+function closeQrisPop() { const el = $("qris-pop"); if (el) el.classList.remove("show"); QP.id = ""; clearTimeout(QP.t); }
+function openQrisPop(o) {
+  const el = qrisPopEl(), q = safeImg((Store.get("settings", "app") || {}).qris);
+  QP.id = o.id; QP.shown.add(o.id);
+  el.innerHTML = `<div class="qp-title">Tunjukkan QRIS ke pelanggan</div><div class="item-sub">Bisa dibayar pakai DANA, GoPay, OVO, ShopeePay, atau m-banking</div>
+    ${q ? `<img src="${q}" alt="QRIS LajuGo">` : `<div class="empty-state">QRIS belum diatur admin</div>`}
+    <div class="eta-label">Bayar persis</div><div class="qp-amt">${formatRp(orderTotal(o))}</div>
+    ${SPIN_HTML("Menunggu pembayaran masuk…")}<button class="ghost-btn" type="button" id="qp-close">Tutup</button>`;
+  el.classList.add("show");
+  $("qp-close").addEventListener("click", closeQrisPop);
+}
+function qrisPopTick() {
+  if (APP_MODE !== "driver") return;
+  const act = driverActive();
+  if (act && act.status === "completed" && act.payment === "QRIS" && !QP.shown.has(act.id)) openQrisPop(act);
+  if (QP.id) {
+    const o = getOrderById(QP.id);
+    if (o && ["lunas", "menunggu_verifikasi"].includes(o.status) && o.status === "lunas") {
+      const el = $("qris-pop"); el.innerHTML = `<div class="qp-ok">✓</div><div class="qp-title">Pembayaran diterima</div><div class="qp-amt" style="font-size:26px">${formatRp(orderTotal(o))}</div><div class="item-sub">Order selesai, saldo pendapatan sudah masuk.</div>`;
+      const id = QP.id; QP.id = ""; QP.t = setTimeout(() => { if (!QP.id) { const e = $("qris-pop"); if (e) e.classList.remove("show"); } }, 2500);
+    } else if (!o || o.status === "cancelled") closeQrisPop();
+  }
+}
 function driverIncoming(o) {
   const s = splitOf(o), pos = myDriverPos(), cashShort = o.payment === "Tunai" && cashCapacity(Store.me) < s.platformNet;
   const pk = o.pickup;
@@ -4147,7 +4412,7 @@ function driverActiveCard(o) {
   let action = step ? `<button class="primary-btn" data-next="${step[0]}">${step[1]}</button>` : "";
   if (o.status === "completed") action = o.payment === "Tunai"
     ? `<button class="primary-btn" id="cash-ok">💵 Tunai ${formatRp(total)} sudah diterima</button>`
-    : `<div style="width:100%;text-align:center"><div class="item-title">Tunjukkan QRIS ini ke pelanggan</div>${safeImg((Store.get("settings", "app") || {}).qris) ? `<img class="drv-qris" src="${safeImg((Store.get("settings", "app") || {}).qris)}" alt="QRIS LajuGo">` : `<div class="empty-state" style="padding:14px">QRIS belum diatur admin</div>`}<div class="eta-value">${formatRp(total)}</div><div class="item-sub">Bisa dibayar pakai DANA, GoPay, OVO, ShopeePay, atau m-banking. Minta pelanggan bayar <b>persis</b> sesuai nominal.</div>${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="item-sub">Order selesai & saldo masuk otomatis begitu pembayaran terdeteksi.</div></div>`;
+    : `<div style="width:100%;text-align:center"><div class="item-title">Tunjukkan QRIS ini ke pelanggan</div><button class="small-btn" type="button" data-qpop="${esc(o.id)}" style="margin:6px auto 0">⛶ Tampilkan QRIS layar penuh</button>${safeImg((Store.get("settings", "app") || {}).qris) ? `<img class="drv-qris" src="${safeImg((Store.get("settings", "app") || {}).qris)}" alt="QRIS LajuGo">` : `<div class="empty-state" style="padding:14px">QRIS belum diatur admin</div>`}<div class="eta-value">${formatRp(total)}</div><div class="item-sub">Bisa dibayar pakai DANA, GoPay, OVO, ShopeePay, atau m-banking. Minta pelanggan bayar <b>persis</b> sesuai nominal.</div>${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="item-sub">Order selesai & saldo masuk otomatis begitu pembayaran terdeteksi.</div></div>`;
   const martBox = o.kind === "mart" && o.mart ? `<div class="detail-card" style="margin:8px 0"><div class="item-title">🛒 Daftar belanja</div><div class="item-sub" style="white-space:pre-line;margin-top:4px">${esc(o.mart.list)}</div><div class="receipt-row" style="margin-top:6px"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status === "atresto" ? `<input class="field" id="struk-amt" inputmode="numeric" placeholder="Total belanja sesuai struk" style="margin:8px 0 0">` : o.food ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}</div><div class="info-box">Bayar belanjaan pakai uangmu dulu — diganti penuh oleh pelanggan saat ${o.payment === "Tunai" ? "bayar tunai" : "pembayaran QRIS terverifikasi"}. Jangan melebihi batas belanja; kalau barang habis atau harga naik, chat pelanggan dulu.</div>` : "";
   const mNote = o.kind === "makan" && o.mStatus && ["accepted", "atresto"].includes(o.status) ? `<div class="${o.mStatus === "habis" ? "warn-box" : "info-box"}">${o.mStatus === "dimasak" ? "🍳 Warung sedang memasak" : o.mStatus === "siap" ? "✅ Makanan sudah siap diambil" : "⚠️ Warung: " + esc(o.mNote || "ada menu habis") + " — hubungi pelanggan"}</div>` : "";
   const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : o.kind === "mart" ? "toko" : bk(o.kind) === "antar" ? "pengirim" : "titik jemput") : (bk(o.kind) === "antar" ? "penerima" : o.kind === "makan" || o.kind === "mart" ? "pelanggan" : "tujuan");
@@ -4348,6 +4613,7 @@ function renderDriver() {
   if (drvTab === "dompet") renderWallet($("drv-wallet"), "drv");
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   el.querySelectorAll("[data-dt]").forEach(b => b.addEventListener("click", () => { drvTab = b.dataset.dt; renderDriver(); }));
+  el.querySelectorAll("[data-qpop]").forEach(b => b.addEventListener("click", () => { const o = getOrderById(b.dataset.qpop); if (o) openQrisPop(o); }));
   on("dh-grab", () => { DH.min = !DH.min; const s = $("dh-sheet"); if (s) s.classList.toggle("min", DH.min); });
   on("dh-center", () => { const p = myDriverPos(); if (p && DH.map) DH.map.setView([p.lat, p.lng], 16); else showToast("GPS belum aktif"); });
   on("drv-online", () => {
@@ -4456,7 +4722,7 @@ function renderAdmin() {
   const set = Store.get("settings", "app") || {}, t = tariff(), c = pendingCounts();
   const orders = Store.all("orders"), day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const wallets = Store.all("wallets"), floatCust = wallets.reduce((s, w) => s + (+w.cust || 0), 0), drvSum = wallets.reduce((s, w) => s + (+w.drv || 0), 0), depSum = wallets.reduce((s, w) => s + (+w.dep || 0), 0);
-  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["bonus", "Bonus & Ulasan"], ["info", "Info"], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["aktivitas", "Aktivitas"], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
+  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["bonus", "Bonus & Ulasan"], ["info", "Info"], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["aktivitas", "Aktivitas"], ["promo", "Slide & Donasi"], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
   if (admTab === "ringkas") {
     const todayO = orders.filter(o => o.createdAt >= day0.getTime()), lunas = orders.filter(o => o.status === "lunas");
     const net = lunas.reduce((s, o) => s + (o.platformNet || 0), 0);
@@ -4550,6 +4816,8 @@ function renderAdmin() {
     }).join("") || `<div class="empty-state">Belum ada driver.</div>`);
   } else if (admTab === "aktivitas") {
     h += activityHTML();
+  } else if (admTab === "promo") {
+    h += promoAdminHTML();
   } else if (admTab === "tarif") {
     const row = (k, lbl) => `<div class="eyebrow">${lbl}</div><div class="form-grid"><div><label>Dasar</label><input class="field" data-t="${k}.base" inputmode="numeric" value="${t[k].base}"></div><div><label>Per km</label><input class="field" data-t="${k}.perKm" inputmode="numeric" value="${t[k].perKm}"></div><div><label>Minimum</label><input class="field" data-t="${k}.min" inputmode="numeric" value="${t[k].min}"></div></div>`;
     h += row("ride", "🏍️ Ride (ojek)") + row("antar", "📦 Kirim (kurir barang)") +
@@ -4624,6 +4892,7 @@ function renderAdmin() {
   el.innerHTML = h;
   bindZoom(el);
   el.querySelectorAll("[data-at]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.at; renderAdmin(); }));
+  if (admTab === "promo") bindPromoAdmin(el);
   el.querySelectorAll("[data-actp]").forEach(b => b.addEventListener("click", () => { actPeriod = b.dataset.actp; renderAdmin(); }));
   el.querySelectorAll("[data-actv]").forEach(b => b.addEventListener("click", () => { actView = b.dataset.actv; renderAdmin(); }));
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
@@ -5311,9 +5580,9 @@ function renderShare(tok) {
 // ---------- Sinkronisasi ----------
 function startListeners() {
   const me = Store.me, L = (c, q) => Store.listen(c, q, onData);
-  L("settings", null); L("restos", null); L("drivers", null); L("places", null);
+  L("settings", null); L("restos", null); L("drivers", null); L("places", null); L("slides", null); L("donasi", null);
   if (Store.mode === "local") {
-    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users", "kyc", "merchantApps", "reviews", "shares", "qrisIn"].forEach(c => L(c, null));
+    ["orders", "applications", "ledger", "withdrawals", "chats", "pods", "proofs", "wallets", "topups", "users", "kyc", "merchantApps", "reviews", "shares", "qrisIn", "donations"].forEach(c => L(c, null));
     return;
   }
   L("users", { doc: me }); L("wallets", { doc: me });
@@ -5321,8 +5590,9 @@ function startListeners() {
   if (APP_MODE === "driver") { L("reviews", { where: ["driverId", "==", me] }); L("applications", { doc: me }); if (!Store.get("drivers", me)) L("kyc", { where: ["uid", "==", me] }); }
   L("orders", { where: ["passengerId", "==", me] }); L("orders", { where: ["driverId", "==", me] });
   L("ledger", { where: ["uid", "==", me] }); L("withdrawals", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] });
+  if (APP_MODE === "user") L("donations", { where: ["uid", "==", me] });
   L("chats", { where: ["passengerId", "==", me] }); L("chats", { where: ["driverId", "==", me] });
-  if (Store.admin && APP_MODE === "admin") ["orders", "applications", "withdrawals", "topups", "wallets", "proofs", "users", "merchantApps", "reviews"].forEach(c => L(c, null));
+  if (Store.admin && APP_MODE === "admin") ["orders", "applications", "withdrawals", "topups", "wallets", "proofs", "users", "merchantApps", "reviews", "donations"].forEach(c => L(c, null));
   if (Store.admin && APP_MODE === "admin") { L("ledger", { where: ["bonus", "==", true] }); L("ledger", { where: ["kind", "==", "rcut"] }); L("qrisIn", null); }
 }
 function onData() {
@@ -5330,7 +5600,8 @@ function onData() {
   if (Store.mode === "fb" && APP_MODE === "driver" && Store.get("drivers", Store.me)) Store.listen("orders", { where: ["status", "==", "searching"] }, onData);
   renderTracking(); renderDriver(); renderAdmin(); renderChat();
   if (APP_MODE === "admin") { notifyAdmin(); autoQris(); autoRestoCut(); adminAlarm(); if (!window.__hotTried && Store.all("orders").length) { window.__hotTried = 1; setTimeout(() => updateHotAreas(false), 4000); } }
-  if (APP_MODE === "driver") driverAlerts();
+  if (APP_MODE === "driver") { driverAlerts(); qrisPopTick(); }
+  if (APP_MODE === "user") refreshDonasiView();
   if (APP_MODE === "food") { foodAlerts(); renderFood(); }
   if (pzDetailId && $("screen-order").classList.contains("active") && orderStack.length) { const o = getOrderById(pzDetailId), k = o ? o.status + "|" + !!o.qrisOk + "|" + (o.sn || "") : ""; if (k !== pzKey) { pzKey = k; viewPulsaDetail(pzDetailId); } }
   if ($("screen-home").classList.contains("active")) renderHome();
