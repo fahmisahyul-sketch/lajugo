@@ -870,6 +870,12 @@ body{
 .mfq-pay{display:flex;gap:4px}
 .mfq-pay button{border:1.5px solid #dfe6ea;background:#fff;border-radius:10px;padding:7px 8px;font-size:12px;font-weight:700;color:#33434f}
 .mfq-pay button.on{border-color:#124D7A;color:#124D7A;background:#eaf3fb}
+.mf-hintrow{display:flex;align-items:center;gap:10px}
+.mf-hint-ico{flex:none;width:34px;height:34px;border-radius:50%;background:#eaf3fb;display:flex;align-items:center;justify-content:center;font-size:16px}
+.mf-hintrow .mf-lab{flex:1;font-size:14px;font-weight:600;color:#33434f;margin:0;line-height:1.35}
+.mf-gps{position:absolute;right:4px;top:-62px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#124D7A;box-shadow:0 3px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0}
+.mf-gps svg{width:26px;height:26px}
+.mf-gps:active{transform:scale(.94);background:#eaf3fb}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -2679,7 +2685,7 @@ function mountPicker(host, cfg) {
   host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div>
       <button class="map-full-btn" type="button" aria-label="Buka peta layar penuh">⛶ Layar penuh</button>
       <div class="mf-top"><div class="mf-card">${cfg.points.map((p, i) => `<div class="mf-line ${p.fixed ? "fixed" : ""}" ${p.fixed ? "" : `data-mfpt="${p.key}"`}><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span>${p.fixed ? `<div class="mf-fixed">${esc(p.fixed.name)}</div>` : `<input class="mf-input" data-mfin="${p.key}" placeholder="${esc(p.label)} — ketik alamat atau tempat" autocomplete="off" enterkeyhint="search"><button class="mf-sbtn" type="button" data-mfsrch="${p.key}" aria-label="Cari ${esc(p.label)}">🔍</button>`}${i === 0 ? `<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button>` : ""}</div>`).join("")}</div><div class="mf-res" id="mf-res"></div></div>
-      <div class="mf-bottom"><div id="mf-quote"></div><div class="mf-row" id="mf-pickrow"><div class="mf-lab" style="flex:1;align-self:center"></div>${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps style="flex:none;padding:10px 14px">📍 Lokasi saya</button>` : ""}</div></div>
+      <div class="mf-bottom">${editable.some(p => p.gps) ? `<button class="mf-gps" type="button" data-mfgps aria-label="Pakai lokasi saya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>` : ""}<div id="mf-quote"></div><div class="mf-hintrow" id="mf-pickrow"><span class="mf-hint-ico" aria-hidden="true">👆</span><div class="mf-lab"></div></div></div>
     </div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
       ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
