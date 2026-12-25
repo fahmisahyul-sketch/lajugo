@@ -841,6 +841,15 @@ body{
 #qris-pop .qp-amt{font-size:34px;font-weight:800;color:#124D7A;line-height:1.1}
 #qris-pop .qp-ok{font-size:64px;color:#1F9A46}
 #qris-pop .ghost-btn{max-width:340px;margin-top:12px}
+.more-svc{grid-template-columns:repeat(5,1fr)!important;gap:6px!important}
+.more-svc .ms-btn{padding-left:2px;padding-right:2px;min-width:0;font-size:12.5px}
+.more-svc .ms-btn small,.more-svc .ms-btn .ms-sub{font-size:10px}
+/* Chat: foto & telepon */
+.msg img{display:block;max-width:220px;width:100%;border-radius:10px;margin-bottom:4px;cursor:zoom-in}
+.chat-input{align-items:center}
+.chat-photo{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line,#dfe6ea);background:#fff;font-size:20px}
+.chat-call{display:flex;gap:6px;margin-left:auto;margin-right:8px}
+.chat-call a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:10px;background:#eaf7ef;color:#1F9A46;font-weight:700;font-size:13px;text-decoration:none}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -1790,7 +1799,7 @@ else {
       <button class="svc-card svc-makan" data-open="makan"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-1.6 1.6-1.6 1.6-3.2M12 8.5c0-1.6 1.6-1.6 1.6-3.2M16 8.5c0-1.6 1.6-1.6 1.6-3.2"/></svg></span><div class="svc-name">Makan</div><div class="svc-sub">Pesan antar</div></button>
     </div>
     <div class="soon-row">
-      <div class="more-svc"><button class="ms-btn" data-open="car"><span class="ms-ico ms-car"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13 5.6 8.1A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.8 1.1l2.1 4.9v4h-1.8"/><path d="M3.5 13v4h1.8"/><path d="M3.5 13h17"/><circle cx="7.6" cy="17" r="1.8"/><circle cx="16.4" cy="17" r="1.8"/><path d="M9.4 17h5.2"/></svg></span><b>Car</b><small>Mobil</small></button><button class="ms-btn" data-open="box"><span class="ms-ico ms-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5V6.5h11v9"/><path d="M13.5 9.5h4l3 3.2v2.8h-1.3"/><circle cx="6.3" cy="16.6" r="1.8"/><circle cx="16.6" cy="16.6" r="1.8"/><path d="M8.1 16.6h6.7"/><path d="M2.5 15.5h2"/></svg></span><b>Box</b><small>Pickup</small></button><button class="ms-btn" data-open="mart"><span class="ms-ico ms-mart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.1 9.8a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.6" cy="19.3" r="1.3"/><circle cx="17" cy="19.3" r="1.3"/></svg></span><b>Mart</b><small>Titip belanja</small></button><button class="ms-btn" data-open="pulsa"><span class="ms-ico ms-pulsa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12.8 6.8 10.6 11h2.8l-2.2 4.2"/></svg></span><b>Pulsa</b><small>& token PLN</small></button><button class="ms-btn" type="button" data-donasi><span class="ms-ico" style="background:#1F9A46"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></span>Donasi</button></div>
+      <div class="more-svc"><button class="ms-btn" data-open="car"><span class="ms-ico ms-car"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13 5.6 8.1A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.8 1.1l2.1 4.9v4h-1.8"/><path d="M3.5 13v4h1.8"/><path d="M3.5 13h17"/><circle cx="7.6" cy="17" r="1.8"/><circle cx="16.4" cy="17" r="1.8"/><path d="M9.4 17h5.2"/></svg></span><b>Car</b><small>Mobil</small></button><button class="ms-btn" data-open="box"><span class="ms-ico ms-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5V6.5h11v9"/><path d="M13.5 9.5h4l3 3.2v2.8h-1.3"/><circle cx="6.3" cy="16.6" r="1.8"/><circle cx="16.6" cy="16.6" r="1.8"/><path d="M8.1 16.6h6.7"/><path d="M2.5 15.5h2"/></svg></span><b>Box</b><small>Pickup</small></button><button class="ms-btn" data-open="mart"><span class="ms-ico ms-mart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.1 9.8a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.6" cy="19.3" r="1.3"/><circle cx="17" cy="19.3" r="1.3"/></svg></span><b>Mart</b><small>Titip belanja</small></button><button class="ms-btn" data-open="pulsa"><span class="ms-ico ms-pulsa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12.8 6.8 10.6 11h2.8l-2.2 4.2"/></svg></span><b>Pulsa</b><small>& token PLN</small></button><button class="ms-btn" type="button" data-donasi><span class="ms-ico" style="background:#1F9A46"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></span><b>Donasi</b><small>Berbagi</small></button></div>
       <span class="soon-chip">Segera hadir: Travel antarkota</span>
     </div>
   </div>
@@ -1952,10 +1961,10 @@ else {
 <!-- CHAT MODAL -->
 <div class="modal-backdrop" id="chat-modal">
   <div class="modal-sheet chat-sheet">
-    <div class="chat-head"><div class="modal-title" id="chat-title" style="margin:0">Chat</div><button class="x-btn" id="chat-close">✕</button></div>
+    <div class="chat-head"><div class="modal-title" id="chat-title" style="margin:0">Chat</div><div class="chat-call" id="chat-call"></div><button class="x-btn" id="chat-close">✕</button></div>
     <div class="chat-list" id="chat-list"></div>
     <div class="quick-row" id="chat-quick"></div>
-    <div class="chat-input"><input class="field" id="chat-text" placeholder="Tulis pesan…" autocomplete="off"><button class="primary-btn" id="chat-send">Kirim</button></div>
+    <div class="chat-input"><input type="file" id="chat-file" accept="image/*" style="display:none"><button class="chat-photo" id="chat-photo" type="button" aria-label="Kirim foto">📷</button><input class="field" id="chat-text" placeholder="Tulis pesan…" autocomplete="off"><button class="primary-btn" id="chat-send">Kirim</button></div>
   </div>
 </div>
 
@@ -3102,6 +3111,8 @@ function activityHTML() {
   const seg = (k, arr, cur) => `<div class="seg" style="margin-bottom:10px">${arr.map(([v, l]) => `<button type="button" data-${k}="${v}" class="${cur === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
   let h = `<div class="page-title">Aktivitas</div>` + seg("actp", [["hari", "Hari ini"], ["pekan", "Pekan ini"], ["bulan", "Bulan ini"]], actPeriod) + seg("actv", [["driver", "🛵 Driver"], ["resto", "🍽️ Restoran"]], actView);
   if (actView === "driver") {
+    const onl = Store.all("drivers").filter(d => d.online && (!d.seenAt || Date.now() - d.seenAt < 30 * 60000)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    h += `<div class="eyebrow">🟢 Driver online sekarang (${onl.length})</div>` + (onl.map(d => { const busy = Store.all("orders").some(o => o.driverId === d.id && DRV_ACTIVE.includes(o.status)); return `<div class="hist-card"><div class="hc-ico">🛵</div><div style="flex:1;min-width:0"><div class="item-title">${esc(d.name || userName(d.id))}</div><div class="item-sub">${esc(d.vehicle || "")}${d.plate ? " " + esc(d.plate) : ""}${d.seenAt ? " • aktif " + new Date(d.seenAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : ""}</div>${d.phone ? `<div class="contact-row" style="margin-top:4px">${contactLinks(d.phone)}</div>` : ""}</div><div class="hc-amt ${busy ? "" : "muted"}">${busy ? "Sedang order" : "Siap"}</div></div>`; }).join("") || `<div class="empty-state" style="padding:14px">Tidak ada driver online.</div>`) + `<div class="eyebrow" style="margin-top:14px">Rekap order</div>`;
     const by = {};
     os.filter(o => o.driverId).forEach(o => {
       const x = by[o.driverId] || (by[o.driverId] = { n: 0, earn: 0, gross: 0, batal: 0, kinds: {} });
@@ -3113,6 +3124,8 @@ function activityHTML() {
     h += `<div class="stat-grid"><div class="stat"><div class="s-label">Driver aktif</div><div class="s-val">${rows.length}</div></div><div class="stat"><div class="s-label">Order selesai</div><div class="s-val">${tn}</div></div><div class="stat"><div class="s-label">Pendapatan driver</div><div class="s-val">${formatRp(te)}</div></div></div>` +
       (rows.map(([u, x], i) => { const d = Store.get("drivers", u) || {}; return `<div class="hist-card"><div class="hc-ico">${i + 1}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(d.name || userName(u))}</div><div class="item-sub">${esc(d.vehicle || "")}${d.plate ? " " + esc(d.plate) : ""}${d.phone ? " • " + esc(d.phone) : ""}</div><div class="item-sub">${x.n} order${Object.keys(x.kinds).length ? " (" + Object.entries(x.kinds).map(([k, n]) => n + " " + (KIND_LABEL[k] || k).replace("LajuGo ", "")).join(", ") + ")" : ""}${x.batal ? " • " + x.batal + " batal" : ""}</div></div><div class="hc-amt">${formatRp(x.earn)}</div></div>`; }).join("") || `<div class="empty-state">Belum ada order driver di periode ini.</div>`);
   } else {
+    const opn = getRestos().filter(r => r.ownerUid && restoOpenNow(r)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    h += `<div class="eyebrow">🟢 Restoran buka sekarang (${opn.length})</div>` + (opn.map(r => { const ow = Store.get("users", r.ownerUid) || {}, ph = r.phone || ow.phone || ""; return `<div class="hist-card"><div class="hc-ico">${esc(r.emoji || "🍽️")}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(r.name)}</div><div class="item-sub">${esc(ow.name || "")}${ph ? " • " + esc(ph) : ""}${r.hours ? " • " + esc(r.hours) : ""}</div>${ph ? `<div class="contact-row" style="margin-top:4px">${contactLinks(ph)}</div>` : ""}</div></div>`; }).join("") || `<div class="empty-state" style="padding:14px">Tidak ada restoran mitra yang buka.</div>`) + `<div class="eyebrow" style="margin-top:14px">Rekap pesanan</div>`;
     const by = {};
     os.filter(o => o.kind === "makan" && o.restoId).forEach(o => {
       const x = by[o.restoId] || (by[o.restoId] = { n: 0, sales: 0, cut: 0, batal: 0 });
@@ -3895,24 +3908,35 @@ function openChat(oid, role) {
   $("chat-title").textContent = role === "cust" ? "Chat dengan " + (o.driverName || "driver") : "Chat dengan " + (o.customerName || "pelanggan");
   $("chat-quick").innerHTML = (role === "cust" ? QUICK_CUST : QUICK_DRV).map(q => `<button type="button">${esc(q)}</button>`).join("");
   $("chat-quick").querySelectorAll("button").forEach(b => b.addEventListener("click", () => sendChat(b.textContent)));
+  const ph = role === "cust" ? o.driverPhone : o.customerPhone;
+  $("chat-call").innerHTML = ph ? `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}" aria-label="Telepon">📞 Telepon</a>` : "";
   $("chat-modal").classList.add("show");
   renderChat();
 }
 function renderChat() {
   if (!chatCtx || !$("chat-modal").classList.contains("show")) return;
   const { orderId, role } = chatCtx, ms = chatMsgs(orderId), el = $("chat-list");
-  const html = ms.length ? ms.map(m => `<div class="msg ${m.from === role ? "me" : "them"}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("") : `<div class="quote-empty">Belum ada pesan. Sapa duluan 👋</div>`;
-  if (setHTML(el, html)) el.scrollTop = el.scrollHeight;
+  const html = ms.length ? ms.map(m => `<div class="msg ${m.from === role ? "me" : "them"}">${safeImg(m.img) ? `<img src="${safeImg(m.img)}" alt="Foto dari ${m.from === "drv" ? "driver" : "pelanggan"}" data-zoom>` : ""}${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("") : `<div class="quote-empty">Belum ada pesan. Sapa duluan 👋</div>`;
+  if (setHTML(el, html)) { el.scrollTop = el.scrollHeight; el.querySelectorAll("img[data-zoom]").forEach(im => { im.onload = () => { el.scrollTop = el.scrollHeight; }; im.addEventListener("click", () => { $("zoom-img").src = im.src; $("zoom-modal").classList.add("show"); }); }); }
   try { localStorage.setItem(seenKey(orderId, role), String(ms.length ? ms[ms.length - 1].at : 0)); } catch (e) {}
 }
-function sendChat(text) {
+function sendChat(text, img) {
   text = String(text || "").trim().slice(0, 300);
-  if (!text || !chatCtx) return;
+  if ((!text && !img) || !chatCtx) return;
   const o = getOrderById(chatCtx.orderId); if (!o) return;
-  guard(Store.set("chats", uid("msg_"), { orderId: o.id, passengerId: o.passengerId, driverId: o.driverId, from: chatCtx.role, text, at: Date.now() }));
+  guard(Store.set("chats", uid("msg_"), { orderId: o.id, passengerId: o.passengerId, driverId: o.driverId, from: chatCtx.role, text, ...(img ? { img } : {}), at: Date.now() }));
   $("chat-text").value = ""; renderChat(); afterLocalWrite();
 }
 $("chat-send").addEventListener("click", () => sendChat($("chat-text").value));
+$("chat-photo").addEventListener("click", () => $("chat-file").click());
+$("chat-file").addEventListener("change", async () => {
+  const f = $("chat-file").files[0]; $("chat-file").value = ""; if (!f || !chatCtx) return;
+  try {
+    let d = await shrink(f, 900, 0.72); if (d.length > 230000) d = await shrink(f, 640, 0.65);
+    if (d.length > 240000) { showToast("Foto terlalu besar"); return; }
+    sendChat($("chat-text").value, d); showToast("Foto terkirim");
+  } catch (e) { showToast("Foto tidak bisa dibaca"); }
+});
 $("chat-text").addEventListener("keydown", e => { if (e.key === "Enter") sendChat($("chat-text").value); });
 $("chat-close").addEventListener("click", () => { $("chat-modal").classList.remove("show"); chatCtx = null; onData(); });
 
