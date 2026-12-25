@@ -3500,6 +3500,7 @@ function viewBooking(kind, preset) {
   if (preset && preset.dropoff) draft.pk.place("dropoff", preset.dropoff, preset.dropoff.name);
   setSeg($("pay-seg"), draft.pay, v => { draft.pay = v; renderQuote(); });
   $("o-promo").addEventListener("input", renderQuote);
+  if ($("mart-budget")) $("mart-budget").addEventListener("input", renderQuote);
   body.querySelectorAll("input[name=pkg]").forEach(i => i.addEventListener("change", renderQuote));
   $("o-go").addEventListener("click", submitDraft);
   renderQuote();
@@ -3518,7 +3519,7 @@ function renderQuote() {
   const d = draft; if (!d || !d.pk || !$("quote")) return;
   const q = $("quote"), go = $("o-go"), s = d.pk.state;
   if (!d.route) {
-    q.innerHTML = `<div class="quote-empty">${!s.pickup ? "Tentukan titik " + (bk(d.kind) === "ride" ? "jemput" : "ambil paket") : "Tentukan tujuan"} untuk melihat tarif</div>`;
+    q.innerHTML = `<div class="quote-empty">${!s.pickup ? (d.kind === "mart" ? "Tentukan toko/pasar tempat belanja" : "Tentukan titik " + (bk(d.kind) === "ride" ? "jemput" : "ambil paket")) : "Tentukan tujuan"} untuk melihat tarif</div>`;
     go.disabled = true; return;
   }
   const t = tariff(), r = d.route;
@@ -3537,14 +3538,15 @@ function renderQuote() {
   const rows = [];
   if (d.kind === "makan") rows.push(["Harga makanan", formatRp(d.food)]);
   rows.push([bk(d.kind) === "ride" ? "Tarif perjalanan" + (d.xl ? " (6–7 kursi)" : "") : d.kind === "mart" ? "Ongkir + jasa belanja" : "Ongkos kirim" + (d.kind === "antar" && +t.size[d.size] ? " (termasuk ukuran)" : ""), formatRp(d.fareGross)]);
-  if (d.kind === "mart") rows.push(["Belanjaan", "sesuai struk"]);
+  const mBudget = d.kind === "mart" && $("mart-budget") ? (parseInt(($("mart-budget").value || "").replace(/\D/g, ""), 10) || 0) : 0;
+  if (d.kind === "mart") rows.push(["Belanjaan (maks)", mBudget ? formatRp(mBudget) : "isi batas belanja"]);
   if (d.service) rows.push(["Biaya layanan", formatRp(d.service)]);
   if (d.disc) rows.push(["Diskon promo", "− " + formatRp(d.disc)]);
-  const bal = walletOf(Store.me).cust, short = d.pay === "LajuPay" && bal < d.total;
-  const payTxt = (d.pay === "LajuPay" ? `Saldo LajuPay ${formatRp(bal)}` : d.pay === "QRIS" ? "Bayar QRIS setelah sampai" : "Bayar tunai ke driver") + (d.kind === "mart" ? " • + belanjaan" : "");
-  q.innerHTML = `<div class="quote-top"><div><div class="quote-route">🛣️ ${r.km.toFixed(1)} km • ±${r.min} menit${r.real ? "" : " (perkiraan)"}</div><div class="quote-route">${payTxt}</div></div><div class="quote-total">${formatRp(d.total)}</div></div>` +
+  const showTotal = d.total + mBudget, bal = walletOf(Store.me).cust, short = d.pay === "LajuPay" && bal < showTotal;
+  const payTxt = (d.pay === "LajuPay" ? `Saldo LajuPay ${formatRp(bal)}` : d.pay === "QRIS" ? "Bayar QRIS setelah sampai" : "Bayar tunai ke driver") + (d.kind === "mart" ? " • belanja + ongkir" : "");
+  q.innerHTML = `<div class="quote-top"><div><div class="quote-route">🛣️ ${r.km.toFixed(1)} km • ±${r.min} menit${r.real ? "" : " (perkiraan)"}</div><div class="quote-route">${payTxt}</div></div><div class="quote-total">${formatRp(showTotal)}${d.kind === "mart" ? `<div style="font-size:11px;font-weight:600;color:#5b6b78;text-align:right">perkiraan maks</div>` : ""}</div></div>` +
     rows.map(x => `<div class="receipt-row"><span>${x[0]}</span><span>${x[1]}</span></div>`).join("") +
-    (short ? `<div class="warn-box">Saldo LajuPay kurang ${formatRp(d.total - bal)}. <a href="#" id="q-topup" style="color:inherit;font-weight:700">Top up</a> atau pilih QRIS/Tunai.</div>` : "");
+    (short ? `<div class="warn-box">Saldo LajuPay kurang ${formatRp(showTotal - bal)}. <a href="#" id="q-topup" style="color:inherit;font-weight:700">Top up</a> atau pilih QRIS/Tunai.</div>` : "");
   const qt = $("q-topup"); if (qt) qt.addEventListener("click", e => { e.preventDefault(); openWallet(); });
   go.disabled = short;
 }
@@ -3661,7 +3663,7 @@ function initTrackMap() {
   const t = document.createElement("div"); t.className = "tm-target"; t.style.height = "100%";
   box.insertBefore(t, $("map-dist-badge"));
   trackMap = makeMap(t, o.pickup); tm = {};
-  tm.a = L.marker([o.pickup.lat, o.pickup.lng], { icon: pinIcon(o.kind === "makan" ? "#E3A73B" : "#1F9A46", o.kind === "makan" ? "R" : "A") }).addTo(trackMap);
+  tm.a = L.marker([o.pickup.lat, o.pickup.lng], { icon: pinIcon((o.kind === "makan" || o.kind === "mart") ? "#E3A73B" : "#1F9A46", o.kind === "makan" ? "R" : o.kind === "mart" ? "T" : "A") }).addTo(trackMap);
   tm.b = L.marker([o.dropoff.lat, o.dropoff.lng], { icon: pinIcon("#D93A2B", "B") }).addTo(trackMap);
   const line = decodeRoute(o.route);
   tm.route = L.polyline(line.length > 1 ? line : [[o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]], { color: "#124D7A", weight: 5, opacity: .85, lineCap: "round" }).addTo(trackMap);
@@ -3736,19 +3738,20 @@ function updateTrackMap(o, fitNow) {
   }
 }
 function orderDetailHtml(o) {
-  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
+  let h = `<div class="route-line"><span class="lf-tag" style="background:${(o.kind === "makan" || o.kind === "mart") ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : o.kind === "mart" ? "T" : "A")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
     <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
   if (bk(o.kind) === "antar" && o.pkg) h += `<div class="receipt-row"><span>Paket</span><span>${esc(sizeLabel(o.pkg.size))} • ${esc(o.pkg.desc)}</span></div><div class="receipt-row"><span>Penerima</span><span>${esc(o.pkg.rcvName)} • ${esc(o.pkg.rcvPhone)}</span></div>`;
   if (o.kind === "mart" && o.mart) h += `<div class="receipt-row"><span>Daftar belanja</span><span style="white-space:pre-line;text-align:right">${esc(o.mart.list)}</span></div><div class="receipt-row"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status !== "searching" && o.status !== "accepted" && o.status !== "atresto" ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}`;
   if (o.kind === "car" && o.seats) h += `<div class="receipt-row"><span>Mobil</span><span>${o.seats} kursi</span></div>`;
   if (o.kind === "makan" && o.items) h += `<div class="order-items" style="margin:6px 0">${o.items.map(i => `${i.qty}× ${esc(i.name)} — ${formatRp(i.qty * i.price)}`).join("<br>")}</div>`;
   if (o.note) h += `<div class="receipt-row"><span>Catatan</span><span>${esc(o.note)}</span></div>`;
-  if (o.food) h += `<div class="receipt-row"><span>Makanan</span><span>${formatRp(o.food)}</span></div>`;
+  if (o.food && o.kind !== "mart") h += `<div class="receipt-row"><span>Makanan</span><span>${formatRp(o.food)}</span></div>`;
   h += `<div class="receipt-row"><span>${bk(o.kind) === "ride" ? "Tarif" : "Ongkir"} (${(o.km || 0).toFixed(1)} km)</span><span>${formatRp(o.fareGross)}</span></div>`;
   if (o.service) h += `<div class="receipt-row"><span>Biaya layanan</span><span>${formatRp(o.service)}</span></div>`;
   if (o.discount) h += `<div class="receipt-row"><span>Promo ${esc(o.promoCode)}</span><span>− ${formatRp(o.discount)}</span></div>`;
   if (o.payment === "QRIS" && o.kode) h += `<div class="receipt-row"><span>Kode unik QRIS</span><span>${formatRp(o.kode)}</span></div>`;
-  h += `<div class="receipt-row total"><span>Total • ${esc(o.payment)}</span><span>${formatRp(orderTotal(o))}</span></div>`;
+  if (o.kind === "mart" && !o.food && o.mart) h += `<div class="receipt-row total"><span>Perkiraan total (maks) • ${esc(o.payment)}</span><span>${formatRp(orderTotal(o) + (+o.mart.budget || 0))}</span></div><div class="item-sub" style="text-align:right;margin-top:-4px">Belanja maks ${formatRp(o.mart.budget)} + ongkir ${formatRp(orderTotal(o))}. Total pasti mengikuti struk belanja.</div>`;
+  else h += `<div class="receipt-row total"><span>Total${o.kind === "mart" ? " (belanja + ongkir)" : ""} • ${esc(o.payment)}</span><span>${formatRp(orderTotal(o))}</span></div>`;
   return h;
 }
 function renderTracking() {
@@ -4402,13 +4405,13 @@ function driverIncoming(o) {
   const pk = o.pickup;
   const d = pos ? haversineKm(pos.lat, pos.lng, pk.lat, pk.lng) : null;
   const sheet = `<div class="inc-head"><div><div class="inc-svc">${KIND_ICON[o.kind] || ""} ${esc(KIND_LABEL[o.kind] || "Order")}</div><div class="inc-meta">${esc(o.payment)}${d != null ? " • " + fmtKm(d) + " dari kamu" : ""} • perjalanan ${(o.km || 0).toFixed(1)} km</div></div><div class="inc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${(o.kind === "makan" || o.kind === "mart") ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : o.kind === "mart" ? "T" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
     <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     ${o.kind === "makan" ? `<div class="item-sub">Talangan makanan ${formatRp(o.food || 0)} (dibayar tunai ke warung)</div>` : ""}
     ${cashShort ? `<div class="warn-box">Deposit kurang untuk komisi order tunai (${formatRp(s.platformNet)}). Top up Deposit dulu.</div>` : ""}`;
   showIncoming({
     id: o.id, title: "🔔 Order baru masuk!", sheet, goLabel: cashShort ? "Deposit kurang" : "Terima & menuju titik", goDisabled: cashShort, skipLabel: "Lewati",
-    me: pos, points: [{ ...pk, color: o.kind === "makan" ? "#E3A73B" : "#1F9A46", tag: o.kind === "makan" ? "R" : "A" }, { ...o.dropoff, color: "#D93A2B", tag: "B" }],
+    me: pos, points: [{ ...pk, color: (o.kind === "makan" || o.kind === "mart") ? "#E3A73B" : "#1F9A46", tag: o.kind === "makan" ? "R" : o.kind === "mart" ? "T" : "A" }, { ...o.dropoff, color: "#D93A2B", tag: "B" }],
     routes: [[pos, pk, { color: "#0F3E63", weight: 4, dashArray: "2,8", opacity: .9 }], [pk, o.dropoff, { color: "#124D7A", weight: 5, opacity: .85 }]],
     onGo: () => takeOrder(o.id, true)
   });
@@ -4416,7 +4419,7 @@ function driverIncoming(o) {
 function openOrderCard(o, dist) {
   const s = splitOf(o), cashShort = o.payment === "Tunai" && cashCapacity(Store.me) < s.platformNet;
   return `<div class="order-card"><div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(KIND_LABEL[o.kind])}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${(o.kind === "makan" || o.kind === "mart") ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : o.kind === "mart" ? "T" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
     <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     <div class="item-sub">🛣️ ${(o.km || 0).toFixed(1)} km • ${esc(o.payment)}${o.kind === "makan" ? ` • talangan makanan ${formatRp(o.food)}` : ""}${bk(o.kind) === "antar" && o.pkg ? ` • paket ${esc(sizeLabel(o.pkg.size).toLowerCase())}` : ""}</div>
     ${cashShort ? `<div class="warn-box">Order tunai butuh Deposit + Pendapatan minimal ${formatRp(s.platformNet)} untuk komisi. Top up Deposit di tab Dompet.</div>` : `<div class="row-btns"><button class="primary-btn" data-take="${esc(o.id)}">Terima order</button></div>`}</div>`;
