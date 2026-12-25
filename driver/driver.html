@@ -794,6 +794,9 @@ body{
 .pin.pin-ico span{display:flex;width:19px;height:19px;color:#fff}
 .pin.pin-ico svg,.lf-tag svg{width:100%;height:100%}
 .lf-tag svg{width:15px;height:15px;color:#fff}
+.promo-slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;border-radius:18px;scrollbar-width:none}
+.promo-slider::-webkit-scrollbar{display:none}
+.promo-slider img{flex:0 0 100%;width:100%;aspect-ratio:1080/577;object-fit:cover;border-radius:18px;scroll-snap-align:start;display:block;background:#1FB25A}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -1717,6 +1720,7 @@ else {
       </div>
       <button class="gps-refresh" id="gps-refresh-btn" title="Perbarui lokasi GPS">⟳</button>
     </div>
+    <div class="promo-slider" id="promo-slider" aria-label="Promo LajuGo"><img src="promo-1.jpg" alt="Beli makan, beli barang — sekarang lebih cepat dengan LajuGo" loading="eager" decoding="async"></div>
     <div class="wallet-card">
       <div class="wallet-left">
         <div class="wallet-label" id="hello-label">Saldo LajuPay</div>
@@ -2580,6 +2584,7 @@ const TAG_SVG = {
   A: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.3"/><path d="M5.5 20.5c.7-4.2 3.2-6.4 6.5-6.4s5.8 2.2 6.5 6.4"/></svg>`,
   B: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4h11.5l-2.7 4.2 2.7 4.3H6"/></svg>`,
   R: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7.5M4.8 3v4.8a2.2 2.2 0 0 0 4.4 0V3M7 10.5V21"/><path d="M17 21V3c-2.4 1.3-3.6 4-3.6 7.2V13H17"/></svg>`,
+  T: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>`,
   D: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/></svg>`
 };
 const tagIco = t => TAG_SVG[t] || esc(t);
@@ -2730,7 +2735,7 @@ function mountPicker(host, cfg) {
   if (mbox && map) setTimeout(() => { const nx = editable.find(x => !st[x.key]); if (nx) setActive(nx.key); mfOpen(true); }, 60);
   return {
     state: st, place,
-    setLine(ll) { if (!map) return; if (line) map.removeLayer(line); line = L.polyline(ll, { color: "#1F9A46", weight: 4, opacity: .85 }).addTo(map); }
+    setLine(ll) { if (!map) return; if (line) map.removeLayer(line); line = L.polyline(ll, { color: "#124D7A", weight: 4, opacity: .85 }).addTo(map); }
   };
 }
 
@@ -2872,6 +2877,44 @@ async function showIncoming(cfg) {
     try { const r = await getRoute(a, b); if (INC.id !== cfg.id) return; add(L.polyline(r.line, style)); r.line.forEach(p => all.push(p)); } catch (e) {}
   }
   if (INC.id === cfg.id) setTimeout(fitAll, 50);
+}
+// ---------- Admin: aktivitas driver & restoran per periode ----------
+let actPeriod = "hari", actView = "driver";
+function periodStart(p) {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  if (p === "pekan") d.setDate(d.getDate() - ((d.getDay() + 6) % 7));   // mulai Senin
+  if (p === "bulan") d.setDate(1);
+  return d.getTime();
+}
+function activityHTML() {
+  const t0 = periodStart(actPeriod), DONE = ["completed", "menunggu_verifikasi", "lunas"];
+  const os = Store.all("orders").filter(o => o.kind !== "pulsa" && tripTime(o) >= t0);
+  const seg = (k, arr, cur) => `<div class="seg" style="margin-bottom:10px">${arr.map(([v, l]) => `<button type="button" data-${k}="${v}" class="${cur === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  let h = `<div class="page-title">Aktivitas</div>` + seg("actp", [["hari", "Hari ini"], ["pekan", "Pekan ini"], ["bulan", "Bulan ini"]], actPeriod) + seg("actv", [["driver", "🛵 Driver"], ["resto", "🍽️ Restoran"]], actView);
+  if (actView === "driver") {
+    const by = {};
+    os.filter(o => o.driverId).forEach(o => {
+      const x = by[o.driverId] || (by[o.driverId] = { n: 0, earn: 0, gross: 0, batal: 0, kinds: {} });
+      if (DONE.includes(o.status)) { const s = splitOf(o); x.n++; x.earn += o.driverShare != null ? +o.driverShare : s.share; x.gross += (o.fareGross || o.fare || 0); x.kinds[o.kind] = (x.kinds[o.kind] || 0) + 1; }
+      else if (o.status === "cancelled") x.batal++;
+    });
+    const rows = Object.entries(by).filter(([, x]) => x.n || x.batal).sort((a, b) => b[1].n - a[1].n || b[1].earn - a[1].earn);
+    const tn = rows.reduce((s, [, x]) => s + x.n, 0), te = rows.reduce((s, [, x]) => s + x.earn, 0);
+    h += `<div class="stat-grid"><div class="stat"><div class="s-label">Driver aktif</div><div class="s-val">${rows.length}</div></div><div class="stat"><div class="s-label">Order selesai</div><div class="s-val">${tn}</div></div><div class="stat"><div class="s-label">Pendapatan driver</div><div class="s-val">${formatRp(te)}</div></div></div>` +
+      (rows.map(([u, x], i) => { const d = Store.get("drivers", u) || {}; return `<div class="hist-card"><div class="hc-ico">${i + 1}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(d.name || userName(u))}</div><div class="item-sub">${esc(d.vehicle || "")}${d.plate ? " " + esc(d.plate) : ""}${d.phone ? " • " + esc(d.phone) : ""}</div><div class="item-sub">${x.n} order${Object.keys(x.kinds).length ? " (" + Object.entries(x.kinds).map(([k, n]) => n + " " + (KIND_LABEL[k] || k).replace("LajuGo ", "")).join(", ") + ")" : ""}${x.batal ? " • " + x.batal + " batal" : ""}</div></div><div class="hc-amt">${formatRp(x.earn)}</div></div>`; }).join("") || `<div class="empty-state">Belum ada order driver di periode ini.</div>`);
+  } else {
+    const by = {};
+    os.filter(o => o.kind === "makan" && o.restoId).forEach(o => {
+      const x = by[o.restoId] || (by[o.restoId] = { n: 0, sales: 0, cut: 0, batal: 0 });
+      if (["picked", ...DONE].includes(o.status)) { x.n++; x.sales += +o.food || 0; x.cut += restoCutOf(o); }
+      else if (o.status === "cancelled") x.batal++;
+    });
+    const rows = Object.entries(by).filter(([, x]) => x.n || x.batal).sort((a, b) => b[1].n - a[1].n || b[1].sales - a[1].sales);
+    const tn = rows.reduce((s, [, x]) => s + x.n, 0), ts = rows.reduce((s, [, x]) => s + x.sales, 0), tc = rows.reduce((s, [, x]) => s + x.cut, 0);
+    h += `<div class="stat-grid"><div class="stat"><div class="s-label">Pesanan</div><div class="s-val">${tn}</div></div><div class="stat"><div class="s-label">Penjualan warung</div><div class="s-val">${formatRp(ts)}</div></div><div class="stat"><div class="s-label">Potongan LajuGo</div><div class="s-val">${formatRp(tc)}</div></div></div>` +
+      (rows.map(([id, x], i) => { const r = getResto(id) || {}; return `<div class="hist-card"><div class="hc-ico">${i + 1}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name || "Resto")}</div><div class="item-sub">${r.ownerUid ? "Mitra" : "Bukan mitra"}${r.phone ? " • " + esc(r.phone) : ""}</div><div class="item-sub">${x.n} pesanan${x.batal ? " • " + x.batal + " batal" : ""}${x.cut ? " • potongan " + formatRp(x.cut) : ""}</div></div><div class="hc-amt">${formatRp(x.sales)}</div></div>`; }).join("") || `<div class="empty-state">Belum ada pesanan restoran di periode ini.</div>`);
+  }
+  return h + `<div class="gps-note" style="text-align:left;margin-top:8px">Pekan dihitung mulai Senin. Pendapatan driver = bagian driver setelah komisi. Penjualan warung = total harga makanan.</div>`;
 }
 // Admin: bunyi untuk setiap order baru (termasuk pulsa/token yang perlu diproses)
 let admKnown = null;
@@ -3183,12 +3226,12 @@ function viewBooking(kind, preset) {
     <div style="height:20px"></div>`;
   const points = kind === "makan"
     ? [{ key: "pickup", label: "Resto", color: "#E3A73B", tag: "R", fixed: { lat: resto.lat, lng: resto.lng, name: resto.name } },
-       { key: "dropoff", label: "Antar ke", color: "#1F9A46", tag: "B", gps: true }]
+       { key: "dropoff", label: "Antar ke", color: "#D93A2B", tag: "B", gps: true }]
     : kind === "mart"
     ? [{ key: "pickup", label: "Belanja di (toko/pasar)", color: "#E3A73B", tag: "T", gps: false },
-       { key: "dropoff", label: "Antar ke", color: "#1F9A46", tag: "B", gps: true }]
-    : [{ key: "pickup", label: bk(kind) === "ride" ? "Titik jemput" : "Ambil barang di", color: "#124D7A", tag: "A", gps: true },
-       { key: "dropoff", label: bk(kind) === "ride" ? "Tujuan" : "Antar ke", color: "#1F9A46", tag: "B", gps: bk(kind) === "antar" }];
+       { key: "dropoff", label: "Antar ke", color: "#D93A2B", tag: "B", gps: true }]
+    : [{ key: "pickup", label: bk(kind) === "ride" ? "Titik jemput" : "Ambil barang di", color: "#1F9A46", tag: "A", gps: true },
+       { key: "dropoff", label: bk(kind) === "ride" ? "Tujuan" : "Antar ke", color: "#D93A2B", tag: "B", gps: bk(kind) === "antar" }];
   draft = { kind, pay: kind === "mart" && (prof.pay || "QRIS") === "LajuPay" ? "QRIS" : (prof.pay || "QRIS"), route: null, xl: false };
   draft.pk = mountPicker($("pk"), { points, onChange: () => requote() });
   if (userCoords) draft.pk.place(kind === "makan" || kind === "mart" ? "dropoff" : "pickup", userCoords);
@@ -3357,10 +3400,10 @@ function initTrackMap() {
   const t = document.createElement("div"); t.className = "tm-target"; t.style.height = "100%";
   box.insertBefore(t, $("map-dist-badge"));
   trackMap = makeMap(t, o.pickup); tm = {};
-  tm.a = L.marker([o.pickup.lat, o.pickup.lng], { icon: pinIcon(o.kind === "makan" ? "#E3A73B" : "#124D7A", o.kind === "makan" ? "R" : "A") }).addTo(trackMap);
-  tm.b = L.marker([o.dropoff.lat, o.dropoff.lng], { icon: pinIcon("#1F9A46", "B") }).addTo(trackMap);
+  tm.a = L.marker([o.pickup.lat, o.pickup.lng], { icon: pinIcon(o.kind === "makan" ? "#E3A73B" : "#1F9A46", o.kind === "makan" ? "R" : "A") }).addTo(trackMap);
+  tm.b = L.marker([o.dropoff.lat, o.dropoff.lng], { icon: pinIcon("#D93A2B", "B") }).addTo(trackMap);
   const line = decodeRoute(o.route);
-  tm.route = L.polyline(line.length > 1 ? line : [[o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]], { color: "#1E9A4A", weight: 5, opacity: .85, lineCap: "round" }).addTo(trackMap);
+  tm.route = L.polyline(line.length > 1 ? line : [[o.pickup.lat, o.pickup.lng], [o.dropoff.lat, o.dropoff.lng]], { color: "#124D7A", weight: 5, opacity: .85, lineCap: "round" }).addTo(trackMap);
   trackMap.fitBounds(tm.route.getBounds(), { padding: [30, 30] });
   updateTrackMap(o, true);
 }
@@ -3432,8 +3475,8 @@ function updateTrackMap(o, fitNow) {
   }
 }
 function orderDetailHtml(o) {
-  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
+  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
   if (bk(o.kind) === "antar" && o.pkg) h += `<div class="receipt-row"><span>Paket</span><span>${esc(sizeLabel(o.pkg.size))} • ${esc(o.pkg.desc)}</span></div><div class="receipt-row"><span>Penerima</span><span>${esc(o.pkg.rcvName)} • ${esc(o.pkg.rcvPhone)}</span></div>`;
   if (o.kind === "mart" && o.mart) h += `<div class="receipt-row"><span>Daftar belanja</span><span style="white-space:pre-line;text-align:right">${esc(o.mart.list)}</span></div><div class="receipt-row"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status !== "searching" && o.status !== "accepted" && o.status !== "atresto" ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}`;
   if (o.kind === "car" && o.seats) h += `<div class="receipt-row"><span>Mobil</span><span>${o.seats} kursi</span></div>`;
@@ -4032,22 +4075,22 @@ function driverIncoming(o) {
   const pk = o.pickup;
   const d = pos ? haversineKm(pos.lat, pos.lng, pk.lat, pk.lng) : null;
   const sheet = `<div class="inc-head"><div><div class="inc-svc">${KIND_ICON[o.kind] || ""} ${esc(KIND_LABEL[o.kind] || "Order")}</div><div class="inc-meta">${esc(o.payment)}${d != null ? " • " + fmtKm(d) + " dari kamu" : ""} • perjalanan ${(o.km || 0).toFixed(1)} km</div></div><div class="inc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     ${o.kind === "makan" ? `<div class="item-sub">Talangan makanan ${formatRp(o.food || 0)} (dibayar tunai ke warung)</div>` : ""}
     ${cashShort ? `<div class="warn-box">Deposit kurang untuk komisi order tunai (${formatRp(s.platformNet)}). Top up Deposit dulu.</div>` : ""}`;
   showIncoming({
     id: o.id, title: "🔔 Order baru masuk!", sheet, goLabel: cashShort ? "Deposit kurang" : "Terima & menuju titik", goDisabled: cashShort, skipLabel: "Lewati",
-    me: pos, points: [{ ...pk, color: o.kind === "makan" ? "#E3A73B" : "#124D7A", tag: o.kind === "makan" ? "R" : "A" }, { ...o.dropoff, color: "#1F9A46", tag: "B" }],
-    routes: [[pos, pk, { color: "#0F3E63", weight: 4, dashArray: "2,8", opacity: .9 }], [pk, o.dropoff, { color: "#1F9A46", weight: 5, opacity: .85 }]],
+    me: pos, points: [{ ...pk, color: o.kind === "makan" ? "#E3A73B" : "#1F9A46", tag: o.kind === "makan" ? "R" : "A" }, { ...o.dropoff, color: "#D93A2B", tag: "B" }],
+    routes: [[pos, pk, { color: "#0F3E63", weight: 4, dashArray: "2,8", opacity: .9 }], [pk, o.dropoff, { color: "#124D7A", weight: 5, opacity: .85 }]],
     onGo: () => takeOrder(o.id, true)
   });
 }
 function openOrderCard(o, dist) {
   const s = splitOf(o), cashShort = o.payment === "Tunai" && cashCapacity(Store.me) < s.platformNet;
   return `<div class="order-card"><div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(KIND_LABEL[o.kind])}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#1F9A46"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#D93A2B">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     <div class="item-sub">🛣️ ${(o.km || 0).toFixed(1)} km • ${esc(o.payment)}${o.kind === "makan" ? ` • talangan makanan ${formatRp(o.food)}` : ""}${bk(o.kind) === "antar" && o.pkg ? ` • paket ${esc(sizeLabel(o.pkg.size).toLowerCase())}` : ""}</div>
     ${cashShort ? `<div class="warn-box">Order tunai butuh Deposit + Pendapatan minimal ${formatRp(s.platformNet)} untuk komisi. Top up Deposit di tab Dompet.</div>` : `<div class="row-btns"><button class="primary-btn" data-take="${esc(o.id)}">Terima order</button></div>`}</div>`;
 }
@@ -4224,7 +4267,7 @@ function renderDriver() {
     const hist = Store.all("orders").filter(o => o.driverId === me && ["lunas", "cancelled", "bermasalah"].includes(o.status)).sort((a, b) => tripTime(b) - tripTime(a)).slice(0, 60);
     const done = hist.filter(o => o.status === "lunas");
     h += `<div class="page-title">Riwayat order</div><div class="stat-grid"><div class="stat"><div class="s-label">Total trip</div><div class="s-val">${done.length}</div></div><div class="stat"><div class="s-label">Total pendapatan</div><div class="s-val">${formatRp(done.reduce((x, o) => x + (o.driverShare || 0), 0))}</div></div></div>` +
-      (hist.map(o => `<div class="hist-card"><div class="hc-ico">${KIND_ICON[o.kind] || "🛵"}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(o.itemName || KIND_LABEL[o.kind])}</div><div class="item-sub">${new Date(tripTime(o)).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} • ${esc(o.payment)}${o.rating ? " • " + "★".repeat(o.rating) : ""}</div><div class="item-sub hc-route">${esc(shortName(o.pickup.name))} → ${esc(shortName(o.dropoff.name))}</div></div><div class="hc-amt ${o.status === "lunas" ? "" : "muted"}">${o.status === "lunas" ? "+" + formatRp(o.driverShare || 0) : o.status === "cancelled" ? "Batal" : "Kendala"}</div></div>`).join("") || `<div class="empty-state"><div class="big">🧾</div>Belum ada order selesai.</div>`);
+      (hist.map(o => `<div class="hist-card"><div class="hc-ico">${KIND_ICON[o.kind] || "🛵"}</div><div style="flex:1;min-width:0"><div class="item-title">${esc(o.itemName || KIND_LABEL[o.kind])}</div><div class="item-sub">${new Date(tripTime(o)).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} • ${esc(o.payment)}${o.rating ? " • " + "★".repeat(o.rating) : ""}</div></div><div class="hc-amt ${o.status === "lunas" ? "" : "muted"}">${o.status === "lunas" ? "+" + formatRp(o.driverShare || 0) : o.status === "cancelled" ? "Batal" : "Kendala"}</div></div>`).join("") || `<div class="empty-state"><div class="big">🧾</div>Belum ada order selesai.</div>`);
   } else if (drvTab === "area") {
     const hot = Store.get("settings", "hot") || {}, cells = hot.cells || [];
     h += `<div class="page-title">Area ramai</div><div class="gps-note" style="text-align:left;margin:-6px 0 10px">Titik jemput yang paling sering ada order dalam ${hot.days || 30} hari terakhir${hot.at ? " • diperbarui " + new Date(hot.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}. Mangkal di dekat area ini supaya cepat dapat order.</div>
@@ -4363,7 +4406,7 @@ function renderAdmin() {
   const set = Store.get("settings", "app") || {}, t = tariff(), c = pendingCounts();
   const orders = Store.all("orders"), day0 = new Date(); day0.setHours(0, 0, 0, 0);
   const wallets = Store.all("wallets"), floatCust = wallets.reduce((s, w) => s + (+w.cust || 0), 0), drvSum = wallets.reduce((s, w) => s + (+w.drv || 0), 0), depSum = wallets.reduce((s, w) => s + (+w.dep || 0), 0);
-  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["bonus", "Bonus & Ulasan"], ["info", "Info"], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
+  let h = `<div class="tabs" id="adm-tabs">${[["ringkas", "Ringkasan"], ["saldo", "Saldo" + (c.tu + c.wd ? ` (${c.tu + c.wd})` : "")], ["verif", "QRIS" + (c.pay ? ` (${c.pay})` : "")], ["mitra", "Mitra" + (c.ap ? ` (${c.ap})` : "")], ["bonus", "Bonus & Ulasan"], ["info", "Info"], ["pulsa", "Pulsa" + (c.pz ? ` (${c.pz})` : "")], ["aktivitas", "Aktivitas"], ["tarif", "Tarif"], ["tempat", "Tempat"], ["resto", "Resto"]].map(x => `<button data-at="${x[0]}" class="${admTab === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
   if (admTab === "ringkas") {
     const todayO = orders.filter(o => o.createdAt >= day0.getTime()), lunas = orders.filter(o => o.status === "lunas");
     const net = lunas.reduce((s, o) => s + (o.platformNet || 0), 0);
@@ -4455,6 +4498,8 @@ function renderAdmin() {
       return `<div class="card-block"><div class="oc-head"><div class="item-title">${isOn ? "🟢" : "⚪"} ${esc(d.name)}</div><div class="oc-money">${formatRp(walletOf(d.id).drv)} <span style="font-size:.7rem;color:var(--ink-soft)">+dep ${formatRp(walletOf(d.id).dep)}</span></div></div>
         <div class="item-sub">${esc(d.vehicle)} • ${esc(d.phone || "-")} • ★ ${r ? r.avg.toFixed(1) : "-"} • ${(d.services || ["ride", "antar", "makan"]).map(k => KIND_ICON[k]).join(" ")}</div></div>`;
     }).join("") || `<div class="empty-state">Belum ada driver.</div>`);
+  } else if (admTab === "aktivitas") {
+    h += activityHTML();
   } else if (admTab === "tarif") {
     const row = (k, lbl) => `<div class="eyebrow">${lbl}</div><div class="form-grid"><div><label>Dasar</label><input class="field" data-t="${k}.base" inputmode="numeric" value="${t[k].base}"></div><div><label>Per km</label><input class="field" data-t="${k}.perKm" inputmode="numeric" value="${t[k].perKm}"></div><div><label>Minimum</label><input class="field" data-t="${k}.min" inputmode="numeric" value="${t[k].min}"></div></div>`;
     h += row("ride", "🏍️ Ride (ojek)") + row("antar", "📦 Kirim (kurir barang)") +
@@ -4529,6 +4574,8 @@ function renderAdmin() {
   el.innerHTML = h;
   bindZoom(el);
   el.querySelectorAll("[data-at]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.at; renderAdmin(); }));
+  el.querySelectorAll("[data-actp]").forEach(b => b.addEventListener("click", () => { actPeriod = b.dataset.actp; renderAdmin(); }));
+  el.querySelectorAll("[data-actv]").forEach(b => b.addEventListener("click", () => { actView = b.dataset.actv; renderAdmin(); }));
   const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
   const all = (sel, fn) => el.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => fn(b)));
   const done = () => afterLocalWrite();
@@ -4757,7 +4804,7 @@ function navUpdate(fresh) {
   const key = tg.o.id + tg.o.status;
   if (NAV.tgtKey !== key) {
     NAV.tgtKey = key; $("nav-dest").textContent = tg.name + ": " + (toPickupPhase(tg.o) ? tg.o.pickup.name : tg.o.dropoff.name);
-    if (NAV.dest) NAV.dest.setLatLng([tg.t.lat, tg.t.lng]); else NAV.dest = L.marker([tg.t.lat, tg.t.lng], { icon: pinIcon("#1F9A46", "B") }).addTo(NAV.map);
+    if (NAV.dest) NAV.dest.setLatLng([tg.t.lat, tg.t.lng]); else NAV.dest = L.marker([tg.t.lat, tg.t.lng], { icon: pinIcon("#D93A2B", "B") }).addTo(NAV.map);
     if (NAV.route) navSpeak("Rute baru menuju " + tg.name.toLowerCase());
     NAV.route = null; navReroute(pos, tg); return;
   }
@@ -4848,8 +4895,8 @@ function foodIncoming(o) {
     <div class="item-sub" style="margin-top:6px">💵 Driver membayar tunai ${formatRp(o.food || 0)} saat mengambil.${cut ? " Potongan LajuGo " + formatRp(cut) + " dari Saldo LajuPay warung." : ""}</div>`;
   showIncoming({
     id: o.id, title: "🔔 Pesanan baru masuk!", sheet, goLabel: "Terima & mulai masak", skipLabel: "Lihat nanti",
-    me: null, points: [{ lat: +r.lat, lng: +r.lng, color: "#E3A73B", tag: "R" }].concat(dp ? [{ ...dp, color: "#1F9A46", tag: "B" }] : [], dr && dr.lat != null ? [{ lat: dr.lat, lng: dr.lng, color: "#124D7A", tag: "D" }] : []),
-    routes: dp ? [[{ lat: +r.lat, lng: +r.lng }, dp, { color: "#1F9A46", weight: 5, opacity: .85 }]] : [],
+    me: null, points: [{ lat: +r.lat, lng: +r.lng, color: "#E3A73B", tag: "R" }].concat(dp ? [{ ...dp, color: "#D93A2B", tag: "B" }] : [], dr && dr.lat != null ? [{ lat: dr.lat, lng: dr.lng, color: "#124D7A", tag: "D" }] : []),
+    routes: dp ? [[{ lat: +r.lat, lng: +r.lng }, dp, { color: "#124D7A", weight: 5, opacity: .85 }]] : [],
     onGo: async () => { const res = await guard(Store.upd("orders", o.id, { mStatus: "dimasak", mAt: Date.now() })); if (res === "__err") return false; showToast("Pesanan diterima — selamat memasak"); foodTab = "pesanan"; afterLocalWrite(); return true; }
   });
 }
@@ -5204,7 +5251,7 @@ function renderShare(tok) {
   const sec = Math.round((Date.now() - shSeen.local) / 1000);
   $("sh-fresh").textContent = done || cancel || s.lat == null ? "" : sec < 60 ? "● Lokasi diperbarui langsung" : "Lokasi terakhir " + Math.round(sec / 60) + " menit lalu";
   $("sh-info").innerHTML = `<div class="receipt-row"><span>Driver</span><span>${esc(s.driverName || "Belum ada")}</span></div><div class="receipt-row"><span>Kendaraan</span><span>${esc(s.vehicle || "-")}</span></div><div class="receipt-row"><span>Dari</span><span>${esc(shortName(s.pickup.name || "Titik jemput"))}</span></div><div class="receipt-row"><span>Ke</span><span>${esc(shortName(s.dropoff.name || "Tujuan"))}</span></div>`;
-  if (!shMarks.a) { shMarks.a = L.marker([s.pickup.lat, s.pickup.lng], { icon: pinIcon("#124D7A", "A") }).addTo(shMap); shMarks.b = L.marker([s.dropoff.lat, s.dropoff.lng], { icon: pinIcon("#1F9A46", "B") }).addTo(shMap); }
+  if (!shMarks.a) { shMarks.a = L.marker([s.pickup.lat, s.pickup.lng], { icon: pinIcon("#1F9A46", "A") }).addTo(shMap); shMarks.b = L.marker([s.dropoff.lat, s.dropoff.lng], { icon: pinIcon("#D93A2B", "B") }).addTo(shMap); }
   if (s.lat != null && !done && !cancel) {
     if (!shMarks.m) shMarks.m = L.marker([s.lat, s.lng], { icon: motoIcon(), zIndexOffset: 1000 }).addTo(shMap); else shMarks.m.setLatLng([s.lat, s.lng]);
   } else if (shMarks.m) { shMap.removeLayer(shMarks.m); shMarks.m = null; }
