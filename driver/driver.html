@@ -850,6 +850,26 @@ body{
 .chat-photo{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line,#dfe6ea);background:#fff;font-size:20px}
 .chat-call{display:flex;gap:6px;margin-left:auto;margin-right:8px}
 .chat-call a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:10px;background:#eaf7ef;color:#1F9A46;font-weight:700;font-size:13px;text-decoration:none}
+.map-box.full .mf-top{flex-direction:column;align-items:stretch;gap:6px}
+.mf-card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(0,0,0,.2);padding:6px 8px}
+.mf-line{display:flex;align-items:center;gap:8px;padding:4px 0}
+.mf-line + .mf-line{border-top:1px solid #eef2f4}
+.mf-line.on .mf-input{background:#eaf3fb;outline:2px solid #124D7A}
+.mf-input{flex:1;min-width:0;border:0;background:#f2f5f6;border-radius:10px;padding:10px 10px;font:500 15px var(--font-body);color:#1b2a36}
+.mf-fixed{flex:1;min-width:0;font-weight:600;font-size:15px;padding:10px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-sbtn{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:#124D7A;color:#fff;font-size:16px}
+.mf-line .mf-x{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:#f2f5f6;font-size:18px;box-shadow:none}
+.mf-res{background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.2);max-height:46vh;overflow:auto}
+.mf-res:empty{display:none}
+.mf-res .lf-res{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f4;background:none;padding:12px 14px;font-size:14px}
+.mf-res .quote-empty{padding:12px 14px}
+#mf-quote:empty{display:none}
+.mfq-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.mfq-total{font-size:22px;font-weight:800;color:#124D7A;line-height:1.1}
+.mfq-sub{font-size:12px;color:#5b6b78}
+.mfq-pay{display:flex;gap:4px}
+.mfq-pay button{border:1.5px solid #dfe6ea;background:#fff;border-radius:10px;padding:7px 8px;font-size:12px;font-weight:700;color:#33434f}
+.mfq-pay button.on{border-color:#124D7A;color:#124D7A;background:#eaf3fb}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -2658,8 +2678,8 @@ function mountPicker(host, cfg) {
   const editable = cfg.points.filter(p => !p.fixed);
   host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div>
       <button class="map-full-btn" type="button" aria-label="Buka peta layar penuh">⛶ Layar penuh</button>
-      <div class="mf-top">${editable.map(p => `<button class="mf-pt" type="button" data-mfpt="${p.key}"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><span class="t">${esc(p.label)}</span></button>`).join("")}<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button></div>
-      <div class="mf-bottom"><div class="mf-lab"></div><div class="mf-addr"></div><div class="mf-row"><button class="ghost-btn" type="button" data-mfsearch>🔍 Cari</button>${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps>📍 Saya</button>` : ""}<button class="primary-btn" type="button" data-mfok style="flex:1.6">Pakai titik ini</button></div></div>
+      <div class="mf-top"><div class="mf-card">${cfg.points.map((p, i) => `<div class="mf-line ${p.fixed ? "fixed" : ""}" ${p.fixed ? "" : `data-mfpt="${p.key}"`}><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span>${p.fixed ? `<div class="mf-fixed">${esc(p.fixed.name)}</div>` : `<input class="mf-input" data-mfin="${p.key}" placeholder="${esc(p.label)} — ketik alamat atau tempat" autocomplete="off" enterkeyhint="search"><button class="mf-sbtn" type="button" data-mfsrch="${p.key}" aria-label="Cari ${esc(p.label)}">🔍</button>`}${i === 0 ? `<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button>` : ""}</div>`).join("")}</div><div class="mf-res" id="mf-res"></div></div>
+      <div class="mf-bottom"><div id="mf-quote"></div><div class="mf-row" id="mf-pickrow"><div class="mf-lab" style="flex:1;align-self:center"></div>${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps style="flex:none;padding:10px 14px">📍 Lokasi saya</button>` : ""}</div></div>
     </div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
       ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
@@ -2679,10 +2699,10 @@ function mountPicker(host, cfg) {
   const mbox = host.querySelector(".map-box");
   function mfSync() {
     if (!mbox) return;
-    mbox.querySelectorAll("[data-mfpt]").forEach(b => { b.classList.toggle("on", b.dataset.mfpt === active); const v = st[b.dataset.mfpt]; b.querySelector(".t").textContent = v && v.name ? v.name : (editable.find(x => x.key === b.dataset.mfpt) || {}).label || ""; });
-    const p = editable.find(x => x.key === active), v = active && st[active];
-    mbox.querySelector(".mf-lab").textContent = p ? p.label + " — ketuk peta atau geser pin" : "";
-    mbox.querySelector(".mf-addr").textContent = v ? (v.name || "Mencari alamat…") : "Belum dipilih";
+    mbox.querySelectorAll("[data-mfpt]").forEach(b => b.classList.toggle("on", b.dataset.mfpt === active));
+    mbox.querySelectorAll("[data-mfin]").forEach(inp => { if (document.activeElement !== inp) { const v = st[inp.dataset.mfin]; inp.value = v && v.name && v.name !== "Mencari alamat…" ? v.name : ""; } });
+    const p = editable.find(x => x.key === active), need = editable.find(x => !st[x.key]);
+    mbox.querySelector(".mf-lab").textContent = need ? "Ketik " + need.label.toLowerCase() + " di atas, atau ketuk peta" : p ? "Geser pin atau ketuk peta untuk " + p.label.toLowerCase() : "";
   }
   function mfOpen(on) {
     if (!mbox || !map) return;
@@ -2693,13 +2713,15 @@ function mountPicker(host, cfg) {
   if (mbox) {
     mbox.querySelector(".map-full-btn").addEventListener("click", () => mfOpen(true));
     mbox.querySelector(".mf-x").addEventListener("click", () => mfOpen(false));
-    mbox.querySelectorAll("[data-mfpt]").forEach(b => b.addEventListener("click", () => { setActive(b.dataset.mfpt); const v = st[b.dataset.mfpt]; if (v && map) map.setView([v.lat, v.lng], Math.max(map.getZoom(), 16)); }));
-    mbox.querySelector("[data-mfok]").addEventListener("click", () => {
-      if (!st[active]) { showToast("Ketuk peta untuk memilih titik"); return; }
-      const next = editable.find(x => !st[x.key]);
-      if (next) { setActive(next.key); showToast("Sekarang pilih " + next.label.toLowerCase()); } else { mfOpen(false); host.scrollIntoView({ block: "start" }); }
+    const mres = mbox.querySelector("#mf-res");
+    mbox.querySelectorAll("[data-mfin]").forEach(inp => {
+      const key = inp.dataset.mfin;
+      inp.addEventListener("focus", () => { setActive(key); inp.select(); });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); doSearch(key, inp.value, mres); } });
+      inp.addEventListener("input", () => { clearTimeout(inp._t); const q = inp.value.trim(); if (q.length >= 4 && !parseCoords(q)) inp._t = setTimeout(() => doSearch(key, q, mres, true), 700); else if (!q) mres.innerHTML = ""; });
     });
-    mbox.querySelector("[data-mfsearch]").addEventListener("click", () => { mfOpen(false); const inp = host.querySelector(`[data-in="${active}"]`); if (inp) { inp.scrollIntoView({ block: "center" }); setTimeout(() => inp.focus(), 250); } });
+    mbox.querySelectorAll("[data-mfsrch]").forEach(b => b.addEventListener("click", () => { const inp = mbox.querySelector(`[data-mfin="${b.dataset.mfsrch}"]`); doSearch(b.dataset.mfsrch, inp.value, mres); }));
+    mbox.querySelector(".pk-map").addEventListener("pointerdown", () => { mres.innerHTML = ""; const a = document.activeElement; if (a && a.dataset && a.dataset.mfin) a.blur(); });
     const g = mbox.querySelector("[data-mfgps]");
     if (g) g.addEventListener("click", () => {
       if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
@@ -2732,7 +2754,7 @@ function mountPicker(host, cfg) {
         });
       }
     }
-    if (!(mbox && mbox.classList.contains("full"))) fit();
+    if (!(mbox && mbox.classList.contains("full")) || editable.every(x => st[x.key])) fit();
     const next = editable.find(x => !st[x.key]);
     setActive(mbox && mbox.classList.contains("full") ? key : (next ? next.key : key));
     cfg.onChange && cfg.onChange(st);
@@ -2760,21 +2782,25 @@ function mountPicker(host, cfg) {
     res.querySelectorAll("[data-lbl]").forEach(x => x.addEventListener("click", () => go(x.dataset.lbl)));
     res.querySelector("[data-lblok]").addEventListener("click", () => go(res.querySelector("[data-lblin]").value));
   }));
-  const doSearch = async key => {
-    const inp = host.querySelector(`[data-in="${key}"]`), res = host.querySelector(`[data-res="${key}"]`);
-    const q = inp.value.trim();
+  const doSearch = async (key, qIn, resIn, quiet) => {
+    const inp = host.querySelector(`[data-in="${key}"]`), res = resIn || host.querySelector(`[data-res="${key}"]`);
+    const q = String(qIn != null ? qIn : inp.value).trim();
+    if (qIn != null && inp) inp.value = q;
     const pc = parseCoords(q);
     if (pc) { res.innerHTML = ""; place(key, pc); showToast("Lokasi dari koordinat dipasang"); return; }
-    if (q.length < 3) { showToast("Ketik minimal 3 huruf"); return; }
+    if (q.length < 3) { if (!quiet) showToast("Ketik minimal 3 huruf"); return; }
+    res.dataset.q = q;
     res.innerHTML = `<div class="quote-empty">Mencari…</div>`;
     let list = localMatches(q);
     try { list = list.concat(GMAP ? await searchPlaceGoogle(q, currentOrigin()) : await searchPlace(q, currentOrigin())); } catch (e) { console.warn(e); }
+    if (res.dataset.q !== q) return;   // sudah ada pencarian yang lebih baru
     if (!list.length) { res.innerHTML = `<div class="quote-empty">Belum ketemu. Ketuk langsung di peta lalu geser pin, atau tempel koordinat dari Google Maps (tekan lama titiknya di Google Maps, lalu salin angka yang muncul).</div>`; return; }
     res.innerHTML = list.slice(0, 7).map((x, i) => `<button class="lf-res" data-i="${i}" type="button">${x.tag || "📍"} ${esc(x.name)}</button>`).join("") + (GMAP ? `<div class="g-attr">Hasil pencarian oleh Google</div>` : "");
     res.querySelectorAll(".lf-res").forEach(b => b.addEventListener("click", async () => {
       let x = list[+b.dataset.i];
       if (x.pred) { b.textContent = "Mengambil lokasi…"; try { x = await resolveGooglePlace(x); } catch (e) { showToast("Gagal mengambil lokasi tempat"); return; } }
       res.innerHTML = ""; place(key, x, x.name);
+      if (map && mbox && mbox.classList.contains("full")) { const nx = editable.find(z => !st[z.key]); if (nx) { setActive(nx.key); const ni = mbox.querySelector(`[data-mfin="${nx.key}"]`); if (ni) setTimeout(() => ni.focus(), 150); } else fit(); }
     }));
   };
   host.querySelectorAll("[data-search]").forEach(b => b.addEventListener("click", () => doSearch(b.dataset.search)));
@@ -3519,6 +3545,7 @@ function renderQuote() {
   const d = draft; if (!d || !d.pk || !$("quote")) return;
   const q = $("quote"), go = $("o-go"), s = d.pk.state;
   if (!d.route) {
+    if ($("mf-quote")) { $("mf-quote").innerHTML = ""; $("mf-pickrow").style.display = ""; }
     q.innerHTML = `<div class="quote-empty">${!s.pickup ? (d.kind === "mart" ? "Tentukan toko/pasar tempat belanja" : "Tentukan titik " + (bk(d.kind) === "ride" ? "jemput" : "ambil paket")) : "Tentukan tujuan"} untuk melihat tarif</div>`;
     go.disabled = true; return;
   }
@@ -3549,6 +3576,21 @@ function renderQuote() {
     (short ? `<div class="warn-box">Saldo LajuPay kurang ${formatRp(showTotal - bal)}. <a href="#" id="q-topup" style="color:inherit;font-weight:700">Top up</a> atau pilih QRIS/Tunai.</div>` : "");
   const qt = $("q-topup"); if (qt) qt.addEventListener("click", e => { e.preventDefault(); openWallet(); });
   go.disabled = short;
+  // Ringkasan tarif + tombol pesan langsung di peta layar penuh
+  const mq = $("mf-quote");
+  if (mq) {
+    const simple = d.kind === "ride" || d.kind === "car", pays = [...document.querySelectorAll("#pay-seg [data-pay]")].map(b => b.dataset.pay);
+    mq.innerHTML = `<div class="mfq-top"><div><div class="mfq-total">${formatRp(showTotal)}</div><div class="mfq-sub">${r.km.toFixed(1)} km • ±${r.min} menit${d.kind === "mart" ? " • perkiraan maks" : ""}${d.disc ? " • promo −" + formatRp(d.disc) : ""}</div></div><div class="mfq-pay">${pays.map(v => `<button type="button" data-mfpay="${v}" class="${d.pay === v ? "on" : ""}">${v}</button>`).join("")}</div></div>
+      ${short ? `<div class="warn-box" style="margin:0 0 8px">Saldo LajuPay kurang ${formatRp(showTotal - bal)} — pilih QRIS atau Tunai.</div>` : ""}
+      <button class="primary-btn" type="button" id="mfq-go" style="margin:0" ${simple && short ? "disabled" : ""}>${simple ? SVC_TITLE[d.kind][1] : "Lanjut isi detail ›"}</button>`;
+    $("mf-pickrow").style.display = "none";
+    mq.querySelectorAll("[data-mfpay]").forEach(b => b.addEventListener("click", () => { const t = document.querySelector(`#pay-seg [data-pay="${b.dataset.mfpay}"]`); if (t) t.click(); }));
+    $("mfq-go").addEventListener("click", () => {
+      if (simple) { if (go.disabled) { showToast("Lengkapi pesanan dulu"); return; } go.click(); return; }
+      const x = document.querySelector(".map-box.full .mf-x"); if (x) x.click();
+      const f = document.querySelector("#pkg-desc, #mart-list, #o-note"); if (f) setTimeout(() => { f.scrollIntoView({ block: "center" }); f.focus(); }, 200);
+    });
+  }
 }
 async function submitDraft() {
   const d = draft; if (!d || !d.route || $("o-go").disabled) return;
