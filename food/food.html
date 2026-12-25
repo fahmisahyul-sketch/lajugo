@@ -939,6 +939,10 @@ body{
 .mf-sug-ico{flex:none;width:34px;height:34px;border-radius:50%;background:#e6f6ec;color:#1F9A46;display:flex;align-items:center;justify-content:center}
 .mf-sug-ico svg{width:18px;height:18px}
 .mf-sug-ico.star{background:#fdf1e3}
+.nav-mart-card{background:#f4f7f8;border-radius:14px;padding:10px 12px;margin:6px 0 8px;max-height:30vh;overflow:auto}
+.nm-head{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:#1b2a36}
+.nm-head span{font-weight:700;font-size:12px;color:#1F9A46}
+.nm-list{white-space:pre-line;font-size:14px;color:#33434f;margin-top:4px;line-height:1.45}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -2015,6 +2019,7 @@ else {
   <div class="nav-bottom">
     <div class="nav-dest" id="nav-dest"></div>
     <div class="nav-rest" id="nav-rest"></div>
+    <div id="nav-mart"></div>
     <button class="primary-btn hidden" id="nav-step" type="button"></button>
     <div class="nav-tools"><button type="button" id="nav-chat" aria-label="Chat pelanggan">💬 Chat<span class="badge hidden" id="nav-chat-badge"></span></button><button type="button" id="nav-voice" aria-label="Suara">🔊</button><button type="button" id="nav-gmaps">Google Maps</button><button type="button" id="nav-close">Tutup peta</button></div>
   </div>
@@ -5518,6 +5523,20 @@ function navUpdate(fresh) {
   const nb = document.querySelector("#driver-body [data-next]");
   $("nav-step").textContent = nb ? nb.textContent : "";
   $("nav-step").classList.toggle("hidden", !nb);
+  navMartPanel();
+}
+// Mart/Care: daftar belanja + isi total struk langsung di layar navigasi
+function navMartPanel() {
+  const box = $("nav-mart"); if (!box) return;
+  const o = driverActive();
+  if (!o || bk(o.kind) !== "mart" || !o.mart || !["accepted", "atresto"].includes(o.status)) { if (box._k) { box.innerHTML = ""; box._k = ""; } return; }
+  const k = o.id + o.status + (o.mart.list || "");
+  if (box._k === k) return;
+  const keep = ($("nav-struk") || {}).value || "";
+  box._k = k;
+  box.innerHTML = `<div class="nav-mart-card"><div class="nm-head">${o.kind === "care" ? "💊 Daftar obat" : "🛒 Daftar belanja"}<span>Batas ${formatRp(o.mart.budget)}</span></div>
+    <div class="nm-list">${esc(o.mart.list)}</div>
+    ${o.status === "atresto" ? `<input class="field" id="nav-struk" inputmode="numeric" placeholder="Total belanja sesuai struk, mis. 87500" value="${esc(keep)}" style="margin:8px 0 0">` : `<div class="item-sub" style="margin-top:4px">Sampai di ${o.kind === "care" ? "apotek" : "toko"}, tekan tombol di bawah lalu mulai belanja.</div>`}</div>`;
 }
 function openNav() {
   const tg = navTarget(); if (!tg) return;
@@ -5544,6 +5563,7 @@ $("nav-chat").addEventListener("click", () => { const o = driverActive(); if (o)
 let navUnread = 0;
 function navChatTick() {
   if (APP_MODE !== "driver") return;
+  if (NAV.open) navMartPanel();
   const o = driverActive(), n = o ? unreadCount(o.id, "drv") : 0, b = $("nav-chat-badge");
   if (b) { b.textContent = n; b.classList.toggle("hidden", !n); }
   if (n > navUnread && (NAV.open || document.querySelector("#inc-ov.show, #qris-pop.show")) && !(chatCtx && $("chat-modal").classList.contains("show"))) {
@@ -5555,7 +5575,11 @@ function navChatTick() {
 $("nav-voice").addEventListener("click", () => { NAV.voice = !NAV.voice; try { localStorage.setItem("lg_navvoice", NAV.voice ? "1" : "0"); } catch (e) {} $("nav-voice").textContent = NAV.voice ? "🔊" : "🔇"; if (NAV.voice) navSpeak("Suara navigasi aktif"); else try { speechSynthesis.cancel(); } catch (e) {} });
 $("nav-center").addEventListener("click", () => { NAV.follow = true; $("nav-center").classList.add("hidden"); navUpdate(false); });
 $("nav-gmaps").addEventListener("click", () => { const tg = navTarget(); if (tg) window.open(`https://www.google.com/maps/dir/?api=1&destination=${tg.t.lat},${tg.t.lng}&travelmode=driving`, "_blank", "noopener"); });
-$("nav-step").addEventListener("click", () => { const nb = document.querySelector("#driver-body [data-next]"); if (nb) nb.click(); setTimeout(() => navUpdate(false), 600); });
+$("nav-step").addEventListener("click", () => {
+  const nb = document.querySelector("#driver-body [data-next]");
+  const ns = $("nav-struk"), ds = $("struk-amt"); if (ns && ds) ds.value = ns.value;   // salin total struk dari layar navigasi
+  if (nb) nb.click(); setTimeout(() => navUpdate(false), 600);
+});
 
 
 // =====================================================================
