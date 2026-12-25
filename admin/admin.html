@@ -3026,7 +3026,7 @@ function renderSlides() {
     if (!box.isConnected || !$("screen-home").classList.contains("active")) return;
     const w = box.clientWidth + 10, i = Math.round(box.scrollLeft / w), n = box.children.length;
     box.scrollTo({ left: ((i + 1) % n) * w, behavior: REDUCED_MOTION ? "auto" : "smooth" });
-  }, 4500);
+  }, 30000);   // slide berganti setiap 30 detik
 }
 // ---------- Donasi ----------
 function donasiList() { return Store.all("donasi").filter(d => !d.deleted && d.active !== false).sort((a, b) => (b.at || 0) - (a.at || 0)); }
@@ -3110,7 +3110,7 @@ function promoAdminHTML() {
   const de = donEdit && donEdit !== "new" ? Store.get("donasi", donEdit) || {} : {};
   const dons = Store.all("donations").filter(x => x.status === "paid").sort((a, b) => (b.paidAt || 0) - (a.paidAt || 0)).slice(0, 30);
   return `<div class="page-title">Slide di atas saldo</div>
-    <div class="gps-note" style="text-align:left;margin:-6px 0 10px">Gambar lebar (perbandingan ±2:1, mis. 1080×577). Slide bergeser otomatis di beranda pengguna. Kalau kosong, banner bawaan LajuGo yang tampil.</div>
+    <div class="gps-note" style="text-align:left;margin:-6px 0 10px">Gambar lebar (perbandingan ±2:1, mis. 1080×577). Slide berganti otomatis setiap 30 detik di beranda pengguna. Kalau kosong, banner bawaan LajuGo yang tampil.</div>
     ${sl.map((s, i) => `<div class="card-block"><div class="slide-adm"><img src="${safeImg(s.img)}" alt=""><div style="flex:1;min-width:0"><div class="item-title">${esc(s.title || "Slide " + (i + 1))}</div><div class="item-sub">${s.active === false ? "⚪ disembunyikan" : "🟢 tampil"}</div>
       <select class="field" data-slink="${esc(s.id)}" style="margin:6px 0 0;padding:8px">${linkOpts(s.link || "")}</select></div></div>
       <div class="row-btns" style="margin-top:8px"><button class="small-btn" data-sup="${esc(s.id)}" ${i === 0 ? "disabled" : ""}>↑</button><button class="small-btn" data-sdown="${esc(s.id)}" ${i === sl.length - 1 ? "disabled" : ""}>↓</button><button class="small-btn" data-shide="${esc(s.id)}">${s.active === false ? "Tampilkan" : "Sembunyikan"}</button><button class="small-btn" data-sdel="${esc(s.id)}" style="color:#D93A2B">Hapus</button></div></div>`).join("") || `<div class="empty-state">Belum ada slide.</div>`}
