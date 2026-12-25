@@ -869,6 +869,13 @@ body{
 .mf-res .lf-res{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f4;background:none;padding:12px 14px;font-size:14px}
 .mf-res .quote-empty{padding:12px 14px}
 #mf-quote:empty{display:none}
+#mf-detail{position:absolute;left:0;right:0;bottom:0;z-index:1200;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);max-height:82%;display:flex;flex-direction:column}
+.mfd-head{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;font-size:16px}
+.mfd-back{width:38px;height:38px;border-radius:12px;border:0;background:#f2f5f6;font-size:24px;line-height:1;color:#124D7A}
+.mfd-body{overflow:auto;padding:4px 14px;flex:1;min-height:0}
+.mfd-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef2f4;display:flex;flex-direction:column;gap:8px}
+.mfd-total{font-size:20px;font-weight:800;color:#124D7A;display:flex;justify-content:space-between;align-items:baseline}
+.mfd-total span{font-size:12px;font-weight:600;color:#5b6b78}
 .mfq-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .mfq-total{font-size:22px;font-weight:800;color:#124D7A;line-height:1.1}
 .mfq-sub{font-size:12px;color:#5b6b78}
@@ -2787,6 +2794,7 @@ function mountPicker(host, cfg) {
   }
   function mfOpen(on) {
     if (!mbox || !map) return;
+    if (!on) closeDetailSheet();
     mbox.classList.toggle("full", on); document.body.style.overflow = on ? "hidden" : "";
     setTimeout(() => { map.invalidateSize(); const v = active && st[active]; if (on && v) map.setView([v.lat, v.lng], Math.max(map.getZoom(), 17)); else fit(); }, 120);
     mfSync();
@@ -3462,6 +3470,7 @@ function hwBack() {
   if (vis("cancel-modal")) { $("cancel-modal").classList.remove("show"); return true; }
   if (vis("profile-modal")) return true;
   if (typeof NAV !== "undefined" && NAV.open) { closeNav(); return true; }
+  if ($("mf-detail")) { closeDetailSheet(); return true; }
   const mf = document.querySelector(".map-box.full .mf-x"); if (mf) { mf.click(); return true; }
   const act = document.querySelector(".screen.active"); if (!act) return false;
   if (APP_MODE === "user") {
@@ -3773,11 +3782,11 @@ function viewBooking(kind, preset) {
     <div class="two"><input class="field" id="rcv-name" placeholder="Nama penerima" maxlength="40"><input class="field" id="rcv-phone" placeholder="No. HP penerima" inputmode="tel" maxlength="16"></div>
     <div class="gps-note" style="margin:-4px 0 12px">Dilarang: barang ilegal, mudah terbakar, hewan hidup, uang tunai.</div>`;
   if (kind === "makan") extra = `<div class="eyebrow">Pesanan dari ${esc(resto.name)}</div><div class="detail-card" style="margin:0 0 12px">${cartLines().map(l => `<div class="receipt-row"><span>${l.qty}× ${esc(l.name)}</span><span>${formatRp(l.qty * l.price)}</span></div>`).join("")}</div>`;
-  body.innerHTML = `<div id="pk"></div>${extra}
+  body.innerHTML = `<div id="pk"></div><div id="o-detail-home"><div id="o-detail">${extra}
     <input class="field" id="o-note" maxlength="200" placeholder="${bk(kind) === "ride" ? "Catatan untuk driver (mis. depan masjid)" : bk(kind) === "antar" ? "Catatan (mis. titip ke satpam)" : bk(kind) === "mart" ? "Catatan (mis. merek bebas, telepon kalau habis)" : "Catatan (mis. pedas, tanpa bawang)"}">
     <div class="eyebrow">Pembayaran</div>
     <div class="seg" id="pay-seg">${bk(kind) === "mart" ? "" : `<button data-pay="LajuPay" type="button">💳 LajuPay</button>`}<button data-pay="QRIS" type="button">📱 QRIS<span class="seg-sub">DANA, GoPay, dll</span></button><button data-pay="Tunai" type="button">💵 Tunai</button></div>
-    <input class="field" id="o-promo" placeholder="Kode promo (opsional)" autocomplete="off" style="text-transform:uppercase"><div class="promo-msg" id="promo-msg"></div>
+    <input class="field" id="o-promo" placeholder="Kode promo (opsional)" autocomplete="off" style="text-transform:uppercase"><div class="promo-msg" id="promo-msg"></div></div></div>
     <div id="quote" class="quote"><div class="quote-empty">Pilih lokasi untuk melihat tarif</div></div>
     <button class="primary-btn" id="o-go" disabled>${SVC_TITLE[kind][1]}</button>
     <div style="height:20px"></div>`;
@@ -3865,13 +3874,35 @@ function renderQuote() {
       ${short ? `<div class="warn-box" style="margin:0 0 8px">Saldo LajuPay kurang ${formatRp(showTotal - bal)} — pilih QRIS atau Tunai.</div>` : ""}
       <button class="primary-btn" type="button" id="mfq-go" style="margin:0" ${simple && short ? "disabled" : ""}>${simple ? SVC_TITLE[d.kind][1] : "Lanjut isi detail ›"}</button>`;
     $("mf-pickrow").style.display = "none";
+    const dt = $("mfd-total"); if (dt) dt.innerHTML = `${formatRp(showTotal)}<span>${r.km.toFixed(1)} km${bk(d.kind) === "mart" ? " • perkiraan maks" : ""}</span>`;
     mq.querySelectorAll("[data-mfpay]").forEach(b => b.addEventListener("click", () => { const t = document.querySelector(`#pay-seg [data-pay="${b.dataset.mfpay}"]`); if (t) t.click(); }));
     $("mfq-go").addEventListener("click", () => {
       if (simple) { if (go.disabled) { showToast("Lengkapi pesanan dulu"); return; } go.click(); return; }
-      const x = document.querySelector(".map-box.full .mf-x"); if (x) x.click();
-      const f = document.querySelector("#pkg-desc, #mart-list, #o-note"); if (f) setTimeout(() => { f.scrollIntoView({ block: "center" }); f.focus(); }, 200);
+      openDetailSheet();
     });
   }
+}
+// Isi detail pesanan langsung di atas peta layar penuh (tanpa keluar peta)
+function openDetailSheet() {
+  const mbox = document.querySelector(".map-box.full"), od = $("o-detail"), d = draft;
+  if (!mbox || !od || !d) return;
+  let sh = $("mf-detail");
+  if (!sh) {
+    sh = document.createElement("div"); sh.id = "mf-detail";
+    sh.innerHTML = `<div class="mfd-head"><button type="button" class="mfd-back" aria-label="Kembali ke peta">‹</button><b>Detail pesanan</b></div><div class="mfd-body"></div>
+      <div class="mfd-foot"><div class="mfd-total" id="mfd-total"></div><button class="primary-btn" type="button" id="mfd-go" style="margin:0">${SVC_TITLE[d.kind][1]}</button></div>`;
+    mbox.appendChild(sh);
+    sh.querySelector(".mfd-back").addEventListener("click", closeDetailSheet);
+    sh.querySelector("#mfd-go").addEventListener("click", () => { if ($("o-go").disabled) { showToast("Saldo kurang — pilih QRIS atau Tunai"); return; } submitDraft(); });
+  }
+  sh.querySelector(".mfd-body").appendChild(od);
+  sh.classList.add("on"); renderQuote();
+  const f = od.querySelector("#pkg-desc, #mart-list"); if (f) setTimeout(() => f.focus(), 250);
+}
+function closeDetailSheet() {
+  const sh = $("mf-detail"), od = $("o-detail"), home = $("o-detail-home");
+  if (od && home && od.parentNode !== home) home.appendChild(od);
+  if (sh) sh.remove();
 }
 async function submitDraft() {
   const d = draft; if (!d || !d.route || $("o-go").disabled) return;
