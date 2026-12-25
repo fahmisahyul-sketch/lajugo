@@ -3772,7 +3772,8 @@ function viewBooking(kind, preset) {
   else if (bk(kind) === "mart") extra = `
     <div class="eyebrow">${kind === "care" ? "Daftar obat (tulis sesuai resep/kemasan)" : "Daftar belanja"}</div>
     <textarea class="field" id="mart-list" rows="4" maxlength="600" placeholder="Tulis satu per baris, mis.&#10;Beras 5 kg&#10;Minyak goreng 2 liter&#10;Telur 1 rak"></textarea>
-    <input class="field" id="mart-budget" inputmode="numeric" placeholder="Batas uang belanja, mis. 150000 (maks ${formatRp(+t.mart.maxBudget)})">
+    <div class="eyebrow">Batas uang belanja (Rp, maks ${formatRp(+t.mart.maxBudget)})</div>
+    <input class="field" id="mart-budget" inputmode="numeric" aria-label="Batas uang belanja">
     <div class="gps-note" style="margin:-4px 0 12px">Driver membayar belanjaan dulu, lalu kamu membayar total sesuai struk + ongkir. Belanjaan tidak boleh melebihi batas uang belanja. Bisa juga untuk titip bayar tagihan di loket.</div>`;
   if (kind === "antar") extra = `
     <div class="eyebrow">Ukuran paket</div>
@@ -3783,7 +3784,8 @@ function viewBooking(kind, preset) {
     <div class="gps-note" style="margin:-4px 0 12px">Dilarang: barang ilegal, mudah terbakar, hewan hidup, uang tunai.</div>`;
   if (kind === "makan") extra = `<div class="eyebrow">Pesanan dari ${esc(resto.name)}</div><div class="detail-card" style="margin:0 0 12px">${cartLines().map(l => `<div class="receipt-row"><span>${l.qty}× ${esc(l.name)}</span><span>${formatRp(l.qty * l.price)}</span></div>`).join("")}</div>`;
   body.innerHTML = `<div id="pk"></div><div id="o-detail-home"><div id="o-detail">${extra}
-    <input class="field" id="o-note" maxlength="200" placeholder="${bk(kind) === "ride" ? "Catatan untuk driver (mis. depan masjid)" : bk(kind) === "antar" ? "Catatan (mis. titip ke satpam)" : bk(kind) === "mart" ? "Catatan (mis. merek bebas, telepon kalau habis)" : "Catatan (mis. pedas, tanpa bawang)"}">
+    <div class="eyebrow">Catatan untuk driver (opsional)</div>
+    <input class="field" id="o-note" maxlength="200" aria-label="Catatan untuk driver">
     <div class="eyebrow">Pembayaran</div>
     <div class="seg" id="pay-seg">${bk(kind) === "mart" ? "" : `<button data-pay="LajuPay" type="button">💳 LajuPay</button>`}<button data-pay="QRIS" type="button">📱 QRIS<span class="seg-sub">DANA, GoPay, dll</span></button><button data-pay="Tunai" type="button">💵 Tunai</button></div>
     <input class="field" id="o-promo" placeholder="Kode promo (opsional)" autocomplete="off" style="text-transform:uppercase"><div class="promo-msg" id="promo-msg"></div></div></div>
@@ -4786,10 +4788,10 @@ const NEXT = {
   ride:  { accepted: ["ontrip", "Penumpang sudah naik, mulai jalan"], ontrip: ["completed", "Sampai tujuan"] },
   antar: { accepted: ["picked", "Paket sudah diambil"], picked: ["pod", "📷 Foto serah terima & selesai"] },
   makan: { accepted: ["atresto", "Sudah sampai di resto"], atresto: ["picked", "Makanan sudah diambil"], picked: ["completed", "Pesanan sudah diserahkan"] },
-  mart:  { accepted: ["atresto", "Sudah sampai di toko, mulai belanja"], atresto: ["struk", "🧾 Foto struk & mulai antar"], picked: ["completed", "Belanjaan sudah diserahkan"] }
+  mart:  { accepted: ["atresto", "Sudah sampai di toko, mulai belanja"], atresto: ["struk", "🚚 Mulai antar"], picked: ["completed", "Belanjaan sudah diserahkan"] }
 };
 NEXT.car = NEXT.ride; NEXT.box = NEXT.antar; NEXT.bentor = NEXT.ride; NEXT.trip = NEXT.ride; NEXT.perahu = NEXT.ride;
-NEXT.care = { accepted: ["atresto", "Sudah sampai di apotek, mulai beli"], atresto: ["struk", "🧾 Foto struk & mulai antar"], picked: ["completed", "Obat sudah diserahkan"] };
+NEXT.care = { accepted: ["atresto", "Sudah sampai di apotek, mulai beli"], atresto: ["struk", "🚚 Mulai antar"], picked: ["completed", "Obat sudah diserahkan"] };
 function driverActiveCard(o) {
   const tgt = toPickupPhase(o) ? o.pickup : o.dropoff;
   const nav = `https://www.google.com/maps/dir/?api=1&destination=${tgt.lat},${tgt.lng}&travelmode=driving`;
@@ -4799,7 +4801,7 @@ function driverActiveCard(o) {
   if (o.status === "completed") action = o.payment === "Tunai"
     ? `<button class="primary-btn" id="cash-ok">💵 Tunai ${formatRp(total)} sudah diterima</button>`
     : `<div style="width:100%;text-align:center"><div class="item-title">Tunjukkan QRIS ini ke pelanggan</div><button class="small-btn" type="button" data-qpop="${esc(o.id)}" style="margin:6px auto 0">⛶ Tampilkan QRIS layar penuh</button>${safeImg((Store.get("settings", "app") || {}).qris) ? `<img class="drv-qris" src="${safeImg((Store.get("settings", "app") || {}).qris)}" alt="QRIS LajuGo">` : `<div class="empty-state" style="padding:14px">QRIS belum diatur admin</div>`}<div class="eta-value">${formatRp(total)}</div><div class="item-sub">Bisa dibayar pakai DANA, GoPay, OVO, ShopeePay, atau m-banking. Minta pelanggan bayar <b>persis</b> sesuai nominal.</div>${SPIN_HTML("Menunggu pembayaran masuk…")}<div class="item-sub">Order selesai & saldo masuk otomatis begitu pembayaran terdeteksi.</div></div>`;
-  const martBox = bk(o.kind) === "mart" && o.mart ? `<div class="detail-card" style="margin:8px 0"><div class="item-title">🛒 Daftar belanja</div><div class="item-sub" style="white-space:pre-line;margin-top:4px">${esc(o.mart.list)}</div><div class="receipt-row" style="margin-top:6px"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status === "atresto" ? `<input class="field" id="struk-amt" inputmode="numeric" placeholder="Total belanja sesuai struk" style="margin:8px 0 0">` : o.food ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}</div><div class="info-box">Bayar belanjaan pakai uangmu dulu — diganti penuh oleh pelanggan saat ${o.payment === "Tunai" ? "bayar tunai" : "pembayaran QRIS terverifikasi"}. Jangan melebihi batas belanja; kalau barang habis atau harga naik, chat pelanggan dulu.</div>` : "";
+  const martBox = bk(o.kind) === "mart" && o.mart ? `<div class="detail-card" style="margin:8px 0"><div class="item-title">🛒 Daftar belanja</div><div class="item-sub" style="white-space:pre-line;margin-top:4px">${esc(o.mart.list)}</div><div class="receipt-row" style="margin-top:6px"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status === "atresto" ? `<div class="eyebrow" style="margin:10px 0 4px">Total belanja (Rp)</div><input class="field" id="struk-amt" inputmode="numeric" aria-label="Total belanja" style="margin:0">` : o.food ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}</div><div class="info-box">Bayar belanjaan pakai uangmu dulu — diganti penuh oleh pelanggan saat ${o.payment === "Tunai" ? "bayar tunai" : "pembayaran QRIS terverifikasi"}. Jangan melebihi batas belanja; kalau barang habis atau harga naik, chat pelanggan dulu.</div>` : "";
   const mNote = o.kind === "makan" && o.mStatus && ["accepted", "atresto"].includes(o.status) ? `<div class="${o.mStatus === "habis" ? "warn-box" : "info-box"}">${o.mStatus === "dimasak" ? "🍳 Warung sedang memasak" : o.mStatus === "siap" ? "✅ Makanan sudah siap diambil" : "⚠️ Warung: " + esc(o.mNote || "ada menu habis") + " — hubungi pelanggan"}</div>` : "";
   const tgtName = toPickupPhase(o) ? (o.kind === "makan" ? "resto" : bk(o.kind) === "mart" ? "toko" : bk(o.kind) === "antar" ? "pengirim" : "titik jemput") : (bk(o.kind) === "antar" ? "penerima" : o.kind === "makan" || bk(o.kind) === "mart" ? "pelanggan" : "tujuan");
   const payNote = o.payment === "LajuPay" ? `<div class="info-box">💳 Dibayar LajuPay — <b>jangan tagih uang</b>. Saldo kamu +${formatRp(s.share + (o.food || 0))} otomatis saat selesai.</div>`
@@ -5021,9 +5023,10 @@ function renderDriver() {
       if (nx === "pod") { fileMode = "pod"; $("drv-file").click(); return; }
       if (nx === "struk") {
         const amt = parseInt((($("struk-amt") || {}).value || "").replace(/\D/g, ""), 10) || 0;
-        if (amt < 500) { showToast("Isi total belanja sesuai struk dulu"); return; }
+        if (amt < 500) { showToast("Isi total belanja dulu"); return; }
         if (amt > act.budget) { showToast("Melebihi batas belanja " + formatRp(act.budget) + " — chat pelanggan dulu"); return; }
-        strukAmt = amt; fileMode = "struk"; $("drv-file").click(); return;
+        guard(Store.upd("orders", act.id, { status: "picked", pickedAt: Date.now(), food: amt, total: amt + act.fare + (act.service || 0) })).then(r => { if (r !== "__err") showToast("Mulai antar belanjaan ke pelanggan"); });
+        return;
       }
       if (nx === "completed" && act.payment === "LajuPay") { settleByDriver(act); return; }
       updateOrder(act.id, { status: nx, [nx + "At"]: Date.now() });
@@ -5567,7 +5570,7 @@ function navMartPanel() {
   box._k = k;
   box.innerHTML = `<div class="nav-mart-card"><div class="nm-head">${o.kind === "care" ? "💊 Daftar obat" : "🛒 Daftar belanja"}<span>Batas ${formatRp(o.mart.budget)}</span></div>
     <div class="nm-list">${esc(o.mart.list)}</div>
-    ${o.status === "atresto" ? `<input class="field" id="nav-struk" inputmode="numeric" placeholder="Total belanja sesuai struk, mis. 87500" value="${esc(keep)}" style="margin:8px 0 0">` : `<div class="item-sub" style="margin-top:4px">Sampai di ${o.kind === "care" ? "apotek" : "toko"}, tekan tombol di bawah lalu mulai belanja.</div>`}</div>`;
+    ${o.status === "atresto" ? `<div class="eyebrow" style="margin:8px 0 4px">Total belanja (Rp)</div><input class="field" id="nav-struk" inputmode="numeric" aria-label="Total belanja" value="${esc(keep)}" style="margin:0">` : `<div class="item-sub" style="margin-top:4px">Sampai di ${o.kind === "care" ? "apotek" : "toko"}, tekan tombol di bawah lalu mulai belanja.</div>`}</div>`;
 }
 function openNav() {
   const tg = navTarget(); if (!tg) return;
