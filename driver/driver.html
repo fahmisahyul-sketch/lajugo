@@ -758,9 +758,41 @@ body{
   max-width:220px;
   animation: pulse 1.8s ease-in-out infinite;
 }
+/* Peta layar penuh (pemilih titik) */
+.map-full-btn{position:absolute;right:10px;top:10px;z-index:1100;height:40px;padding:0 12px;border-radius:12px;border:0;background:#fff;color:#124D7A;font-weight:700;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.22);display:flex;align-items:center;gap:6px}
+.mf-top,.mf-bottom{display:none}
+.map-box.full{position:fixed!important;inset:0;z-index:940;height:auto!important;border-radius:0;margin:0;border:0}
+.map-box.full .map-full-btn{display:none}
+.map-box.full .mf-top{display:flex;position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:1100;gap:8px;align-items:center}
+.mf-top .mf-pt{flex:1;display:flex;align-items:center;gap:8px;border:0;border-radius:14px;background:#fff;padding:10px 12px;font-size:14px;font-weight:600;color:#1b2a36;box-shadow:0 2px 10px rgba(0,0,0,.2);min-width:0;text-align:left}
+.mf-top .mf-pt.on{outline:3px solid #124D7A}
+.mf-top .mf-pt span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-top .mf-x{flex:none;width:44px;height:44px;border-radius:14px;border:0;background:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.map-box.full .mf-bottom{display:block;position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1100;background:#fff;border-radius:18px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.mf-bottom .mf-lab{font-size:12px;font-weight:700;color:#5b6b78;margin-bottom:2px}
+.mf-bottom .mf-addr{font-size:15px;font-weight:600;color:#1b2a36;min-height:20px;margin-bottom:10px}
+.mf-bottom .mf-row{display:flex;gap:8px}
+.mf-bottom .mf-row button{flex:1;margin:0}
+.mf-cross{display:none}
+/* Order masuk dengan peta layar penuh (driver & warung) */
+#inc-ov{position:fixed;inset:0;z-index:960;display:none;background:#e8eef0}
+#inc-ov.show{display:block}
+#inc-ov .inc-map{position:absolute;inset:0}
+#inc-ov .inc-top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1100;background:#D93A2B;color:#fff;font-weight:800;font-size:16px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:incPulse 1s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes incPulse{to{transform:translateX(-50%) scale(1.06)}}
+#inc-ov .inc-sheet{position:absolute;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.22);max-height:62vh;overflow:auto}
+#inc-ov .inc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+#inc-ov .inc-svc{font-size:15px;font-weight:700;color:#1b2a36}
+#inc-ov .inc-money{font-size:24px;font-weight:800;color:#1F9A46;line-height:1;white-space:nowrap}
+#inc-ov .inc-meta{font-size:13px;color:#5b6b78;margin:2px 0 8px}
+#inc-ov .inc-go{font-size:18px;padding:16px;margin-top:10px}
+#inc-ov .inc-skip{margin-top:6px}
+#inc-ov .inc-timer{height:4px;border-radius:4px;background:#e4e9ec;overflow:hidden;margin-top:10px}
+#inc-ov .inc-timer i{display:block;height:100%;background:#D93A2B;width:100%;transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){#inc-ov .inc-top{animation:none}}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
-#alarm-ov{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
+#alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
 #alarm-ov.show{display:flex}
 #alarm-ov .a-bell{font-size:72px;animation:alarmRing .5s ease-in-out infinite alternate}
 #alarm-ov .a-title{font-size:26px;font-weight:800;line-height:1.2}
@@ -2473,7 +2505,8 @@ function makeGoogleShim(G) {
         _g: g, _layers: new Set(),
         setView(ll, z) { g.setCenter(toLL(ll)); if (z) g.setZoom(z); return m; },
         fitBounds(b, o) {
-          const pad = o && o.padding ? o.padding[0] : 30;
+          const p0 = o && o.padding ? o.padding : [30, 30];
+          const pad = o && o.paddingBottomRight ? { top: p0[0], left: p0[1], right: o.paddingBottomRight[0], bottom: o.paddingBottomRight[1] } : p0[0];
           g.fitBounds(toBounds(b), pad);
           if (o && o.maxZoom) G.event.addListenerOnce(g, "idle", () => { if (g.getZoom() > o.maxZoom) g.setZoom(o.maxZoom); });
           return m;
@@ -2553,7 +2586,11 @@ function mountPicker(host, cfg) {
   if (pickerMap) { pickerMap.remove(); pickerMap = null; }
   const st = {}, markers = {}; let active = null, line = null;
   const editable = cfg.points.filter(p => !p.fixed);
-  host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div></div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
+  host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div>
+      <button class="map-full-btn" type="button" aria-label="Buka peta layar penuh">⛶ Layar penuh</button>
+      <div class="mf-top">${editable.map(p => `<button class="mf-pt" type="button" data-mfpt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><span class="t">${esc(p.label)}</span></button>`).join("")}<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button></div>
+      <div class="mf-bottom"><div class="mf-lab"></div><div class="mf-addr"></div><div class="mf-row">${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps>📍 Lokasi saya</button>` : ""}<button class="primary-btn" type="button" data-mfok>Pakai titik ini</button></div></div>
+    </div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
       ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
       : `<div class="loc-field" data-pt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><input class="lf-input" data-in="${p.key}" placeholder="Cari tempat, atau tempel lokasi Google Maps" autocomplete="off"></div><button class="lf-btn" data-search="${p.key}" type="button" aria-label="Cari">🔍</button>${p.gps ? `<button class="lf-btn" data-gps="${p.key}" type="button" aria-label="Pakai GPS">📍</button>` : ""}<button class="lf-btn" data-star="${p.key}" type="button" aria-label="Simpan alamat ini">☆</button></div><div class="saved-chips" data-chips="${p.key}"></div><div class="lf-results" data-res="${p.key}"></div>`
@@ -2565,7 +2602,38 @@ function mountPicker(host, cfg) {
     active = key;
     host.querySelectorAll(".loc-field[data-pt]").forEach(f => f.classList.toggle("on", f.dataset.pt === key));
     const p = editable.find(x => x.key === key);
-    if (hint) hint.textContent = p ? `Ketuk peta atau geser pin untuk ${p.label.toLowerCase()}` : "";
+    if (hint) hint.textContent = p ? `Ketuk peta atau geser pin untuk ${p.label.toLowerCase()} • ⛶ untuk layar penuh` : "";
+    mfSync();
+  }
+  // Peta layar penuh: lebih mudah mencari & menggeser titik
+  const mbox = host.querySelector(".map-box");
+  function mfSync() {
+    if (!mbox) return;
+    mbox.querySelectorAll("[data-mfpt]").forEach(b => { b.classList.toggle("on", b.dataset.mfpt === active); const v = st[b.dataset.mfpt]; b.querySelector(".t").textContent = v && v.name ? v.name : (editable.find(x => x.key === b.dataset.mfpt) || {}).label || ""; });
+    const p = editable.find(x => x.key === active), v = active && st[active];
+    mbox.querySelector(".mf-lab").textContent = p ? p.label + " — ketuk peta atau geser pin" : "";
+    mbox.querySelector(".mf-addr").textContent = v ? (v.name || "Mencari alamat…") : "Belum dipilih";
+  }
+  function mfOpen(on) {
+    if (!mbox || !map) return;
+    mbox.classList.toggle("full", on); document.body.style.overflow = on ? "hidden" : "";
+    setTimeout(() => { map.invalidateSize(); const v = active && st[active]; if (on && v) map.setView([v.lat, v.lng], Math.max(map.getZoom(), 17)); else fit(); }, 120);
+    mfSync();
+  }
+  if (mbox) {
+    mbox.querySelector(".map-full-btn").addEventListener("click", () => mfOpen(true));
+    mbox.querySelector(".mf-x").addEventListener("click", () => mfOpen(false));
+    mbox.querySelectorAll("[data-mfpt]").forEach(b => b.addEventListener("click", () => { setActive(b.dataset.mfpt); const v = st[b.dataset.mfpt]; if (v && map) map.setView([v.lat, v.lng], Math.max(map.getZoom(), 16)); }));
+    mbox.querySelector("[data-mfok]").addEventListener("click", () => {
+      if (!st[active]) { showToast("Ketuk peta untuk memilih titik"); return; }
+      const next = editable.find(x => !st[x.key]);
+      if (next) { setActive(next.key); showToast("Sekarang pilih " + next.label.toLowerCase()); } else mfOpen(false);
+    });
+    const g = mbox.querySelector("[data-mfgps]");
+    if (g) g.addEventListener("click", () => {
+      if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
+      const k = (editable.find(x => x.gps && x.key === active) || editable.find(x => x.gps) || {}).key; if (k) { place(k, userCoords); if (map) map.setView([userCoords.lat, userCoords.lng], 17); }
+    });
   }
   function fit() {
     if (!map) return;
@@ -2589,13 +2657,13 @@ function mountPicker(host, cfg) {
       else {
         if (inp) inp.value = "Mencari alamat…";
         reverseName(st[key]).then(n => {
-          if (st[key] && st[key].lat === lat && st[key].lng === lng) { st[key].name = n; if (inp) inp.value = n; }
+          if (st[key] && st[key].lat === lat && st[key].lng === lng) { st[key].name = n; if (inp) inp.value = n; mfSync(); }
         });
       }
     }
-    fit();
+    if (!(mbox && mbox.classList.contains("full"))) fit();
     const next = editable.find(x => !st[x.key]);
-    setActive(next ? next.key : key);
+    setActive(mbox && mbox.classList.contains("full") ? key : (next ? next.key : key));
     cfg.onChange && cfg.onChange(st);
   }
   cfg.points.forEach(p => { if (p.fixed) place(p.key, p.fixed, p.fixed.name); });
@@ -2710,13 +2778,15 @@ function alarmOverlay() {
   }
   return ov;
 }
-function startAlarm(key, title, sub, btn, go) {
-  if (Alarm.on && Alarm.key === key) { const ov = alarmOverlay(); ov.querySelector(".a-sub").textContent = sub; return; }
+function startAlarm(key, title, sub, btn, go, custom) {
+  if (Alarm.on && Alarm.key === key) { if (!custom) { const ov = alarmOverlay(); ov.querySelector(".a-sub").textContent = sub; } return; }
   stopAlarm();
   Object.assign(Alarm, { on: true, key, t0: Date.now(), go });
-  const ov = alarmOverlay();
-  ov.querySelector(".a-title").textContent = title; ov.querySelector(".a-sub").textContent = sub; ov.querySelector(".a-go").textContent = btn;
-  ov.classList.add("show");
+  if (!custom) {
+    const ov = alarmOverlay();
+    ov.querySelector(".a-title").textContent = title; ov.querySelector(".a-sub").textContent = sub; ov.querySelector(".a-go").textContent = btn;
+    ov.classList.add("show");
+  }
   try {
     if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, { body: sub, tag: "lajugo-" + key, renotify: true, requireInteraction: true, vibrate: [600, 150, 600, 150, 600] })).catch(() => {});
   } catch (e) {}
@@ -2740,13 +2810,60 @@ function stopAlarm(key) {
 function askNotifyPermission() {
   try { if (window.Notification && Notification.permission === "default") Notification.requestPermission().catch(() => {}); } catch (e) {}
 }
+// ---------- Order masuk: peta layar penuh + tombol terima (driver & warung) ----------
+const INC = { map: null, id: "", layers: [], timer: null };
+function incClose() {
+  const ov = $("inc-ov"); if (ov) ov.classList.remove("show");
+  clearInterval(INC.timer); INC.id = ""; document.body.style.overflow = "";
+}
+function incOverlay() {
+  let ov = $("inc-ov");
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "inc-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Order baru");
+    ov.innerHTML = `<div class="inc-map"></div><div class="inc-top">🔔 Order baru masuk!</div><div class="inc-sheet"></div>`;
+    document.body.appendChild(ov);
+  }
+  return ov;
+}
+async function showIncoming(cfg) {
+  // cfg: { id, title, sheet(html), points:[{lat,lng,color,tag}], me:{lat,lng}|null, routes:[[a,b,style]], onGo, goLabel, onSkip, secs }
+  const ov = incOverlay();
+  INC.id = cfg.id;
+  ov.querySelector(".inc-top").textContent = cfg.title;
+  ov.querySelector(".inc-sheet").innerHTML = cfg.sheet + `<button class="primary-btn inc-go" type="button" ${cfg.goDisabled ? "disabled" : ""}>${cfg.goLabel}</button><button class="ghost-btn inc-skip" type="button">${cfg.skipLabel || "Lewati"}</button><div class="inc-timer"><i></i></div>`;
+  ov.classList.add("show"); document.body.style.overflow = "hidden";
+  const go = ov.querySelector(".inc-go"), skip = ov.querySelector(".inc-skip");
+  go.addEventListener("click", async () => { go.disabled = true; stopAlarm(); const ok = await cfg.onGo(go); if (ok !== false) incClose(); else go.disabled = false; });
+  skip.addEventListener("click", () => { stopAlarm(); incClose(); cfg.onSkip && cfg.onSkip(); });
+  // hitung mundur 60 detik, sama dengan alarm
+  const secs = cfg.secs || 60, t0 = Date.now(), bar = ov.querySelector(".inc-timer i");
+  clearInterval(INC.timer);
+  INC.timer = setInterval(() => { const left = Math.max(0, secs - (Date.now() - t0) / 1000); bar.style.width = (left / secs * 100) + "%"; if (!left) { clearInterval(INC.timer); } }, 1000);
+  if (!hasMap()) return;
+  const box = ov.querySelector(".inc-map");
+  const c = cfg.points[0] || cfg.me;
+  if (!INC.map) INC.map = makeMap(box, c);
+  INC.layers.forEach(l => INC.map.removeLayer(l)); INC.layers = [];
+  const add = l => { l.addTo(INC.map); INC.layers.push(l); return l; };
+  const all = [];
+  if (cfg.me) { add(L.marker([cfg.me.lat, cfg.me.lng], { icon: motoIcon() })); all.push([cfg.me.lat, cfg.me.lng]); }
+  cfg.points.forEach(p => { add(L.marker([p.lat, p.lng], { icon: pinIcon(p.color, p.tag) })); all.push([p.lat, p.lng]); });
+  const fitAll = () => { INC.map.invalidateSize(); if (all.length > 1) INC.map.fitBounds(all, { padding: [70, 50], paddingBottomRight: [50, Math.round(innerHeight * 0.5)], maxZoom: 16 }); else if (all.length) INC.map.setView(all[0], 16); };
+  setTimeout(fitAll, 150);
+  for (const [a, b, style] of cfg.routes || []) {
+    if (!a || !b) continue;
+    try { const r = await getRoute(a, b); if (INC.id !== cfg.id) return; add(L.polyline(r.line, style)); r.line.forEach(p => all.push(p)); } catch (e) {}
+  }
+  if (INC.id === cfg.id) setTimeout(fitAll, 50);
+}
 // Admin: bunyi untuk setiap order baru (termasuk pulsa/token yang perlu diproses)
 let admKnown = null;
+const ADM_T0 = Date.now();   // order yang sudah ada sebelum admin dibuka tidak membunyikan alarm
 function adminAlarm() {
   if (!Store.admin || APP_MODE !== "admin") return;
   const os = Store.all("orders"), ids = os.map(o => o.id);
   if (admKnown) {
-    const fresh = os.filter(o => !admKnown.has(o.id) && Date.now() - (o.createdAt || 0) < 10 * 60000);
+    const fresh = os.filter(o => !admKnown.has(o.id) && (o.createdAt || 0) > ADM_T0 && Date.now() - (o.createdAt || 0) < 10 * 60000);
     if (fresh.length) {
       const o = fresh[fresh.length - 1];
       startAlarm("adm", "🔔 Order baru masuk", (fresh.length > 1 ? fresh.length + " order baru\n" : "") + (o.itemName || KIND_LABEL[o.kind] || "Order") + " • " + (o.customerName || "Pelanggan") + "\n" + formatRp(orderTotal(o)) + " • " + (o.payment || ""), o.kind === "pulsa" ? "Proses pulsa" : "Lihat order", () => { admTab = o.kind === "pulsa" ? "pulsa" : "ringkas"; showScreen("screen-admin"); renderAdmin(); });
@@ -3861,13 +3978,52 @@ function driverAlerts() {
   const open = visibleOpenOrders(services).filter(x => x.show).map(x => x.o.id);
   if (knownOpen && drv.online && !act && open.some(id => !knownOpen.includes(id))) {
     const nw = getOrderById(open.find(id => !knownOpen.includes(id)));
-    startAlarm("drv", "🔔 Order baru masuk!", nw ? (KIND_LABEL[nw.kind] || "Order") + " • " + formatRp(orderTotal(nw)) + "\n" + String((nw.pickup || {}).name || "").slice(0, 60) : "Cek daftar order", "Lihat order", () => { drvTab = "order"; showScreen("screen-driver"); renderDriver(); window.scrollTo(0, 0); });
+    startAlarm("drv", "🔔 Order baru masuk!", nw ? (KIND_LABEL[nw.kind] || "Order") + " • " + formatRp(orderTotal(nw)) + "\n" + String((nw.pickup || {}).name || "").slice(0, 60) : "Cek daftar order", "Lihat order", () => { drvTab = "order"; showScreen("screen-driver"); renderDriver(); window.scrollTo(0, 0); }, !!nw);
+    if (nw) driverIncoming(nw);
   }
   if (Alarm.key === "drv" && (act || !drv.online || !open.length)) stopAlarm("drv");
+  if (INC.id && APP_MODE === "driver") { const io = getOrderById(INC.id); if (!io || io.status !== "searching" || act) { if (!act) showToast("Order sudah diambil driver lain"); stopAlarm("drv"); incClose(); } }
   knownOpen = open;
   Store.all("withdrawals").filter(x => x.uid === Store.me).forEach(x => {
     const k = "lg_wd_" + x.id; let prev = null; try { prev = localStorage.getItem(k); localStorage.setItem(k, x.status); } catch (e) {}
     if (prev && prev !== x.status) showToast(x.status === "dibayar" ? "💸 Penarikan " + formatRp(x.amount) + " sudah ditransfer" : x.status === "disetujui" ? "Penarikan disetujui admin" : x.status === "ditolak" ? "Penarikan ditolak, saldo dikembalikan" : "Status penarikan: " + x.status);
+  });
+}
+// Ambil order; kalau berhasil langsung buka navigasi menuju titik jemput / resto
+async function takeOrder(id, autoNav) {
+  const me = Store.me, drv = Store.get("drivers", me) || {}, pos = myDriverPos(), o = getOrderById(id);
+  if (!o || o.status !== "searching") { showToast("Order sudah diambil driver lain"); return false; }
+  if (driverActive()) { showToast("Selesaikan order aktif dulu"); return false; }
+  if (o.payment === "Tunai" && cashCapacity(me) < splitOf(o).platformNet) { showToast("Deposit kurang untuk komisi order tunai"); return false; }
+  try {
+    await Store.upd("orders", o.id, { status: "accepted", driverId: me, driverName: drv.name, driverVehicle: drv.vehicle, driverPhone: drv.phone || "", acceptedAt: Date.now(), driverLat: pos ? pos.lat : null, driverLng: pos ? pos.lng : null });
+    showToast("Order diterima — menuju " + (o.kind === "makan" ? "resto" : "titik jemput"));
+  } catch (e) {
+    const c = (e && e.code) || "";
+    if (c.includes("permission")) {
+      const cur = getOrderById(o.id);
+      showToast(cur && cur.status === "searching" && o.payment === "Tunai" ? "Deposit kurang untuk komisi order tunai" : "Yah, order sudah diambil driver lain");
+    } else showToast("Gagal mengambil order — periksa koneksi");
+    afterLocalWrite(); return false;
+  }
+  afterLocalWrite();
+  if (autoNav) { drvTab = "order"; showScreen("screen-driver"); renderDriver(); let n = 0; const t = setInterval(() => { if (driverActive() || ++n > 20) { clearInterval(t); if (driverActive()) openNav(); } }, 250); }
+  return true;
+}
+function driverIncoming(o) {
+  const s = splitOf(o), pos = myDriverPos(), cashShort = o.payment === "Tunai" && cashCapacity(Store.me) < s.platformNet;
+  const pk = o.pickup;
+  const d = pos ? haversineKm(pos.lat, pos.lng, pk.lat, pk.lng) : null;
+  const sheet = `<div class="inc-head"><div><div class="inc-svc">${KIND_ICON[o.kind] || ""} ${esc(KIND_LABEL[o.kind] || "Order")}</div><div class="inc-meta">${esc(o.payment)}${d != null ? " • " + fmtKm(d) + " dari kamu" : ""} • perjalanan ${(o.km || 0).toFixed(1)} km</div></div><div class="inc-money">+${formatRp(s.share)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
+    ${o.kind === "makan" ? `<div class="item-sub">Talangan makanan ${formatRp(o.food || 0)} (dibayar tunai ke warung)</div>` : ""}
+    ${cashShort ? `<div class="warn-box">Deposit kurang untuk komisi order tunai (${formatRp(s.platformNet)}). Top up Deposit dulu.</div>` : ""}`;
+  showIncoming({
+    id: o.id, title: "🔔 Order baru masuk!", sheet, goLabel: cashShort ? "Deposit kurang" : "Terima & menuju titik", goDisabled: cashShort, skipLabel: "Lewati",
+    me: pos, points: [{ ...pk, color: o.kind === "makan" ? "#E3A73B" : "#124D7A", tag: o.kind === "makan" ? "R" : "A" }, { ...o.dropoff, color: "#1F9A46", tag: "B" }],
+    routes: [[pos, pk, { color: "#0F3E63", weight: 4, dashArray: "2,8", opacity: .9 }], [pk, o.dropoff, { color: "#1F9A46", weight: 5, opacity: .85 }]],
+    onGo: () => takeOrder(o.id, true)
   });
 }
 function openOrderCard(o, dist) {
@@ -4090,23 +4246,9 @@ function renderDriver() {
     showToast(nx ? "Kamu online 🟢" : "Kamu offline"); afterLocalWrite();
   });
   el.querySelectorAll("[data-take]").forEach(b => b.addEventListener("click", async () => {
-    const o = getOrderById(b.dataset.take);
-    if (!o || o.status !== "searching") { showToast("Order sudah diambil driver lain"); return; }
-    if (driverActive()) { showToast("Selesaikan order aktif dulu"); return; }
-    if (o.payment === "Tunai" && cashCapacity(me) < splitOf(o).platformNet) { showToast("Deposit kurang untuk komisi order tunai"); return; }
     b.disabled = true; b.textContent = "Mengambil…";
-    try {
-      await Store.upd("orders", o.id, { status: "accepted", driverId: me, driverName: drv.name, driverVehicle: drv.vehicle, driverPhone: drv.phone || "", acceptedAt: Date.now(), driverLat: pos ? pos.lat : null, driverLng: pos ? pos.lng : null });
-      showToast("Order diterima — segera menuju " + (o.kind === "makan" ? "resto" : "lokasi"));
-    } catch (e) {
-      const c = (e && e.code) || "";
-      if (c.includes("permission")) {
-        const cur = getOrderById(o.id);
-        showToast(cur && cur.status === "searching" && o.payment === "Tunai" ? "Deposit kurang untuk komisi order tunai" : "Yah, order sudah diambil driver lain");
-      } else showToast("Gagal mengambil order — periksa koneksi");
-      b.disabled = false; b.textContent = "Terima order";
-    }
-    afterLocalWrite();
+    const ok = await takeOrder(b.dataset.take);
+    if (!ok) { b.disabled = false; b.textContent = "Terima order"; }
   }));
   if (act) {
     on("drv-chat", () => openChat(act.id, "drv"));
@@ -4679,6 +4821,21 @@ function foodBeep() {
     setTimeout(() => { o.frequency.value = 1320; }, 180); setTimeout(() => { o.stop(); A.close(); }, 450);
   } catch (e) {}
 }
+function foodIncoming(o) {
+  const r = myResto(); if (!r) return;
+  const dp = o.dropoff && o.dropoff.lat != null ? o.dropoff : null;
+  const cut = restoCutOf(o), dr = o.driverId ? Store.get("drivers", o.driverId) : null;
+  const sheet = `<div class="inc-head"><div><div class="inc-svc">🍽️ Pesanan #${shortId(o.id)}</div><div class="inc-meta">${esc(o.customerName || "Pelanggan")}${dp ? " • antar ke " + esc(String(dp.name || "").slice(0, 50)) : ""}</div></div><div class="inc-money">${formatRp(o.food || 0)}</div></div>
+    ${(o.items || []).map(i => `<div class="receipt-row"><span>${i.qty}× ${esc(i.name)}${i.note ? ` <i class="item-sub">(${esc(i.note)})</i>` : ""}</span><span>${formatRp(i.qty * i.price)}</span></div>`).join("")}
+    ${o.note ? `<div class="item-sub">📝 ${esc(o.note)}</div>` : ""}
+    <div class="item-sub" style="margin-top:6px">💵 Driver membayar tunai ${formatRp(o.food || 0)} saat mengambil.${cut ? " Potongan LajuGo " + formatRp(cut) + " dari Saldo LajuPay warung." : ""}</div>`;
+  showIncoming({
+    id: o.id, title: "🔔 Pesanan baru masuk!", sheet, goLabel: "Terima & mulai masak", skipLabel: "Lihat nanti",
+    me: null, points: [{ lat: +r.lat, lng: +r.lng, color: "#E3A73B", tag: "R" }].concat(dp ? [{ ...dp, color: "#1F9A46", tag: "B" }] : [], dr && dr.lat != null ? [{ lat: dr.lat, lng: dr.lng, color: "#124D7A", tag: "D" }] : []),
+    routes: dp ? [[{ lat: +r.lat, lng: +r.lng }, dp, { color: "#1F9A46", weight: 5, opacity: .85 }]] : [],
+    onGo: async () => { const res = await guard(Store.upd("orders", o.id, { mStatus: "dimasak", mAt: Date.now() })); if (res === "__err") return false; showToast("Pesanan diterima — selamat memasak"); foodTab = "pesanan"; afterLocalWrite(); return true; }
+  });
+}
 const rcutTried = new Set();
 function foodSaldoSync() {
   const r = myResto(); if (!r) return;
@@ -4696,8 +4853,10 @@ function foodAlerts() {
   const act = restoOrders().filter(o => FOOD_ACTIVE.includes(o.status)).map(o => o.id);
   if (foodKnown && act.some(id => !foodKnown.includes(id))) {
     const nw = getOrderById(act.find(id => !foodKnown.includes(id)));
-    startAlarm("food", "🔔 Pesanan baru!", nw ? "#" + shortId(nw.id) + " • " + (nw.customerName || "Pelanggan") + "\n" + (nw.items || []).map(i => i.qty + "× " + i.name).join(", ").slice(0, 120) + "\n" + formatRp(nw.food || 0) : "Cek pesanan", "Lihat pesanan", () => { foodTab = "pesanan"; showScreen("screen-food"); renderFood(); window.scrollTo(0, 0); });
+    startAlarm("food", "🔔 Pesanan baru!", nw ? "#" + shortId(nw.id) + " • " + (nw.customerName || "Pelanggan") + "\n" + (nw.items || []).map(i => i.qty + "× " + i.name).join(", ").slice(0, 120) + "\n" + formatRp(nw.food || 0) : "Cek pesanan", "Lihat pesanan", () => { foodTab = "pesanan"; showScreen("screen-food"); renderFood(); window.scrollTo(0, 0); }, !!nw);
+    if (nw) foodIncoming(nw);
   }
+  if (INC.id && APP_MODE === "food") { const io = getOrderById(INC.id); if (!io || io.mStatus || !FOOD_ACTIVE.includes(io.status)) { stopAlarm("food"); incClose(); } }
   if (Alarm.key === "food" && !restoOrders().some(o => FOOD_ACTIVE.includes(o.status) && !o.mStatus)) stopAlarm("food");
   foodKnown = act;
 }
