@@ -790,6 +790,10 @@ body{
 #inc-ov .inc-timer{height:4px;border-radius:4px;background:#e4e9ec;overflow:hidden;margin-top:10px}
 #inc-ov .inc-timer i{display:block;height:100%;background:#D93A2B;width:100%;transition:width 1s linear}
 @media (prefers-reduced-motion:reduce){#inc-ov .inc-top{animation:none}}
+.pin.pin-ico{width:36px;height:36px}
+.pin.pin-ico span{display:flex;width:19px;height:19px;color:#fff}
+.pin.pin-ico svg,.lf-tag svg{width:100%;height:100%}
+.lf-tag svg{width:15px;height:15px;color:#fff}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -2571,7 +2575,15 @@ function makeMap(el, center) {
   setTimeout(() => m.invalidateSize(), 150);
   return m;
 }
-const pinIcon = (color, label) => L.divIcon({ className: "", html: `<div class="pin" style="--c:${color}"><span>${label}</span></div>`, iconSize: [28, 36], iconAnchor: [14, 34] });
+// Ikon titik: Jemput (orang), Tujuan (bendera), Resto (sendok garpu), Driver (motor)
+const TAG_SVG = {
+  A: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.3"/><path d="M5.5 20.5c.7-4.2 3.2-6.4 6.5-6.4s5.8 2.2 6.5 6.4"/></svg>`,
+  B: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4h11.5l-2.7 4.2 2.7 4.3H6"/></svg>`,
+  R: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7.5M4.8 3v4.8a2.2 2.2 0 0 0 4.4 0V3M7 10.5V21"/><path d="M17 21V3c-2.4 1.3-3.6 4-3.6 7.2V13H17"/></svg>`,
+  D: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/></svg>`
+};
+const tagIco = t => TAG_SVG[t] || esc(t);
+const pinIcon = (color, label) => L.divIcon({ className: "", html: `<div class="pin pin-ico" style="--c:${color}"><span>${tagIco(label)}</span></div>`, iconSize: [36, 44], iconAnchor: [18, 42] });
 const motoIcon = () => L.divIcon({ className: "", html: `<div class="moto-puck"><div class="moto-head"></div><div class="moto-body"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M6 17h7l3.5-6.5H19"/><path d="M16.5 10.5 15 5h2.5"/></svg></div></div>`, iconSize: [44, 44], iconAnchor: [22, 22] });
 const REDUCED_MOTION = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function bearingDeg(a, b) {
@@ -2588,12 +2600,12 @@ function mountPicker(host, cfg) {
   const editable = cfg.points.filter(p => !p.fixed);
   host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div>
       <button class="map-full-btn" type="button" aria-label="Buka peta layar penuh">⛶ Layar penuh</button>
-      <div class="mf-top">${editable.map(p => `<button class="mf-pt" type="button" data-mfpt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><span class="t">${esc(p.label)}</span></button>`).join("")}<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button></div>
-      <div class="mf-bottom"><div class="mf-lab"></div><div class="mf-addr"></div><div class="mf-row">${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps>📍 Lokasi saya</button>` : ""}<button class="primary-btn" type="button" data-mfok>Pakai titik ini</button></div></div>
+      <div class="mf-top">${editable.map(p => `<button class="mf-pt" type="button" data-mfpt="${p.key}"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><span class="t">${esc(p.label)}</span></button>`).join("")}<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button></div>
+      <div class="mf-bottom"><div class="mf-lab"></div><div class="mf-addr"></div><div class="mf-row"><button class="ghost-btn" type="button" data-mfsearch>🔍 Cari</button>${editable.some(p => p.gps) ? `<button class="ghost-btn" type="button" data-mfgps>📍 Saya</button>` : ""}<button class="primary-btn" type="button" data-mfok style="flex:1.6">Pakai titik ini</button></div></div>
     </div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
-      ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
-      : `<div class="loc-field" data-pt="${p.key}"><span class="lf-tag" style="background:${p.color}">${p.tag}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><input class="lf-input" data-in="${p.key}" placeholder="Cari tempat, atau tempel lokasi Google Maps" autocomplete="off"></div><button class="lf-btn" data-search="${p.key}" type="button" aria-label="Cari">🔍</button>${p.gps ? `<button class="lf-btn" data-gps="${p.key}" type="button" aria-label="Pakai GPS">📍</button>` : ""}<button class="lf-btn" data-star="${p.key}" type="button" aria-label="Simpan alamat ini">☆</button></div><div class="saved-chips" data-chips="${p.key}"></div><div class="lf-results" data-res="${p.key}"></div>`
+      ? `<div class="loc-field fixed"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><div class="lf-val">${esc(p.fixed.name)}</div></div></div>`
+      : `<div class="loc-field" data-pt="${p.key}"><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span><div class="lf-main"><div class="lf-label">${esc(p.label)}</div><input class="lf-input" data-in="${p.key}" placeholder="Cari tempat, atau tempel lokasi Google Maps" autocomplete="off"></div><button class="lf-btn" data-search="${p.key}" type="button" aria-label="Cari">🔍</button>${p.gps ? `<button class="lf-btn" data-gps="${p.key}" type="button" aria-label="Pakai GPS">📍</button>` : ""}<button class="lf-btn" data-star="${p.key}" type="button" aria-label="Simpan alamat ini">☆</button></div><div class="saved-chips" data-chips="${p.key}"></div><div class="lf-results" data-res="${p.key}"></div>`
     ).join("");
   const hint = host.querySelector(".pk-hint");
   const center = (cfg.points.find(p => p.fixed) || {}).fixed || currentOrigin();
@@ -2627,8 +2639,9 @@ function mountPicker(host, cfg) {
     mbox.querySelector("[data-mfok]").addEventListener("click", () => {
       if (!st[active]) { showToast("Ketuk peta untuk memilih titik"); return; }
       const next = editable.find(x => !st[x.key]);
-      if (next) { setActive(next.key); showToast("Sekarang pilih " + next.label.toLowerCase()); } else mfOpen(false);
+      if (next) { setActive(next.key); showToast("Sekarang pilih " + next.label.toLowerCase()); } else { mfOpen(false); host.scrollIntoView({ block: "start" }); }
     });
+    mbox.querySelector("[data-mfsearch]").addEventListener("click", () => { mfOpen(false); const inp = host.querySelector(`[data-in="${active}"]`); if (inp) { inp.scrollIntoView({ block: "center" }); setTimeout(() => inp.focus(), 250); } });
     const g = mbox.querySelector("[data-mfgps]");
     if (g) g.addEventListener("click", () => {
       if (!userCoords) { showToast("GPS belum aktif — izinkan akses lokasi"); initGPS(); return; }
@@ -2713,6 +2726,8 @@ function mountPicker(host, cfg) {
     inp.addEventListener("input", () => { if (st[inp.dataset.in]) st[inp.dataset.in].name = inp.value; });
   });
   if (editable[0]) setActive(editable[0].key);
+  // Langsung tampil layar penuh supaya titik mudah ditemukan
+  if (mbox && map) setTimeout(() => { const nx = editable.find(x => !st[x.key]); if (nx) setActive(nx.key); mfOpen(true); }, 60);
   return {
     state: st, place,
     setLine(ll) { if (!map) return; if (line) map.removeLayer(line); line = L.polyline(ll, { color: "#1F9A46", weight: 4, opacity: .85 }).addTo(map); }
@@ -2721,6 +2736,8 @@ function mountPicker(host, cfg) {
 
 // ---------- Navigasi ----------
 function showScreen(id) {
+  if (!(typeof NAV !== "undefined" && NAV.open)) document.body.style.overflow = "";
+  document.querySelectorAll(".map-box.full").forEach(m => m.classList.remove("full"));
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $(id).classList.add("active");
   $("bottom-nav").style.display = ["screen-home", "screen-riwayat", "screen-akun"].includes(id) ? "flex" : "none";
@@ -3415,8 +3432,8 @@ function updateTrackMap(o, fitNow) {
   }
 }
 function orderDetailHtml(o) {
-  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
+  let h = `<div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Jemput" : bk(o.kind) === "antar" ? "Ambil barang" : o.kind === "mart" ? "Toko" : "Resto"}</div><div>${esc(o.pickup.name)}</div></div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div><div class="lf-label">${bk(o.kind) === "ride" ? "Tujuan" : "Antar ke"}</div><div>${esc(o.dropoff.name)}</div></div></div>`;
   if (bk(o.kind) === "antar" && o.pkg) h += `<div class="receipt-row"><span>Paket</span><span>${esc(sizeLabel(o.pkg.size))} • ${esc(o.pkg.desc)}</span></div><div class="receipt-row"><span>Penerima</span><span>${esc(o.pkg.rcvName)} • ${esc(o.pkg.rcvPhone)}</span></div>`;
   if (o.kind === "mart" && o.mart) h += `<div class="receipt-row"><span>Daftar belanja</span><span style="white-space:pre-line;text-align:right">${esc(o.mart.list)}</span></div><div class="receipt-row"><span>Batas belanja</span><span>${formatRp(o.mart.budget)}</span></div>${o.status !== "searching" && o.status !== "accepted" && o.status !== "atresto" ? `<div class="receipt-row"><span>Belanjaan (struk)</span><span>${formatRp(o.food)}</span></div>` : ""}`;
   if (o.kind === "car" && o.seats) h += `<div class="receipt-row"><span>Mobil</span><span>${o.seats} kursi</span></div>`;
@@ -4015,8 +4032,8 @@ function driverIncoming(o) {
   const pk = o.pickup;
   const d = pos ? haversineKm(pos.lat, pos.lng, pk.lat, pk.lng) : null;
   const sheet = `<div class="inc-head"><div><div class="inc-svc">${KIND_ICON[o.kind] || ""} ${esc(KIND_LABEL[o.kind] || "Order")}</div><div class="inc-meta">${esc(o.payment)}${d != null ? " • " + fmtKm(d) + " dari kamu" : ""} • perjalanan ${(o.km || 0).toFixed(1)} km</div></div><div class="inc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     ${o.kind === "makan" ? `<div class="item-sub">Talangan makanan ${formatRp(o.food || 0)} (dibayar tunai ke warung)</div>` : ""}
     ${cashShort ? `<div class="warn-box">Deposit kurang untuk komisi order tunai (${formatRp(s.platformNet)}). Top up Deposit dulu.</div>` : ""}`;
   showIncoming({
@@ -4029,8 +4046,8 @@ function driverIncoming(o) {
 function openOrderCard(o, dist) {
   const s = splitOf(o), cashShort = o.payment === "Tunai" && cashCapacity(Store.me) < s.platformNet;
   return `<div class="order-card"><div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(KIND_LABEL[o.kind])}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${o.kind === "makan" ? "R" : "A"}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
-    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">B</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:${o.kind === "makan" ? "#E3A73B" : "#124D7A"}">${tagIco(o.kind === "makan" ? "R" : "A")}</span><div class="item-sub" style="margin:0">${esc(o.pickup.name)}${dist != null ? ` <b>(${fmtKm(dist)} dari kamu)</b>` : ""}</div></div>
+    <div class="route-line"><span class="lf-tag" style="background:#1F9A46">${tagIco("B")}</span><div class="item-sub" style="margin:0">${esc(o.dropoff.name)}</div></div>
     <div class="item-sub">🛣️ ${(o.km || 0).toFixed(1)} km • ${esc(o.payment)}${o.kind === "makan" ? ` • talangan makanan ${formatRp(o.food)}` : ""}${bk(o.kind) === "antar" && o.pkg ? ` • paket ${esc(sizeLabel(o.pkg.size).toLowerCase())}` : ""}</div>
     ${cashShort ? `<div class="warn-box">Order tunai butuh Deposit + Pendapatan minimal ${formatRp(s.platformNet)} untuk komisi. Top up Deposit di tab Dompet.</div>` : `<div class="row-btns"><button class="primary-btn" data-take="${esc(o.id)}">Terima order</button></div>`}</div>`;
 }
