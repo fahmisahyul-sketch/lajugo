@@ -926,6 +926,19 @@ body{
 .pf-mini b{display:block;font-size:20px;color:#1b2a36}
 .pf-mini span{font-size:11.5px;color:#6b7a86}
 .pf-note{font-size:12px;color:#6b7a86;line-height:1.45;margin-top:8px}
+.mf-inwrap{flex:1;min-width:0;position:relative;display:flex}
+.mf-inwrap .mf-input{padding-right:46px}
+.mf-loc{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(135deg,#1F9A46,#2FBF63);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(31,154,70,.4);transition:transform .15s}
+.mf-loc svg{width:20px;height:20px}
+.mf-loc:active{transform:translateY(-50%) scale(.9)}
+.mf-loc.ok{animation:locPing .9s ease-out}
+@keyframes locPing{0%{box-shadow:0 0 0 0 rgba(31,154,70,.6)}100%{box-shadow:0 0 0 14px rgba(31,154,70,0)}}
+.mf-sug{display:flex!important;align-items:center;gap:12px}
+.mf-sug b{display:block;font-size:14px;color:#1b2a36}
+.mf-sug small{display:block;font-size:12px;color:#6b7a86}
+.mf-sug-ico{flex:none;width:34px;height:34px;border-radius:50%;background:#e6f6ec;color:#1F9A46;display:flex;align-items:center;justify-content:center}
+.mf-sug-ico svg{width:18px;height:18px}
+.mf-sug-ico.star{background:#fdf1e3}
 .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.15;margin-top:1px}
 .drv-qris{width:100%;max-width:280px;border-radius:14px;display:block;margin:8px auto;background:#fff}
 #alarm-ov{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#E3483A,#8E1B12);animation:alarmBg 1s ease-in-out infinite alternate}
@@ -2729,7 +2742,7 @@ function mountPicker(host, cfg) {
   const editable = cfg.points.filter(p => !p.fixed);
   host.innerHTML = (hasMap() ? `<div class="map-box tall"><div class="pk-map" style="height:100%"></div>
       <button class="map-full-btn" type="button" aria-label="Buka peta layar penuh">⛶ Layar penuh</button>
-      <div class="mf-top"><div class="mf-card">${cfg.points.map((p, i) => `<div class="mf-line ${p.fixed ? "fixed" : ""}" ${p.fixed ? "" : `data-mfpt="${p.key}"`}><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span>${p.fixed ? `<div class="mf-fixed">${esc(p.fixed.name)}</div>` : `<input class="mf-input" data-mfin="${p.key}" placeholder="${esc(p.label)} — ketik alamat atau tempat" autocomplete="off" enterkeyhint="search"><button class="mf-sbtn" type="button" data-mfsrch="${p.key}" aria-label="Cari ${esc(p.label)}">🔍</button>`}${i === 0 ? `<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button>` : ""}</div>`).join("")}</div><div class="mf-res" id="mf-res"></div></div>
+      <div class="mf-top"><div class="mf-card">${cfg.points.map((p, i) => `<div class="mf-line ${p.fixed ? "fixed" : ""}" ${p.fixed ? "" : `data-mfpt="${p.key}"`}><span class="lf-tag" style="background:${p.color}">${tagIco(p.tag)}</span>${p.fixed ? `<div class="mf-fixed">${esc(p.fixed.name)}</div>` : `<div class="mf-inwrap"><input class="mf-input" data-mfin="${p.key}" placeholder="${esc(p.label)} — ketik alamat" autocomplete="off" enterkeyhint="search">${p.gps ? `<button class="mf-loc" type="button" data-mfloc="${p.key}" aria-label="Pakai lokasi saya untuk ${esc(p.label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>` : ""}</div><button class="mf-sbtn" type="button" data-mfsrch="${p.key}" aria-label="Cari ${esc(p.label)}">🔍</button>`}${i === 0 ? `<button class="mf-x" type="button" aria-label="Tutup peta layar penuh">✕</button>` : ""}</div>`).join("")}</div><div class="mf-res" id="mf-res"></div></div>
       <div class="mf-bottom">${editable.some(p => p.gps) ? `<button class="mf-gps" type="button" data-mfgps aria-label="Pakai lokasi saya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>` : ""}<div id="mf-quote"></div><div class="mf-hintrow" id="mf-pickrow"><span class="mf-hint-ico" aria-hidden="true">👆</span><div class="mf-lab"></div></div></div>
     </div><div class="pk-hint"></div>` : `<div class="gps-note">Peta tidak bisa dimuat — cari alamat atau pakai GPS.</div>`) +
     cfg.points.map(p => p.fixed
@@ -2771,6 +2784,22 @@ function mountPicker(host, cfg) {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); doSearch(key, inp.value, mres); } });
       inp.addEventListener("input", () => { clearTimeout(inp._t); const q = inp.value.trim(); if (q.length >= 4 && !parseCoords(q)) inp._t = setTimeout(() => doSearch(key, q, mres, true), 700); else if (!q) mres.innerHTML = ""; });
     });
+    // Tombol lokasi saya di dalam kotak alamat + saran saat kotak disentuh
+    const useMyLoc = key => {
+      if (!userCoords) { showToast("Mengaktifkan GPS… izinkan akses lokasi"); initGPS(); return; }
+      mres.innerHTML = ""; place(key, userCoords); if (map) map.setView([userCoords.lat, userCoords.lng], 17);
+      const b = mbox.querySelector(`[data-mfloc="${key}"]`); if (b) { b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 900); }
+      const nx = editable.find(z => !st[z.key]); if (nx) { setActive(nx.key); const ni = mbox.querySelector(`[data-mfin="${nx.key}"]`); if (ni) setTimeout(() => ni.focus(), 150); }
+    };
+    mbox.querySelectorAll("[data-mfloc]").forEach(b => b.addEventListener("click", () => useMyLoc(b.dataset.mfloc)));
+    mbox.querySelectorAll("[data-mfin]").forEach(inp => inp.addEventListener("focus", () => {
+      const key = inp.dataset.mfin, p = editable.find(x => x.key === key), sv = getProfile().saved || [];
+      if (inp.value.trim()) return;
+      mres.innerHTML = (p && p.gps ? `<button class="lf-res mf-sug" type="button" data-sugloc><span class="mf-sug-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></span><span><b>Lokasi saya sekarang</b><small>${userCoords ? "Pakai titik GPS kamu" : "Aktifkan GPS"}</small></span></button>` : "") +
+        sv.slice(0, 4).map((x, i) => `<button class="lf-res mf-sug" type="button" data-sugsv="${i}"><span class="mf-sug-ico star">⭐</span><span><b>${esc(x.label)}</b><small>${esc(String(x.name || "").slice(0, 60))}</small></span></button>`).join("");
+      const s1 = mres.querySelector("[data-sugloc]"); if (s1) s1.addEventListener("pointerdown", e => { e.preventDefault(); useMyLoc(key); });
+      mres.querySelectorAll("[data-sugsv]").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); const x = sv[+b.dataset.sugsv]; mres.innerHTML = ""; place(key, x, x.name || x.label); const nx = editable.find(z => !st[z.key]); if (nx) setActive(nx.key); }));
+    }));
     mbox.querySelectorAll("[data-mfsrch]").forEach(b => b.addEventListener("click", () => { const inp = mbox.querySelector(`[data-mfin="${b.dataset.mfsrch}"]`); doSearch(b.dataset.mfsrch, inp.value, mres); }));
     mbox.querySelector(".pk-map").addEventListener("pointerdown", () => { mres.innerHTML = ""; const a = document.activeElement; if (a && a.dataset && a.dataset.mfin) a.blur(); });
     const g = mbox.querySelector("[data-mfgps]");
