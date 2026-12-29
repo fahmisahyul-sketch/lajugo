@@ -2224,6 +2224,12 @@ const ACTIVE_ST = ["searching", "accepted", "atresto", "picked", "ontrip", "comp
 const BLOCKING_ST = ["searching", "accepted", "atresto", "picked", "ontrip", "completed"];
 const DRV_ACTIVE = ["accepted", "atresto", "picked", "ontrip", "completed"];
 const QUICK_CUST = ["Saya tunggu di depan ya", "Sesuai titik di peta", "Hati-hati di jalan 🙏", "Sudah dekat?"];
+const QUICK = {
+  "cr:cust": ["Pedasnya sedang saja ya", "Tolong jangan pakai sambal", "Berapa lama lagi siap?", "Terima kasih 🙏"],
+  "cr:resto": ["Pesanan sedang dimasak", "Pesanan sudah siap", "Maaf, ada menu yang habis", "Terima kasih sudah memesan 🙏"],
+  "dr:drv": ["Saya sudah di warung", "Otw ke warung, ±5 menit", "Pesanan sudah siap?", "Mohon angkat telepon ya"],
+  "dr:resto": ["Pesanan sudah siap, silakan ambil", "Masih dimasak, ±5 menit lagi", "Saya sudah bungkus", "Mohon angkat telepon ya"]
+};
 const QUICK_DRV = ["Saya sudah di lokasi", "Otw, ±5 menit lagi", "Pesanan sedang disiapkan resto", "Mohon angkat telepon ya"];
 
 // ---------- Utilitas ----------
@@ -2957,7 +2963,7 @@ function showToast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
 }
 
-// ---------- Alarm order masuk: bunyi makin keras + getar, sampai ditekan (maks 60 detik) ----------
+// ---------- Alarm order masuk: bunyi langsung keras + getar, sampai ditekan (maks 60 detik) ----------
 const Alarm = { ctx: null, on: false, t0: 0, timer: null, key: "", go: null };
 function alarmCtx() {
   try { if (!Alarm.ctx) Alarm.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (Alarm.ctx.state === "suspended") Alarm.ctx.resume(); } catch (e) {}
@@ -2967,11 +2973,13 @@ function alarmCtx() {
 document.addEventListener("pointerdown", () => { if (["driver", "food", "admin"].includes(APP_MODE)) { alarmCtx(); if (Store.me) askNotifyPermission(); } }, { passive: true });
 function alarmBurst(level) {
   const A = alarmCtx(); if (!A || A.state !== "running") return;
-  const t = A.currentTime, vol = 0.3 + 0.7 * level, g = A.createGain(), comp = A.createDynamicsCompressor();
-  g.connect(comp); comp.connect(A.destination);
+  const t = A.currentTime, vol = 1, g = A.createGain(), comp = A.createDynamicsCompressor(), boost = A.createGain();
+  comp.threshold.value = -30; comp.knee.value = 0; comp.ratio.value = 20; comp.attack.value = 0.001; comp.release.value = 0.1;
+  boost.gain.value = 2.2;   // dikompres lalu dikuatkan: bunyi langsung sekeras mungkin
+  g.connect(comp); comp.connect(boost); boost.connect(A.destination);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
   g.gain.setValueAtTime(vol, t + 0.86); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-  [988, 1319, 988, 1319, 1568].forEach((f, i) => { const o = A.createOscillator(); o.type = level > 0.5 ? "square" : "sawtooth"; o.frequency.value = f; o.connect(g); o.start(t + i * 0.18); o.stop(t + i * 0.18 + 0.16); });
+  [988, 1319, 988, 1319, 1568].forEach((f, i) => { [1, 2.01].forEach(m => { const o = A.createOscillator(); o.type = "square"; o.frequency.value = f * m; o.connect(g); o.start(t + i * 0.18); o.stop(t + i * 0.18 + 0.16); }); });
 }
 function alarmOverlay() {
   let ov = $("alarm-ov");
@@ -2994,16 +3002,15 @@ function startAlarm(key, title, sub, btn, go, custom) {
     ov.classList.add("show");
   }
   try {
-    if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, { body: sub, tag: "lajugo-" + key, renotify: true, requireInteraction: true, vibrate: [600, 150, 600, 150, 600] })).catch(() => {});
+    if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, { body: sub, tag: "lajugo-" + key, renotify: true, requireInteraction: true, icon: APP_BASE + "icon-192.png", data: { url: location.href }, vibrate: [600, 150, 600, 150, 600] })).catch(() => {});
   } catch (e) {}
   const tick = () => {
     if (!Alarm.on) return;
     const s = (Date.now() - Alarm.t0) / 1000;
     if (s > 60) { stopAlarm(); return; }
-    const lvl = Math.min(1, s / 20);
-    alarmBurst(lvl);
-    try { navigator.vibrate && navigator.vibrate(lvl < 0.5 ? [400, 150, 400] : [800, 120, 800]); } catch (e) {}
-    Alarm.timer = setTimeout(tick, lvl < 0.5 ? 1600 : 1100);
+    alarmBurst(1);
+    try { navigator.vibrate && navigator.vibrate([800, 120, 800]); } catch (e) {}
+    Alarm.timer = setTimeout(tick, 1000);
   };
   tick();
 }
@@ -3013,6 +3020,19 @@ function stopAlarm(key) {
   try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
   const ov = $("alarm-ov"); if (ov) ov.classList.remove("show");
 }
+// Kotak "aktifkan notifikasi & bunyi" (warung/driver)
+function notifBox() {
+  const perm = window.Notification ? Notification.permission : "unsupported", snd = Alarm.ctx && Alarm.ctx.state === "running";
+  if ((perm === "granted" || perm === "unsupported") && snd) return "";
+  return `<div class="warn-box notif-box"><b>🔔 Aktifkan notifikasi & bunyi pesanan</b><br>${perm === "denied" ? "Notifikasi diblokir. Buka pengaturan Chrome → Situs → Notifikasi, lalu izinkan situs LajuGo." : "Supaya HP berbunyi keras dan muncul pemberitahuan saat ada pesanan atau chat masuk."}
+    <button class="primary-btn" type="button" data-notif-on style="margin-top:8px">🔔 Aktifkan & tes bunyi</button></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-notif-on]"); if (!b) return;
+  alarmCtx();
+  const done = () => { setTimeout(() => { alarmBurst(1); try { navigator.vibrate && navigator.vibrate([400, 100, 400]); } catch (x) {} sysNotify("🔔 Notifikasi LajuGo aktif", "Bunyi dan pemberitahuan pesanan sudah menyala", "lajugo-test"); if (APP_MODE === "food") renderFood(); else renderDriver(); }, 150); };
+  try { if (window.Notification && Notification.permission === "default") Notification.requestPermission().then(done, done); else done(); } catch (x) { done(); }
+});
 function askNotifyPermission() {
   try { if (window.Notification && Notification.permission === "default") Notification.requestPermission().catch(() => {}); } catch (e) {}
 }
@@ -4167,6 +4187,15 @@ function renderTracking() {
       ${o.status === "lunas" ? "" : `<div class="contact-row"><button id="tr-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.driverPhone || dr.phone)}</div>`}`;
     const c = $("tr-chat"); if (c) c.addEventListener("click", () => openChat(o.id, "cust"));
   } else pc.classList.add("hidden");
+  let rc = $("resto-contact");
+  if (!rc) { rc = document.createElement("div"); rc.id = "resto-contact"; rc.className = "partner-card"; pc.after(rc); }
+  if (o.kind === "makan" && o.restoOwner && !["lunas", "cancelled"].includes(o.status)) {
+    const r = restoOf(o), un2 = unreadCount(o.id, "cust", "cr");
+    rc.classList.remove("hidden");
+    setHTML(rc, `<div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name || "Warung")}</div><div class="item-sub">Tanya pesanan langsung ke warung</div>
+      <div class="contact-row"><button id="tr-chat-r" type="button">🗨️ Chat warung${un2 ? `<span class="badge">${un2}</span>` : ""}</button>${r.phone ? `<a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 Telepon</a>` : ""}</div>`);
+    const b = $("tr-chat-r"); if (b) b.onclick = () => openChat(o.id, "cust", "cr");
+  } else rc.classList.add("hidden");
   setHTML($("detail-card"), orderDetailHtml(o));
   $("cancel-order").style.display = ["searching", "accepted"].includes(o.status) && o.passengerId === Store.me ? "block" : "none";
   renderPayment(o);
@@ -4259,35 +4288,50 @@ $("cancel-modal-yes").addEventListener("click", () => {
 
 // ---------- Chat pelanggan ↔ driver ----------
 let chatCtx = null;
-const chatMsgs = oid => Store.all("chats").filter(m => m.orderId === oid).sort((a, b) => a.at - b.at);
-const seenKey = (oid, role) => "lg_seen_" + role + "_" + oid;
-function unreadCount(oid, role) {
-  let seen = 0; try { seen = +localStorage.getItem(seenKey(oid, role)) || 0; } catch (e) {}
-  return chatMsgs(oid).filter(m => m.from !== role && m.at > seen).length;
+// ch: "cd" pelanggan↔driver, "cr" pelanggan↔warung, "dr" driver↔warung
+const chOf = m => m.ch || "cd";
+const chatMsgs = (oid, ch = "cd") => Store.all("chats").filter(m => m.orderId === oid && chOf(m) === ch).sort((a, b) => a.at - b.at);
+const seenKey = (oid, role, ch = "cd") => "lg_seen_" + role + "_" + oid + (ch === "cd" ? "" : "_" + ch);
+function unreadCount(oid, role, ch = "cd") {
+  let seen = 0; try { seen = +localStorage.getItem(seenKey(oid, role, ch)) || 0; } catch (e) {}
+  return chatMsgs(oid, ch).filter(m => m.from !== role && m.at > seen).length;
 }
-function openChat(oid, role) {
+const restoOf = o => (o && o.restoId && Store.get("restos", o.restoId)) || {};
+function chatPeer(o, role, ch) {
+  const r = restoOf(o), rn = r.name || o.restoName || "warung";
+  if (ch === "cr") return role === "cust" ? { name: rn, phone: r.phone, who: "warung" } : { name: o.customerName || "pelanggan", phone: o.customerPhone, who: "pelanggan" };
+  if (ch === "dr") return role === "drv" ? { name: rn, phone: r.phone, who: "warung" } : { name: o.driverName || "driver", phone: o.driverPhone, who: "driver" };
+  return role === "cust" ? { name: o.driverName || "driver", phone: o.driverPhone, who: "driver" } : { name: o.customerName || "pelanggan", phone: o.customerPhone, who: "pelanggan" };
+}
+const WHO = { cust: "pelanggan", drv: "driver", resto: "warung" };
+function openChat(oid, role, ch = "cd") {
   const o = getOrderById(oid); if (!o) return;
-  chatCtx = { orderId: oid, role };
-  $("chat-title").textContent = role === "cust" ? "Chat dengan " + (o.driverName || "driver") : "Chat dengan " + (o.customerName || "pelanggan");
-  $("chat-quick").innerHTML = (role === "cust" ? QUICK_CUST : QUICK_DRV).map(q => `<button type="button">${esc(q)}</button>`).join("");
+  chatCtx = { orderId: oid, role, ch };
+  const peer = chatPeer(o, role, ch);
+  $("chat-title").textContent = "Chat dengan " + peer.name;
+  $("chat-quick").innerHTML = (QUICK[ch + ":" + role] || (role === "cust" ? QUICK_CUST : QUICK_DRV)).map(q => `<button type="button">${esc(q)}</button>`).join("");
   $("chat-quick").querySelectorAll("button").forEach(b => b.addEventListener("click", () => sendChat(b.textContent)));
-  const ph = role === "cust" ? o.driverPhone : o.customerPhone;
+  const ph = peer.phone;
   $("chat-call").innerHTML = ph ? `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}" aria-label="Telepon">📞 Telepon</a>` : "";
   $("chat-modal").classList.add("show");
   renderChat();
 }
 function renderChat() {
   if (!chatCtx || !$("chat-modal").classList.contains("show")) return;
-  const { orderId, role } = chatCtx, ms = chatMsgs(orderId), el = $("chat-list");
-  const html = ms.length ? ms.map(m => `<div class="msg ${m.from === role ? "me" : "them"}">${safeImg(m.img) ? `<img src="${safeImg(m.img)}" alt="Foto dari ${m.from === "drv" ? "driver" : "pelanggan"}" data-zoom>` : ""}${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("") : `<div class="quote-empty">Belum ada pesan. Sapa duluan 👋</div>`;
+  const { orderId, role, ch } = chatCtx, ms = chatMsgs(orderId, ch), el = $("chat-list");
+  const html = ms.length ? ms.map(m => `<div class="msg ${m.from === role ? "me" : "them"}">${safeImg(m.img) ? `<img src="${safeImg(m.img)}" alt="Foto dari ${WHO[m.from] || "pengirim"}" data-zoom>` : ""}${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("") : `<div class="quote-empty">Belum ada pesan. Sapa duluan 👋</div>`;
   if (setHTML(el, html)) { el.scrollTop = el.scrollHeight; el.querySelectorAll("img[data-zoom]").forEach(im => { im.onload = () => { el.scrollTop = el.scrollHeight; }; im.addEventListener("click", () => { $("zoom-img").src = im.src; $("zoom-modal").classList.add("show"); }); }); }
-  try { localStorage.setItem(seenKey(orderId, role), String(ms.length ? ms[ms.length - 1].at : 0)); } catch (e) {}
+  try { localStorage.setItem(seenKey(orderId, role, ch), String(ms.length ? ms[ms.length - 1].at : 0)); } catch (e) {}
 }
 function sendChat(text, img) {
   text = String(text || "").trim().slice(0, 300);
   if ((!text && !img) || !chatCtx) return;
   const o = getOrderById(chatCtx.orderId); if (!o) return;
-  guard(Store.set("chats", uid("msg_"), { orderId: o.id, passengerId: o.passengerId, driverId: o.driverId, from: chatCtx.role, text, ...(img ? { img } : {}), at: Date.now() }));
+  const ch = chatCtx.ch || "cd";
+  const base = ch === "cr" ? { ch, passengerId: o.passengerId, driverId: "", restoOwner: o.restoOwner || "" }
+    : ch === "dr" ? { ch, passengerId: "", driverId: o.driverId || "", restoOwner: o.restoOwner || "" }
+    : { passengerId: o.passengerId, driverId: o.driverId };
+  guard(Store.set("chats", uid("msg_"), { orderId: o.id, ...base, from: chatCtx.role, text, ...(img ? { img } : {}), at: Date.now() }));
   $("chat-text").value = ""; renderChat(); afterLocalWrite();
 }
 $("chat-send").addEventListener("click", () => sendChat($("chat-text").value));
@@ -4302,6 +4346,32 @@ $("chat-file").addEventListener("change", async () => {
 });
 $("chat-text").addEventListener("keydown", e => { if (e.key === "Enter") sendChat($("chat-text").value); });
 $("chat-close").addEventListener("click", () => { $("chat-modal").classList.remove("show"); chatCtx = null; onData(); });
+
+const CHAT_T0 = Date.now(); const chatSeenIds = new Set();
+const MY_ROLE = APP_MODE === "food" ? "resto" : APP_MODE === "driver" ? "drv" : "cust";
+function chatPing() {
+  const A = alarmCtx(); if (!A || A.state !== "running") return;
+  const t = A.currentTime, g = A.createGain(); g.connect(A.destination);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+  [1319, 1760].forEach((f, i) => { const o = A.createOscillator(); o.type = "triangle"; o.frequency.value = f; o.connect(g); o.start(t + i * 0.12); o.stop(t + i * 0.12 + 0.3); });
+}
+function sysNotify(title, body, tag) {
+  try {
+    if (!(window.Notification && Notification.permission === "granted" && navigator.serviceWorker)) return;
+    navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, { body, tag, renotify: true, icon: APP_BASE + "icon-192.png", badge: APP_BASE + "icon-192.png", vibrate: [200, 100, 200], data: { url: location.href } }));
+  } catch (e) {}
+}
+function chatAlerts() {
+  if (!Store.me) return;
+  const fresh = Store.all("chats").filter(m => m.at > CHAT_T0 && m.from !== MY_ROLE && !chatSeenIds.has(m.id));
+  fresh.forEach(m => chatSeenIds.add(m.id));
+  const m = fresh.sort((a, b) => b.at - a.at)[0]; if (!m) return;
+  if (chatCtx && chatCtx.orderId === m.orderId && (chatCtx.ch || "cd") === chOf(m) && $("chat-modal").classList.contains("show") && !document.hidden) return;
+  const o = getOrderById(m.orderId), from = o ? chatPeer(o, MY_ROLE, chOf(m)).name : WHO[m.from];
+  chatPing(); try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (e) {}
+  if (!(APP_MODE === "driver" && NAV.open)) showToast("💬 Pesan baru dari " + from);
+  if (document.hidden) sysNotify("💬 Pesan dari " + from, m.text || "📷 Foto", "lajugo-chat-" + m.orderId + chOf(m));
+}
 
 // ---------- Aktivitas ----------
 let rwTab = "aktif";
@@ -4809,7 +4879,8 @@ function driverActiveCard(o) {
   return `<div class="eyebrow">Order aktif • ${esc(statusText(o))}</div>${mNote}${martBox}${o.kind === "car" && o.seats ? `<div class="info-box">🚗 Penumpang memesan mobil ${o.seats} kursi</div>` : ""}<div class="order-card">
     <div class="oc-head"><div class="oc-title">${KIND_ICON[o.kind]} ${esc(o.itemName)}</div><div class="oc-money">+${formatRp(s.share)}</div></div>
     <div class="item-sub">Pelanggan: <b>${esc(o.customerName || "-")}</b></div>
-    <div class="contact-row"><button id="drv-chat" type="button">🗨️ Chat${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.customerPhone)}</div>
+    <div class="contact-row"><button id="drv-chat" type="button">🗨️ Chat pelanggan${un ? `<span class="badge">${un}</span>` : ""}</button>${contactLinks(o.customerPhone)}</div>
+    ${o.kind === "makan" && o.restoOwner ? (() => { const r = restoOf(o), u2 = unreadCount(o.id, "drv", "dr"); return `<div class="item-sub" style="margin-top:8px">Warung: <b>${esc(r.name || "-")}</b></div><div class="contact-row"><button id="drv-chat-r" type="button">🗨️ Chat warung${u2 ? `<span class="badge">${u2}</span>` : ""}</button>${r.phone ? `<a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 Telepon</a>` : ""}</div>`; })() : ""}
     <div style="margin-top:10px">${orderDetailHtml(o)}</div>${payNote}
     ${o.kind === "makan" ? `<div class="info-box">Bayar makanan ke resto ${formatRp(o.food)} pakai uang kamu dulu — diganti penuh ${o.payment === "Tunai" ? "dari uang tunai pelanggan" : "ke Dompet saat order selesai/terverifikasi"}.</div>` : ""}
     ${bk(o.kind) === "antar" && o.pkg ? `<div class="item-sub" style="margin-top:8px">Penerima: <b>${esc(o.pkg.rcvName)}</b></div><div class="contact-row">${contactLinks(o.pkg.rcvPhone)}</div>` : ""}
@@ -4938,7 +5009,7 @@ function renderDriver() {
   const today = tripsOf(me, day0.getTime());
   const rating = driverRating(me);
   const mapMode = drvTab === "order" && !act && hasMap();
-  let h = `${drvTab === "order" && !mapMode ? announceBanner("driver") : ""}<div class="drv-hero"><div class="switch-row"><div class="drv-photo" style="margin-right:12px">${avatarHTML(drv.photo, drv.name)}</div><div style="flex:1"><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
+  let h = `${drvTab === "order" && !mapMode ? (announceBanner("driver") + notifBox()) : ""}<div class="drv-hero"><div class="switch-row"><div class="drv-photo" style="margin-right:12px">${avatarHTML(drv.photo, drv.name)}</div><div style="flex:1"><div class="item-title">${esc(drv.name)}</div><div class="item-sub">${esc(drv.vehicle)} • ★ ${rating ? rating.avg.toFixed(1) : "Baru"}</div><div class="item-sub" style="color:${drv.online ? "var(--green)" : "var(--ink-soft)"};font-weight:600">${drv.online ? "● Online — siap terima order" : "○ Offline"}</div></div><button class="switch ${drv.online ? "on" : ""}" id="drv-online" aria-label="Status online"></button></div>
     <div class="stat-grid"><div class="stat"><div class="s-label">Pendapatan</div><div class="s-val">${formatRp(w.drv)}</div></div><div class="stat"><div class="s-label">Deposit</div><div class="s-val">${formatRp(w.dep)}</div></div></div>
     <div class="item-sub" style="margin:-4px 0 ${+tariff().bonus.on ? 4 : 10}px">Hari ini: ${today.length} trip • ${formatRp(today.reduce((s, o) => s + (o.driverShare || 0), 0))}</div>
     ${+tariff().bonus.on ? `<div class="bonus-line">${bonusLine(today.length)}<span>Bonus dibayar admin ke saldo Pendapatan.</span></div>` : ""}
@@ -4985,7 +5056,7 @@ function renderDriver() {
     const todayRp = today.reduce((s, o) => s + (o.driverShare || 0), 0);
     h = h.slice(0, heroEnd) + `<button class="dh-center" id="dh-center" type="button" aria-label="Ke posisiku">◎</button><div class="dh-sheet ${DH.min ? "min" : ""}" id="dh-sheet"><button class="dh-grab" id="dh-grab" type="button" aria-label="Perbesar atau perkecil daftar"></button>
       <div class="dh-stats"><div><span>Pendapatan</span><b>${formatRp(w.drv)}</b></div><div><span>Deposit</span><b>${formatRp(w.dep)}</b></div><div><span>Hari ini</span><b>${today.length} trip</b></div></div>
-      ${+tariff().bonus.on ? `<div class="bonus-line">${bonusLine(today.length)}<span>Bonus dibayar admin ke saldo Pendapatan.</span></div>` : ""}${announceBanner("driver")}` + h.slice(heroEnd) + `</div>`;
+      ${+tariff().bonus.on ? `<div class="bonus-line">${bonusLine(today.length)}<span>Bonus dibayar admin ke saldo Pendapatan.</span></div>` : ""}${(announceBanner("driver") + notifBox())}` + h.slice(heroEnd) + `</div>`;
   }
   $("screen-driver").classList.toggle("drv-mapmode", mapMode);
   el.innerHTML = h; el.dataset.tab = drvTab;
@@ -5017,6 +5088,7 @@ function renderDriver() {
   }));
   if (act) {
     on("drv-chat", () => openChat(act.id, "drv"));
+    on("drv-chat-r", () => openChat(act.id, "drv", "dr"));
     el.querySelectorAll("[data-nav-open]").forEach(b => b.addEventListener("click", openNav));
     el.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => {
       const nx = b.dataset.next;
@@ -5592,13 +5664,13 @@ function closeNav() {
   try { speechSynthesis.cancel(); } catch (e) {}
 }
 $("nav-close").addEventListener("click", closeNav);
-$("nav-chat").addEventListener("click", () => { const o = driverActive(); if (o) openChat(o.id, "drv"); else showToast("Tidak ada order aktif"); });
+$("nav-chat").addEventListener("click", () => { const o = driverActive(); if (!o) { showToast("Tidak ada order aktif"); return; } if (unreadCount(o.id, "drv", "dr") && !unreadCount(o.id, "drv")) openChat(o.id, "drv", "dr"); else openChat(o.id, "drv"); });
 // Chat masuk saat navigasi terbuka: lencana + getar, bisa dibalas tanpa menutup peta
 let navUnread = 0;
 function navChatTick() {
   if (APP_MODE !== "driver") return;
   if (NAV.open) navMartPanel();
-  const o = driverActive(), n = o ? unreadCount(o.id, "drv") : 0, b = $("nav-chat-badge");
+  const o = driverActive(), n = o ? unreadCount(o.id, "drv") + unreadCount(o.id, "drv", "dr") : 0, b = $("nav-chat-badge");
   if (b) { b.textContent = n; b.classList.toggle("hidden", !n); }
   if (n > navUnread && (NAV.open || document.querySelector("#inc-ov.show, #qris-pop.show")) && !(chatCtx && $("chat-modal").classList.contains("show"))) {
     showToast("💬 Pesan baru dari " + ((o && o.customerName) || "pelanggan") + " — ketuk Chat");
@@ -5687,7 +5759,10 @@ function foodOrderCard(o) {
     <div class="oc-head"><div><div class="item-title">#${shortId(o.id)} • ${esc(o.customerName || "Pelanggan")}</div><div class="item-sub">${new Date(o.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} • ${drvTxt}</div></div>${m ? `<span class="m-badge m-${m}">${M_LABEL[m]}</span>` : `<span class="m-badge m-new">Baru</span>`}</div>
     <div class="detail-card" style="margin:10px 0">${items}<div class="receipt-row total"><span>Total makanan</span><span>${formatRp(o.food || 0)}</span></div></div>
     ${o.note ? `<div class="item-sub" style="margin-bottom:8px">📝 Catatan: ${esc(o.note)}</div>` : ""}
-    <div class="item-sub" style="margin-bottom:10px">💵 Driver membayar tunai <b>${formatRp(o.food || 0)}</b> saat mengambil.${restoCutOf(o) ? ` Potongan LajuGo ${formatRp(restoCutOf(o))} diambil dari Saldo LajuPay warung.` : ""}${o.driverPhone ? " • " + contactLinks(o.driverPhone) : ""}</div>
+    <div class="item-sub" style="margin-bottom:10px">💵 Driver membayar tunai <b>${formatRp(o.food || 0)}</b> saat mengambil.${restoCutOf(o) ? ` Potongan LajuGo ${formatRp(restoCutOf(o))} diambil dari Saldo LajuPay warung.` : ""}</div>
+    ${["lunas", "cancelled"].includes(o.status) ? "" : (() => { const uc = unreadCount(o.id, "resto", "cr"), ud = unreadCount(o.id, "resto", "dr"), tel = ph => ph ? `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">📞 Telepon</a>` : "";
+      return `<div class="item-sub">Pelanggan: <b>${esc(o.customerName || "-")}</b></div><div class="contact-row"><button type="button" data-fchat="cr" data-oid="${esc(o.id)}">🗨️ Chat pelanggan${uc ? `<span class="badge">${uc}</span>` : ""}</button>${tel(o.customerPhone)}</div>
+      ${o.driverId ? `<div class="item-sub" style="margin-top:6px">Driver: <b>${esc(o.driverName || "-")}</b></div><div class="contact-row" style="margin-bottom:10px"><button type="button" data-fchat="dr" data-oid="${esc(o.id)}">🗨️ Chat driver${ud ? `<span class="badge">${ud}</span>` : ""}</button>${tel(o.driverPhone)}</div>` : `<div style="height:10px"></div>`}`; })()}
     <div class="row-btns" style="flex-direction:column">${act}</div>
     <div class="habis-box hidden" id="habis-${esc(o.id)}"><input class="field" placeholder="Menu apa yang habis? mis. Coto habis, tinggal sop konro" maxlength="120"><button class="small-btn" data-fhabisok="${esc(o.id)}" type="button">Kirim ke pelanggan</button></div>
   </div>`;
@@ -5731,7 +5806,7 @@ function renderFood() {
   const openNow = restoOpenNow(r);
   const rp = +tariff().restoPct || 0, myBal = walletOf(me).cust;
   const lowBox = rp > 0 && myBal < 10000 ? `<div class="warn-box">${myBal < 1000 ? "⛔ <b>Saldo LajuPay warung habis</b> — pelanggan tidak bisa memesan." : "⚠️ Saldo LajuPay warung tinggal <b>" + formatRp(myBal) + "</b>."} Setiap pesanan dipotong ${rp}% dari harga makanan. <a href="#" data-gosaldo style="color:inherit;font-weight:800">Top up sekarang</a></div>` : "";
-  let h = `${foodTab === "pesanan" ? announceBanner("food") + lowBox : ""}<div class="switch-row food-open"><div><div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name)} ${restoStars(r) ? `<span class="r-star light">${restoStars(r)}</span>` : ""}</div><div class="item-sub">${r.open === false ? "Warung tutup — pelanggan tidak bisa pesan" : openNow ? "🟢 Buka — menerima pesanan" : "🌙 Di luar jam buka"}${r.sched && r.sched.on ? " • jadwal " + esc(schedText(r)) : ""}</div></div><button class="switch ${r.open === false ? "" : "on"}" id="f-open" aria-label="Buka/tutup warung"></button></div>
+  let h = `${foodTab === "pesanan" ? announceBanner("food") + notifBox() + lowBox : ""}<div class="switch-row food-open"><div><div class="item-title">${esc(r.emoji || "🍽️")} ${esc(r.name)} ${restoStars(r) ? `<span class="r-star light">${restoStars(r)}</span>` : ""}</div><div class="item-sub">${r.open === false ? "Warung tutup — pelanggan tidak bisa pesan" : openNow ? "🟢 Buka — menerima pesanan" : "🌙 Di luar jam buka"}${r.sched && r.sched.on ? " • jadwal " + esc(schedText(r)) : ""}</div></div><button class="switch ${r.open === false ? "" : "on"}" id="f-open" aria-label="Buka/tutup warung"></button></div>
     <div class="tabs" id="food-tabs">${[["pesanan", "Pesanan" + (act.length ? " (" + act.length + ")" : "")], ["menu", "Menu"], ["laporan", "Laporan"], ["saldo", "Saldo"], ["warung", "Warung"]].map(([k, l]) => `<button class="${foodTab === k ? "on" : ""}" data-ft="${k}">${l}</button>`).join("")}</div>`;
   if (foodTab === "pesanan") {
     h += `<div class="stat-grid"><div class="stat"><div class="s-label">Pesanan hari ini</div><div class="s-val">${today.length}</div></div><div class="stat"><div class="s-label">Penjualan hari ini</div><div class="s-val">${formatRp(today.reduce((s, o) => s + (o.food || 0), 0))}</div></div></div>`;
@@ -5793,6 +5868,7 @@ function renderFood() {
   const upd = async (data, msg) => { const res = await guard(Store.upd("restos", r.id, data)); if (res !== "__err" && msg) showToast(msg); afterLocalWrite(); };
   el.querySelectorAll("[data-ft]").forEach(b => b.addEventListener("click", () => { foodTab = b.dataset.ft; menuEdit = null; renderFood(); }));
   on("f-open", () => upd({ open: r.open === false }, r.open === false ? "Warung buka 🟢" : "Warung tutup"));
+  el.querySelectorAll("[data-fchat]").forEach(b => b.addEventListener("click", () => openChat(b.dataset.oid, "resto", b.dataset.fchat)));
   el.querySelectorAll("[data-fm]").forEach(b => b.addEventListener("click", async () => {
     b.disabled = true;
     const res = await guard(Store.upd("orders", b.dataset.oid, { mStatus: b.dataset.fm, mAt: Date.now() }));
@@ -6017,7 +6093,7 @@ function startListeners() {
     return;
   }
   L("users", { doc: me }); L("wallets", { doc: me });
-  if (APP_MODE === "food") { L("merchantApps", { doc: me }); L("orders", { where: ["restoOwner", "==", me] }); L("ledger", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] }); L("menuImg", { where: ["restoId", "==", "w_" + me] }); L("restoReviews", { where: ["restoId", "==", "w_" + me] }); return; }
+  if (APP_MODE === "food") { L("chats", { where: ["restoOwner", "==", me] }); L("merchantApps", { doc: me }); L("orders", { where: ["restoOwner", "==", me] }); L("ledger", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] }); L("menuImg", { where: ["restoId", "==", "w_" + me] }); L("restoReviews", { where: ["restoId", "==", "w_" + me] }); return; }
   if (APP_MODE === "driver") { L("reviews", { where: ["driverId", "==", me] }); L("applications", { doc: me }); if (!Store.get("drivers", me)) L("kyc", { where: ["uid", "==", me] }); }
   L("orders", { where: ["passengerId", "==", me] }); L("orders", { where: ["driverId", "==", me] });
   L("ledger", { where: ["uid", "==", me] }); L("withdrawals", { where: ["uid", "==", me] }); L("topups", { where: ["uid", "==", me] });
@@ -6029,7 +6105,7 @@ function startListeners() {
 function onData() {
   if (!Store.me) return;
   if (Store.mode === "fb" && APP_MODE === "driver" && Store.get("drivers", Store.me)) Store.listen("orders", { where: ["status", "==", "searching"] }, onData);
-  renderTracking(); renderDriver(); renderAdmin(); renderChat();
+  renderTracking(); renderDriver(); renderAdmin(); renderChat(); if (APP_MODE !== "admin") chatAlerts();
   if (APP_MODE === "admin") { notifyAdmin(); autoQris(); autoRestoCut(); adminAlarm(); if (!window.__hotTried && Store.all("orders").length) { window.__hotTried = 1; setTimeout(() => updateHotAreas(false), 4000); } }
   if (APP_MODE === "driver") { driverAlerts(); qrisPopTick(); navChatTick(); }
   if (APP_MODE === "user") refreshDonasiView();

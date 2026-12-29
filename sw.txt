@@ -1,6 +1,4 @@
-// Service worker LajuGo: halaman aplikasi tetap bisa dibuka saat sinyal lemah.
-// Data pesanan & saldo selalu diambil langsung dari server (tidak disimpan di cache).
-const CACHE = "lajugo-v2";
+const CACHE = "lajugo-v3";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -17,4 +15,14 @@ self.addEventListener("fetch", e => {
     fetch(r).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match("./index.html")))
   );
+});
+
+// Ketuk pemberitahuan: buka/aktifkan aplikasi LajuGo yang sesuai
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    for (const c of list) { if (c.url.split("#")[0] === url.split("#")[0] && "focus" in c) return c.focus(); }
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
 });
